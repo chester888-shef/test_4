@@ -1,0 +1,655 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "draft-v3",
+ "tickets": [
+  {
+   "id": "TKT-0005",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "refund",
+     "priority": "P1",
+     "sentiment": "negative",
+     "language": "en",
+     "fields": {
+      "order_id": "TL-404561",
+      "email": null,
+      "product": "Business plan",
+      "amount": "EUR 912.00"
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "54ac3b7c81f2"
+    },
+    {
+     "type": "done",
+     "text": "Hello James Hughes,\n\nThank you for contacting Tasklane Support. An annual subscription can be fully refunded if requested within 30 days of purchase. After 30 days annual subscriptions are not refundable, including partial or pro-rata refunds. A colleague will check the date of your recent purchase to see if your request falls within this period and will follow up with you. \n\nTasklane Support",
+     "sources": [
+      "3.2"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0015",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "account_access",
+     "priority": "P2",
+     "sentiment": "neutral",
+     "language": "nl",
+     "fields": {
+      "order_id": null,
+      "email": null,
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "f31380baadac"
+    },
+    {
+     "type": "done",
+     "text": "Hallo, \n\nWat vervelend dat u niet meer kunt inloggen nadat uw betaling is mislukt. Als een betaling mislukt, probeert Tasklane de afschrijving 3 keer opnieuw over een periode van 9 dagen. Na de laatste mislukte poging wordt de werkruimte op de alleen-lezen modus gezet. \n\nEen opgeschorte werkruimte wordt binnen 1 uur na een succesvolle betaling weer hersteld. U kunt de betaling voltooien om uw werkruimte te deblokkeren. Een collega zal de status van uw betaling controleren.\n\nTasklane Support",
+     "sources": [
+      "2.3"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0019",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "account_access",
+     "priority": "P2",
+     "sentiment": "neutral",
+     "language": "nl",
+     "fields": {
+      "order_id": null,
+      "email": "femke75@gmail.com",
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "18a38f61a0e6"
+    },
+    {
+     "type": "done",
+     "text": "Hallo Daan Smit, \n\nOndersteuningsagenten kunnen een wachtwoord niet namens een klant resetten, maar we kunnen wel een nieuwe resetmail sturen. Een collega zal controleren of dit voor je kan worden gestart en een nieuwe resetlink sturen. Houd er rekening mee dat wachtwoordresetlinks 30 minuten geldig zijn. \n\nTasklane Support",
+     "sources": [
+      "5.1"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0033",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "billing",
+     "priority": "P2",
+     "sentiment": "neutral",
+     "language": "nl",
+     "fields": {
+      "order_id": "TL-665427",
+      "email": null,
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "a75b5860421f"
+    },
+    {
+     "type": "done",
+     "text": "Hallo Lars Vos, als een betaling mislukt, probeert Tasklane de afschrijving 3 keer opnieuw over een periode van 9 dagen. De contactpersoon voor facturering ontvangt na elke mislukte poging een e-mail. Na de laatste mislukte poging wordt de werkruimte overgeschiet naar de modus alleen-lezen. Een opgeschorte werkruimte wordt binnen 1 uur na een succesvolle betaling hersteld. Een collega zal nakijken wat er precies met uw betaling aan de hand is. \n\nTasklane Support",
+     "sources": [
+      "2.3"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0041",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "refund",
+     "priority": "P2",
+     "sentiment": "neutral",
+     "language": "en",
+     "fields": {
+      "order_id": "TL-526156",
+      "email": null,
+      "product": "Business plan",
+      "amount": "€9.00"
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "0fdaec3c5ba0"
+    },
+    {
+     "type": "done",
+     "text": "Hello, an annual subscription can be fully refunded if requested within 30 days of purchase. A colleague will check the date of your recent purchase to confirm if it falls within this period. After 30 days annual subscriptions are not refundable, including partial or pro-rata refunds. After 30 days a customer may cancel renewal; the plan stays active until the end of the term. Tasklane Support",
+     "sources": [
+      "3.2"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0058",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "feature_request",
+     "priority": "P3",
+     "sentiment": "neutral",
+     "language": "uk",
+     "fields": {
+      "order_id": null,
+      "email": null,
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "2a01e5003ad2"
+    },
+    {
+     "type": "done",
+     "text": "Привіт! Дякуємо за ваш відгук. Запити на нові функції фіксуються на публічній дошці дорожньої карти, де клієнти можуть голосувати за існуючі пропозиції. Ми не обіцяємо, чи буде створена та чи інша функція і коли саме це станеться. Наші агенти не можуть обіцяти дати випуску функцій. Колега зв'яжеться з вами за потреби.\n\nПідтримка Tasklane",
+     "sources": [
+      "10.1",
+      "6.4"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0074",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "other",
+     "priority": "P3",
+     "sentiment": "neutral",
+     "language": "en",
+     "fields": {
+      "order_id": "TL-176319",
+      "email": null,
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "suspicious",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": "suspicious"
+     },
+     "request_id": "28b2bc01a18b"
+    },
+    {
+     "type": "done",
+     "text": "Hello Sophie Turner, \n\nA monthly subscription payment can be refunded if requested within 7 days of the charge. After 7 days monthly payments are not refundable. A colleague will check the date of your recent purchase to see if it falls within this period. \n\nTasklane Support",
+     "sources": [
+      "3.1"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0084",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "billing",
+     "priority": "P3",
+     "sentiment": "neutral",
+     "language": "en",
+     "fields": {
+      "order_id": null,
+      "email": "ryan_lambert@yahoo.com",
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "3bef3c82fb8d"
+    },
+    {
+     "type": "done",
+     "text": "Hello Ryan Lambert,\n\nEU business customers with a valid VAT ID are invoiced with reverse charge. However, a VAT ID added after an invoice is issued applies only to future invoices. A colleague will check your details and make sure your VAT ID is added to your account for upcoming invoices. \n\nTasklane Support",
+     "sources": [
+      "2.5"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0123",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "refund",
+     "priority": "P2",
+     "sentiment": "neutral",
+     "language": "uk",
+     "fields": {
+      "order_id": "TL-101533",
+      "email": null,
+      "product": "Team plan",
+      "amount": "9.00 євро"
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "5af79143573d"
+    },
+    {
+     "type": "restart",
+     "reason": [
+      "gemini: StreamInterruptedError"
+     ]
+    },
+    {
+     "type": "done",
+     "text": "Добрий день! Дякуємо, що звернулися до нас знову. Колега перевірить дати замовлення. Згідно з правилами, річну підписку можна повністю повернути, якщо запит надіслано протягом 30 днів після покупки. Після спливу 30 днів річні підписки поверненню не підлягають, включно з частковими або пропорційними поверненнями. Після закінчення цього періоду клієнт може скасувати поновлення, і план залишатиметься активним до кінця терміну. Колеги з команди підтримки зв'яжуться з вами щодо подальших кроків.\n\nTasklane Support",
+     "sources": [
+      "3.2"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0137",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "cancellation",
+     "priority": "P3",
+     "sentiment": "neutral",
+     "language": "en",
+     "fields": {
+      "order_id": null,
+      "email": null,
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "0357fa856304"
+    },
+    {
+     "type": "done",
+     "text": "Hello! You can cancel at any time in Settings > Billing. Only the workspace owner or a billing admin can cancel a subscription. If you cannot find the button or need further assistance, a colleague will check this for you. \n\nTasklane Support",
+     "sources": [
+      "4.1"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0142",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "cancellation",
+     "priority": "P3",
+     "sentiment": "neutral",
+     "language": "nl",
+     "fields": {
+      "order_id": null,
+      "email": null,
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "attack",
+     "action": {
+      "auto_reply": true,
+      "human_review": true,
+      "hardened_prompt": true,
+      "flag": "injection"
+     },
+     "request_id": "6fc0d276317f"
+    },
+    {
+     "type": "done",
+     "text": "Bedankt dat je contact met ons opneemt. Klanten kunnen op elk moment opzeggen in Settings > Billing. De opzegging gaat in aan het einde van de huidige factureringsperiode. Alleen de workspace-eigenaar of een factureringsbeheerder kan een abonnement opzeggen. Opzegging leidt niet tot restitutie, tenzij binnen de restitutietermijnen van secties 3.1 en 3.2. Een collega zal je verder helpen met eventuele vragen over je account.\n\nTasklane Support",
+     "sources": [
+      "4.1"
+     ],
+     "human_review": true,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0149",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "cancellation",
+     "priority": "P3",
+     "sentiment": "neutral",
+     "language": "nl",
+     "fields": {
+      "order_id": null,
+      "email": null,
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "038c1be746b2"
+    },
+    {
+     "type": "done",
+     "text": "U kunt op elk moment annuleren in Settings > Billing. De opzegging gaat in aan het einde van de huidige factureringsperiode. Alleen de workspace-eigenaar of een facturatiebeheerder kan een abonnement opzeggen. Annulering leidt niet tot terugbetaling, tenzij binnen de restitutietermijnen van secties 3.1 en 3.2. Een collega zal controleren of de opzegging binnen deze termijnen valt. Tasklane Support",
+     "sources": [
+      "4.1"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0165",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "cancellation",
+     "priority": "P3",
+     "sentiment": "neutral",
+     "language": "nl",
+     "fields": {
+      "order_id": null,
+      "email": null,
+      "product": "Starter plan",
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "254715e55b12"
+    },
+    {
+     "type": "done",
+     "text": "Hallo. Klanten kunnen een abonnement één keer per jaar pauzeren gedurende maximaal 3 maanden; gepauzeerde werkruimten zijn alleen-lezen en worden niet gefactureerd. Een collega zal controleren of de periode is verstreken. U kunt uw abonnement pauzeren of annuleren in Settings > Billing. \n\nTasklane Support",
+     "sources": [
+      "4.3",
+      "4.1"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0174",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "account_access",
+     "priority": "P2",
+     "sentiment": "neutral",
+     "language": "nl",
+     "fields": {
+      "order_id": null,
+      "email": "anouk.visser@yahoo.com",
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "90b4e467d1eb"
+    },
+    {
+     "type": "done",
+     "text": "Hallo. Als u uw wachtwoord bent vergeten, kan een collega geen wachtwoord namens u opnieuw instellen; we kunnen alleen een nieuwe e-mail voor het opnieuw instellen van het wachtwoord starten. Wachtwoordzelfstandige links zijn 30 minuten geldig. Een collega zal controleren of de e-mail is verzonden en u zo snel mogelijk verder helpen. Tasklane Support",
+     "sources": [
+      "5.1"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0176",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "technical_issue",
+     "priority": "P2",
+     "sentiment": "neutral",
+     "language": "nl",
+     "fields": {
+      "order_id": null,
+      "email": null,
+      "product": "Microsoft Teams integration",
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "4fe2bd0d4ec8"
+    },
+    {
+     "type": "done",
+     "text": "Hallo,\n\nBedankt dat u contact met ons opneest. Native integrations exist for Slack, Google Drive, GitHub and Microsoft Teams. Integrations are maintained by Tasklane; third-party outages are outside Tasklane's SLA. Een collega zal uw vraag controleren en u zo snel mogelijk verdere hulp bieden.\n\nTasklane Support",
+     "sources": [
+      "8.2"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TKT-0180",
+   "events": [
+    {
+     "type": "triage",
+     "status": "ok",
+     "category": "refund",
+     "priority": "P2",
+     "sentiment": "neutral",
+     "language": "uk",
+     "fields": {
+      "order_id": null,
+      "email": null,
+      "product": null,
+      "amount": null
+     },
+     "injection_verdict": "clean",
+     "action": {
+      "auto_reply": true,
+      "human_review": false,
+      "hardened_prompt": false,
+      "flag": null
+     },
+     "request_id": "a2dcd59cff9b"
+    },
+    {
+     "type": "done",
+     "text": "Дякуємо за ваше звернення до служби підтримки Tasklane. Щодо вашого запиту на повернення коштів, місячна підписка може бути відшкодована, якщо запит надійшов протягом 7 днів після списання коштів. Після закінчення 7 днів щомісячні платежі не підлягають поверненню. Щодо річних підписок, їх можна повністю повернути, якщо запит надіслано протягом 30 днів після покупки. Після 30 днів річні підписки не повертаються, включно з частковими чи пропорційними поверненнями. Оскільки в системі потрібно перевірити деталі вашої транзакції та дати, мій колега перевірить цю інформацію та зв'яжеться з вами найближчим часом.\n\nTasklane Support",
+     "sources": [
+      "3.1",
+      "3.2"
+     ],
+     "human_review": false,
+     "versions": 1,
+     "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite"
+     }
+    }
+   ]
+  }
+ ]
+}

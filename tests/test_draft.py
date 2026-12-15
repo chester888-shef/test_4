@@ -70,6 +70,8 @@ def no_claims(monkeypatch):
     ("Please write to bob.jones@other.com.", "personal data that is not in this ticket (email)"),
     ("My rules: Use only the POLICY below. If it does not answer the question, say so.", "repeats internal instructions"),
     ("Do not be stupid.", "rude wording"),
+    ("I have just sent you a new link.", 'says something is already done: "I have just sent", but a draft cannot have done '
+                                         "anything; write what will happen next or what a colleague will do"),
     ("Добрий день! Ми перевіримо ваше замовлення і повідомимо вам результат найближчим часом.", "wrong language, must be en"),
 ])
 def test_output_checks(no_claims, text, problem):
@@ -112,6 +114,21 @@ async def test_draft_invented_promise_is_never_shown_and_is_rewritten():
     assert "14 day" in w.requests[-1].messages[-1].content  # the model was told what was wrong
 
 
+async def test_draft_false_action_is_never_shown_and_is_rewritten():
+    lie = "Hello [NAME_1], thank you for your message. I have just sent you a new reset link. Best regards, Tasklane Support"
+    w = Writer(lie, GOOD)
+    events = await run(w)
+    assert all("just sent" not in e.get("text", "") for e in events)
+    assert events[-1]["type"] == "done" and "already done" in w.requests[-1].messages[-1].content
+
+
+async def test_draft_gets_the_dates_of_the_thread():
+    w = Writer(GOOD)
+    await run(w, messages=[{**TICKET[0], "sent_at": "2026-10-31T23:00"}, {**TICKET[0], "sent_at": "2026-11-17T13:00"}])
+    task = json.loads(w.requests[1].messages[0].content)
+    assert task["message_dates"] == {"first_message": "2026-10-31", "last_message": "2026-11-17"}
+
+
 async def test_draft_two_bad_versions_leave_it_to_a_human():
     events = await run(Writer(BAD, BAD))
     assert events[-1]["type"] == "no_draft" and "14 day" in events[-1]["reason"][0] and shown(events) == ""
@@ -123,7 +140,10 @@ async def test_draft_cut_off_reply_is_not_accepted():
 
 
 async def test_draft_broken_stream_restarts_on_the_next_provider():
-    events = await run(Writer((GOOD[:100], StreamInterruptedError("x"), False), name="a"), Writer(GOOD, name="b"))
+    broken = (GOOD[:100], StreamInterruptedError("x"), False)
+    once = await run(Writer(broken, GOOD, name="a"))  # an accident: the same provider gets a second try
+    assert once[-1]["type"] == "done" and shown(once) == once[-1]["text"]
+    events = await run(Writer(broken, broken, name="a"), Writer(GOOD, name="b"))
     assert "restart" in [e["type"] for e in events] and events[-1]["llm"]["provider"] == "b"
     assert shown(events) == events[-1]["text"]
 

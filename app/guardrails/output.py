@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+from app.guardrails.actions import false_actions
 from app.guardrails.grounding import Claim, extract_claims, sentences, sources_of, ungrounded, without_sources
 from app.guardrails.input import detect_language
 from app.guardrails.pii import PLACEHOLDER_RE, RegexPIIDetector, value_key
@@ -55,6 +56,8 @@ class DraftChecker:
             where = "§" + ", §".join(cited) if cited else "the policy, no section is named"
             out += [f"{c.value:g} {c.unit} is not in {where}"
                     for c in ungrounded(extract_claims(without_sources(sentence)), allowed, self.ticket_claims)]
+        out += [f'says something is already done: "{a}", but a draft cannot have done anything; write what will happen '
+                f"next or what a colleague will do" for a in false_actions(without_sources(text))]
         for ph in sorted({m.group() for m in PLACEHOLDER_RE.finditer(text)} - self.placeholders):
             out.append(f"placeholder that is not in this ticket: {ph}")
         for s in self._pii.detect(text):  # the model never saw real data, so any it writes is invented or foreign

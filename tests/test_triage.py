@@ -138,3 +138,11 @@ def test_endpoint():
             "provider": "scripted", "model": "scripted-1", "attempts": 1}
         assert client.post("/triage", json={"messages": [{"body": "> quote"}]}).json() == {"error": "empty"}
         assert client.post("/triage", json={"messages": []}).status_code == 422
+
+
+def test_endpoints_without_any_provider_say_what_to_do():
+    with TestClient(app) as client:
+        app.state.providers = []
+        for path in ("/triage", "/draft"):
+            r = client.post(path, json={"messages": [{"body": "Refund please"}]})
+            assert r.status_code == 503 and "bedrock-fake" in r.json()["hint"]

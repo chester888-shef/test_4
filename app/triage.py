@@ -5,7 +5,7 @@ The labels follow D-004 (taxonomy), policy 6.2 (priorities) and D-007 (labeling 
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, ValidationInfo, field_validator
@@ -151,6 +151,7 @@ class SafeTicket:
     source: Redaction
     language: str
     verdict: str
+    dates: dict[str, str] = field(default_factory=dict)  # first_message, last_message: YYYY-MM-DD, if known
 
 
 def make_safe(subject: str | None, messages: list[dict]) -> SafeTicket:
@@ -158,7 +159,9 @@ def make_safe(subject: str | None, messages: list[dict]) -> SafeTicket:
     pii = RegexPIIDetector()
     source = redact(f"Subject: {subject or '-'}\n\n{transcript}", pii)
     signal = HeuristicDetector().detect(source.text, [redact(h, pii).text for h in hidden])
-    return SafeTicket(source, language, decide(signal, None))
+    sent = [str(m["sent_at"])[:10] for m in messages if m.get("sent_at")]
+    dates = {"first_message": sent[0], "last_message": sent[-1]} if sent else {}
+    return SafeTicket(source, language, decide(signal, None), dates)
 
 
 async def triage(subject: str | None, messages: list[dict], providers: list[LLMProvider]) -> TriageResult:

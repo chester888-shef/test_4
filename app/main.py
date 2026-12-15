@@ -1,6 +1,7 @@
 import json
 from contextlib import asynccontextmanager
 from dataclasses import asdict
+from datetime import datetime
 from typing import Literal
 
 from fastapi import FastAPI
@@ -57,9 +58,26 @@ async def health():
     return {"status": "ok", "db": "ok"}
 
 
+class NoProvider(Exception):
+    pass
+
+
+@app.exception_handler(NoProvider)
+async def no_provider(request, e: NoProvider):
+    return JSONResponse({"error": "no_provider", "hint": "Set GEMINI_API_KEY or GROQ_API_KEY in .env, or run the "
+                         "emulation without keys: DEFAULT_PROVIDER=bedrock-fake"}, status_code=503)
+
+
+def providers() -> list[LLMProvider]:
+    if not app.state.providers:  # never switch to the emulation silently: its answers would look real
+        raise NoProvider
+    return app.state.providers
+
+
 class MessageIn(BaseModel):
     role: Literal["customer", "agent"] = "customer"
     body: str
+    sent_at: datetime | None = None  # lets the draft see whether a period of the policy is over
     content_type: Literal["text/plain", "text/html"] = "text/plain"
 
 
@@ -75,7 +93,7 @@ async def input_rejected(request, e: InputRejected):
 
 @app.post("/triage")
 async def post_triage(ticket: TicketIn):
-    result = await triage(ticket.subject, [m.model_dump() for m in ticket.messages], app.state.providers)
+    result = await triage(ticket.subject, [m.model_dump() for m in ticket.messages], providers())
     body = asdict(result)
     attempts = body.pop("attempts")
     last = attempts[-1]
@@ -86,11 +104,12 @@ async def post_triage(ticket: TicketIn):
 @app.post("/draft")
 async def post_draft(ticket: TicketIn):
     """Server-sent events, see app/draft.py. Bad input is rejected before the stream starts, with a normal HTTP error."""
+    available = providers()
     safe = make_safe(ticket.subject, [m.model_dump() for m in ticket.messages])
     policy = load_policy(get_settings().policy_facts_path)
 
     async def events():
-        async for event in draft(safe, app.state.providers, policy):
+        async for event in draft(safe, available, policy):
             yield f"event: {event['type']}\ndata: {json.dumps(event, ensure_ascii=False)}\n\n"
 
     return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
