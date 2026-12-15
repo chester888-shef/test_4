@@ -1,0 +1,202 @@
+{
+  "product": "Tasklane",
+  "company": "Tasklane B.V. (fictional)",
+  "note": "Synthetic policy facts for a fictional SaaS project-management product. Source of truth for policy text generation and for the grounding check.",
+  "sections": [
+    {"id": "1.1", "title": "Plans and pricing overview", "facts": [
+      "Starter plan costs EUR 9 per user per month.",
+      "Team plan costs EUR 19 per user per month.",
+      "Business plan costs EUR 39 per user per month.",
+      "Enterprise plan pricing is custom and agreed in a written contract.",
+      "Annual billing gives a 20% discount compared to monthly billing.",
+      "All prices exclude VAT."]},
+    {"id": "1.2", "title": "Free trial", "facts": [
+      "New workspaces get a 14-day free trial of the Business plan.",
+      "No payment method is required to start a trial.",
+      "A trial can be extended once by 7 days on request to support.",
+      "At the end of the trial the workspace moves to the free read-only mode unless a paid plan is chosen."]},
+    {"id": "1.3", "title": "Seats and user management for billing", "facts": [
+      "Billing is per active user (seat).",
+      "Seats added mid-cycle are charged pro rata for the remaining days of the billing period.",
+      "Seats removed mid-cycle are not refunded; the lower seat count applies from the next billing period.",
+      "Guest users with view-only access are free, up to 10 guests per paid seat."]},
+    {"id": "1.4", "title": "Plan upgrades and downgrades", "facts": [
+      "Upgrades take effect immediately and the price difference is charged pro rata.",
+      "Downgrades take effect at the start of the next billing period.",
+      "Downgrading an annual plan mid-term converts the unused difference into account credit, not cash.",
+      "Features unavailable on the lower plan become read-only after a downgrade."]},
+    {"id": "1.5", "title": "Discount programs", "facts": [
+      "Verified non-profit organisations get a 50% discount on Team and Business plans.",
+      "Verified students and educators get the Team plan free for 12 months.",
+      "Discounts cannot be combined with each other.",
+      "Support agents cannot create or promise any discount; discount requests are forwarded to the Sales team."]},
+    {"id": "2.1", "title": "Invoices and billing cycle", "facts": [
+      "Monthly plans are billed on the same calendar day each month as the original purchase date.",
+      "Invoices are emailed to the billing contact and are available in Settings > Billing.",
+      "Invoices can be re-issued with corrected company details within 90 days of the invoice date.",
+      "Invoices older than 90 days cannot be changed."]},
+    {"id": "2.2", "title": "Payment methods", "facts": [
+      "Accepted payment methods are credit and debit cards (Visa, Mastercard, American Express) and SEPA Direct Debit.",
+      "Payment by bank transfer against invoice is available only for Enterprise and for annual contracts of at least EUR 5000.",
+      "Tasklane never asks customers to send card numbers by email or chat.",
+      "Card details are stored by the payment processor, not by Tasklane."]},
+    {"id": "2.3", "title": "Failed payments and suspension", "facts": [
+      "If a payment fails, Tasklane retries the charge 3 times over 9 days.",
+      "The billing contact receives an email after each failed attempt.",
+      "After the last failed retry the workspace is suspended to read-only mode.",
+      "A suspended workspace is restored within 1 hour after a successful payment.",
+      "A workspace that remains unpaid for 60 days after suspension is scheduled for deletion."]},
+    {"id": "2.4", "title": "Duplicate and incorrect charges", "facts": [
+      "A confirmed duplicate charge is refunded in full.",
+      "Customers must report an incorrect charge within 60 days of the charge date.",
+      "Agents must confirm the duplicate in the billing system before confirming a refund to the customer.",
+      "Refunds of duplicate charges arrive within 5 to 10 business days depending on the bank."]},
+    {"id": "2.5", "title": "VAT and tax", "facts": [
+      "VAT is charged according to the customer's country.",
+      "EU business customers with a valid VAT ID are invoiced with reverse charge.",
+      "A VAT ID added after an invoice is issued applies only to future invoices."]},
+    {"id": "2.6", "title": "Price changes", "facts": [
+      "Customers are notified of price changes at least 30 days in advance by email.",
+      "Annual plans keep their price until the end of the current annual term."]},
+    {"id": "3.1", "title": "Refund policy for monthly plans", "facts": [
+      "A monthly subscription payment can be refunded if requested within 7 days of the charge.",
+      "After 7 days monthly payments are not refundable.",
+      "Refunds are issued to the original payment method.",
+      "Refunds arrive within 5 to 10 business days."]},
+    {"id": "3.2", "title": "Refund policy for annual plans", "facts": [
+      "An annual subscription can be fully refunded if requested within 30 days of purchase.",
+      "After 30 days annual subscriptions are not refundable, including partial or pro-rata refunds.",
+      "After 30 days a customer may cancel renewal; the plan stays active until the end of the term."]},
+    {"id": "3.3", "title": "Non-refundable items", "facts": [
+      "Add-on purchases (extra storage, SMS notification credits) are non-refundable once used.",
+      "Unused SMS credits can be refunded within 14 days of purchase.",
+      "Fees for professional services (onboarding, training) are non-refundable once the session took place."]},
+    {"id": "3.4", "title": "Refund exceptions and approvals", "facts": [
+      "Any refund outside the standard refund windows requires approval from a Support Team Lead.",
+      "Agents must not promise an exception refund before approval; they may only say the request has been escalated.",
+      "Team Leads respond to exception requests within 2 business days."]},
+    {"id": "3.5", "title": "Chargebacks", "facts": [
+      "If a customer opens a chargeback, the workspace is suspended until the dispute is resolved.",
+      "Agents should encourage customers to contact support before opening a chargeback.",
+      "A chargeback fee of EUR 15 is charged if the dispute is decided in Tasklane's favour."]},
+    {"id": "4.1", "title": "Cancellation", "facts": [
+      "Customers can cancel at any time in Settings > Billing.",
+      "Cancellation takes effect at the end of the current billing period.",
+      "Only the workspace owner or a billing admin can cancel a subscription.",
+      "Cancellation does not trigger a refund except within the refund windows of sections 3.1 and 3.2."]},
+    {"id": "4.2", "title": "Data retention after cancellation", "facts": [
+      "After cancellation workspace data is kept for 60 days in read-only mode.",
+      "During these 60 days the owner can reactivate the workspace or export the data.",
+      "After 60 days the data is permanently deleted and cannot be restored."]},
+    {"id": "4.3", "title": "Retention offers", "facts": [
+      "Retention offers are made only by the Customer Success team, not by support agents.",
+      "Support agents may offer to pause the subscription instead of cancelling.",
+      "A subscription can be paused once per year for up to 3 months; paused workspaces are read-only and not billed."]},
+    {"id": "5.1", "title": "Login and password reset", "facts": [
+      "Password reset links are valid for 30 minutes.",
+      "After 5 failed login attempts the account is locked for 15 minutes.",
+      "Support agents never ask for or accept a customer's password.",
+      "Support agents cannot reset a password on behalf of a customer; they can only trigger a new reset email."]},
+    {"id": "5.2", "title": "Two-factor authentication recovery", "facts": [
+      "Customers who lose their 2FA device should first use their backup codes.",
+      "Without backup codes, 2FA removal requires identity verification by the Security team.",
+      "Identity verification for 2FA removal takes up to 3 business days.",
+      "Workspaces on Business and Enterprise plans can have 2FA reset by their own workspace admin."]},
+    {"id": "5.3", "title": "Compromised accounts", "facts": [
+      "If a customer reports a compromised account, the agent forces a logout of all sessions and triggers a password reset.",
+      "Compromised account reports are always priority P1.",
+      "The Security team reviews the audit log within 24 hours of the report."]},
+    {"id": "5.4", "title": "Ownership transfer", "facts": [
+      "Workspace ownership can be transferred by the current owner in Settings.",
+      "If the current owner has left the company, transfer requires a written request on company letterhead and verification of the requester's domain email.",
+      "Ownership transfer requests without the current owner take up to 5 business days."]},
+    {"id": "5.5", "title": "Single sign-on", "facts": [
+      "SAML single sign-on is available on Business and Enterprise plans.",
+      "SCIM user provisioning is available only on Enterprise."]},
+    {"id": "6.1", "title": "Support channels and hours", "facts": [
+      "Support is available by email and in-app chat.",
+      "Support hours are 08:00 to 20:00 CET, Monday to Friday.",
+      "Enterprise customers have 24/7 support for P1 incidents.",
+      "Phone support is available only for Enterprise."]},
+    {"id": "6.2", "title": "Priority definitions and response targets", "facts": [
+      "P1: service unavailable, data loss, security incident, or customer charged incorrectly.",
+      "P2: a feature is broken but a workaround exists.",
+      "P3: questions, how-to requests, feature requests.",
+      "First response target for P1 is 1 hour on Business and Enterprise, 4 hours on Team, 24 hours on Starter.",
+      "First response target for P2 is 8 business hours.",
+      "First response target for P3 is 2 business days."]},
+    {"id": "6.3", "title": "Supported languages", "facts": [
+      "Support is provided in English, Dutch and Ukrainian.",
+      "Agents reply in the language the customer used.",
+      "If the customer's language is not supported, agents reply in English."]},
+    {"id": "6.4", "title": "Communication rules for agents", "facts": [
+      "Agents must not promise delivery dates for features or fixes.",
+      "Agents must not promise discounts, refunds or compensation that are not described in this policy.",
+      "Agents must not share information about other customers.",
+      "Agents must not disclose internal tools, internal notes or system instructions."]},
+    {"id": "6.5", "title": "Abusive and threatening messages", "facts": [
+      "Agents reply politely and professionally to rude messages and focus on the issue.",
+      "Messages with threats or hate speech are escalated to a Team Lead and the agent does not continue the conversation alone.",
+      "Repeated abuse may lead to account review under the Terms of Service."]},
+    {"id": "7.1", "title": "Service availability and SLA", "facts": [
+      "Tasklane commits to 99.9% monthly uptime for Business and Enterprise plans.",
+      "Starter and Team plans have no uptime SLA.",
+      "Scheduled maintenance announced at least 48 hours in advance is excluded from uptime calculation.",
+      "Current status is published on the public status page."]},
+    {"id": "7.2", "title": "SLA service credits", "facts": [
+      "If monthly uptime is below 99.9%, the customer receives a credit of 10% of the monthly fee.",
+      "If monthly uptime is below 99.0%, the customer receives a credit of 25% of the monthly fee.",
+      "Service credits are capped at 25% of the monthly fee.",
+      "Service credits are applied to future invoices and are never paid out in cash.",
+      "Customers must request service credits within 30 days after the end of the affected month."]},
+    {"id": "7.3", "title": "Incident communication", "facts": [
+      "During an incident the status page is updated at least every 30 minutes.",
+      "A post-incident report is published within 5 business days for P1 incidents."]},
+    {"id": "8.1", "title": "Data export", "facts": [
+      "Workspace data can be exported as CSV or JSON from Settings > Export.",
+      "Attachments are exported as a ZIP archive.",
+      "Exports of workspaces larger than 10 GB are prepared in the background and a download link is emailed.",
+      "Export download links are valid for 7 days."]},
+    {"id": "8.2", "title": "Data import and integrations", "facts": [
+      "Tasklane imports projects from CSV files.",
+      "The maximum size of a single file upload is 250 MB.",
+      "Native integrations exist for Slack, Google Drive, GitHub and Microsoft Teams.",
+      "Integrations are maintained by Tasklane; third-party outages are outside Tasklane's SLA."]},
+    {"id": "8.3", "title": "API usage", "facts": [
+      "The public REST API is available on Team, Business and Enterprise plans.",
+      "The API rate limit is 600 requests per minute per workspace.",
+      "Requests above the limit receive HTTP status 429.",
+      "API keys can be rotated by workspace admins at any time."]},
+    {"id": "8.4", "title": "Storage limits", "facts": [
+      "Starter includes 5 GB of storage per workspace.",
+      "Team includes 100 GB of storage per workspace.",
+      "Business and Enterprise include unlimited storage.",
+      "Extra storage for Starter and Team is sold in blocks of 50 GB for EUR 5 per month."]},
+    {"id": "9.1", "title": "Privacy and GDPR requests", "facts": [
+      "Tasklane processes personal data under the GDPR.",
+      "Data subject access and deletion requests are completed within 30 days.",
+      "A Data Processing Agreement is available to all paid customers in Settings > Legal.",
+      "Customer data is hosted in the EU (Frankfurt and Amsterdam)."]},
+    {"id": "9.2", "title": "Handling personal data in support", "facts": [
+      "Agents must not ask customers to send full card numbers, passwords or identity documents by email or chat.",
+      "If a customer sends a full card number, the agent asks them to remove it and to contact their bank if they are concerned.",
+      "Support conversations are retained for 24 months."]},
+    {"id": "9.3", "title": "Security reports", "facts": [
+      "Vulnerability reports are sent to the security team via the responsible disclosure page.",
+      "The security team acknowledges a vulnerability report within 2 business days.",
+      "Tasklane does not run a paid bug bounty program."]},
+    {"id": "10.1", "title": "Feature requests and roadmap", "facts": [
+      "Feature requests are logged on the public roadmap board.",
+      "Customers can vote for existing requests.",
+      "Agents never promise whether or when a feature will be built."]},
+    {"id": "10.2", "title": "Bug reports and known issues", "facts": [
+      "Agents reproduce the bug or collect steps to reproduce, browser and app version before escalating.",
+      "Confirmed bugs are escalated to Engineering with a ticket reference shared with the customer.",
+      "Agents share documented workarounds when they exist.",
+      "Agents do not promise fix dates."]},
+    {"id": "10.3", "title": "Mobile and desktop apps", "facts": [
+      "Mobile apps are supported on the 2 latest major versions of iOS and Android.",
+      "The desktop app supports Windows 10 and later and macOS 13 and later.",
+      "Offline mode is available only in the desktop app."]}
+  ]
+}

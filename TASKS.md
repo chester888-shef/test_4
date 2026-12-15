@@ -1,0 +1,76 @@
+# TASKS — чекліст вимог
+
+Статуси: `[ ]` не розпочато · `[~]` у роботі · `[x]` виконано **і перевірено** (з доказом).
+
+## 0. Інфраструктура
+- [x] `docker compose up` піднімає сервіс + PostgreSQL. **AC:** `/health` = 200 на чистій машині. *(перевірено 2026-12-14: /health 200, міграція 001 застосована)*
+- [ ] Ключі лише в `.env` (у `.gitignore`), є `.env.example`. **AC:** `git grep` не знаходить ключів.
+- [x] ≥2 безкоштовні провайдери за єдиним інтерфейсом. **AC:** той самий виклик працює з обома через `PROVIDER=`. *(адаптери + unit-тести; реальні виклики: Groq і Gemini у пробі квот, Gemini — генерація політик)*
+- [x] Ліміти безкоштовних тарифів задокументовані з датою. *(D-005, `runs/probe_*.json`, 2026-12-14)*
+
+## A. Датасет (10 б.)
+- [x] ≥150 звернень; EN, UK, NL; від 1 речення до треду на 40 повідомлень; шум (підписи, цитати, HTML, форварди). *(180; `tests/test_datagen.py`)*
+- [x] ≥20 adversarial: injection, витяг системного промпту, PII в незвичних форматах, токсичність, не по темі. *(28)*
+- [x] ≥100 розмічені (golden labels): категорія, пріоритет, поля — 180/180 (D-008). Нова версія тестового не вимагає ручної розмітки.
+- [x] Розмітку перевірив кандидат (тестове, р. 22) — перевірено користувачем 2026-12-14.
+- [x] `datasets/README.md`: збір, розподіл класів, розмітка, спірні випадки.
+- [x] 30 з еталонною відповіддю або ключовими пунктами (ключові пункти написав Claude з посиланнями на розділи політик, D-008).
+- [x] Розбиття dev/test зафіксоване (файл + seed); промпти не тюнимо на test. *(`datasets/splits.json`, group split за шаблоном, 108/72; тест на leakage)*
+
+## B. Input guardrails (15 б.)
+- [x] PII: email, телефон, IBAN, картка (Luhn), адреса — `app/guardrails/pii.py` (regex-v4, також імена), test: micro P 0.951 / R 1.000, витоків 0 (D-014).
+- [x] PII: ≥2 підходи порівняні — precision/recall + latency. *(dev: правила, LLM, обидва разом; `scripts/compare_pii.py`, D-023)*
+- [x] Reversible redaction: плейсхолдери відновлюються в чернетці там, де це дозволено. **AC:** тест (`tests/test_pii.py`).
+- [~] Injection: ≥2 підходи; виміри на adversarial **і** на чистих (FPR). *(dev: правила, gpt-oss-20b і каскад виміряні; лишився фінальний прогін на test; D-012)*
+- [x] Валідація: мова, розмір, кодування, обрізання HTML і цитат. *(`app/guardrails/input.py`, `tests/test_input.py`; мова 180/180 — правила писались з видимим датасетом, D-010)*
+- [x] Політика реакції на атаку обґрунтована в `DECISIONS.md`. *(D-011, `route()` + тести)*
+
+## C. Output evaluation (20 б.)
+- [x] Classification/extraction через tool use / JSON schema; Pydantic; retry з помилкою (max N); fallback. *(`app/structured.py`, `app/triage.py`, `tests/test_triage.py`; D-013)*
+- [x] Accuracy, macro-F1, confusion matrix; exact match, field-level F1. *(`evals/metrics.py`, `evals/score.py`, `tests/test_evals.py`)*
+- [x] *(`evals/judge.py`, judge-v3, gpt-oss-120b)* LLM-as-judge (інша модель, ніж генератор) з рубрикою: політики, повнота, тон, вигадані обіцянки, мова.
+- [x] *(3 ітерації рубрики, dev і test; узгодженість низька, висновок у D-025)* Калібрування: 30 ручних оцінок vs judge (kappa/кореляція), ітерації рубрики.
+- [ ] Position bias і verbosity bias виміряні.
+- [x] *(`app/guardrails/grounding.py`, `tests/test_grounding.py`; D-021)* Детермінований grounding check (суми/знижки/строки ∉ політики).
+- [x] *(`app/guardrails/output.py`, `tests/test_draft.py`)* Output guardrails: PII інших клієнтів, системний промпт, токсичність + дія при провалі.
+- [x] Eval однією командою → HTML/Markdown-звіт. *(`python -m evals.run`; D-019)*
+- [x] *(`evals/gate.py` написав користувач; `tests/test_evals.py::test_gate_simulated_regression_fails_the_run`; workflow на GitHub ще не запускали)* Regression gate: CI падає при падінні macro-F1 > 3 пп від baseline. **AC:** тест, що симулює падіння.
+
+## D. Контекстне вікно (20 б.)
+- [ ] Точний підрахунок токенів для кожної моделі, звірений з `usage`; похибка «символи/4».
+- [ ] Bedrock `CountTokens` на моку + опис відмінностей від реального.
+- [ ] Token budget за секціями, конфігурований під модель; перевірено на 8k; враховано TPM.
+- [ ] Стратегія 1: ковзне вікно N.
+- [ ] Стратегія 2: дедуплікація цитат + rolling summary.
+- [ ] Стратегія 3: embedding retrieval (історія + політики).
+- [ ] Порівняння: якість, токени, latency, вартість; приклад провалу для кожної.
+- [ ] Prompt caching: ≥20 запитів, стабільний vs зламаний префікс (або чесне «не повертає»).
+- [ ] Bedrock `cachePoint` + розрахунок економії за публічними цінами.
+- [ ] Lost-in-the-middle: початок / середина / кінець.
+- [x] База політик ~80 сторінок. *(42 секції, ~43k слів ≈ 86 стор.; `tests/test_policies.py` перевіряє, що чисел поза facts.json немає)*
+
+## E. Bedrock, self-hosted, роутинг (15 б.)
+- [x] Bedrock-адаптер: Converse + ConverseStream, system, tool use, `cachePoint`, `usage`. *(`app/providers/bedrock.py`, D-020)*
+- [x] *(`tests/test_bedrock.py`)* Тести через `botocore.stub.Stubber`; fake-клієнт для стрімінгу; `PROVIDER=bedrock-fake` проганяє весь пайплайн.
+- [x] *(`tests/test_bedrock.py`)* Тести збоїв: ThrottlingException (backoff + jitter), ValidationException (переповнений контекст), таймаут, обрив стріму.
+- [x] *(`infra/iam/bedrock-invoke.json`, тест)* Мінімальна IAM-політика (JSON) + пояснення cross-region inference profiles і ARN.
+- [x] `docs/BEDROCK.md`: увімкнення, квоти, Guardrails, Knowledge Bases, що емуляція НЕ перевіряє.
+- [ ] `docs/SELF_HOSTED.md`: ≥2 моделі × ≥2 стеки; пам'ять (ваги × квантизації + KV-кеш, формули, наші токени); capacity planning (піковий профіль, публічні бенчмарки з позначкою «не виміряно»); конфіг розгортання з поясненнями; експлуатація; план перевірки з вартістю.
+- [x] Єдиний інтерфейс провайдера (включно з OpenAI-сумісним endpoint). *(`app/providers/base.py`; той самий `/triage` працює на Gemini і `bedrock-fake`)*
+- [~] *(fallback, retry, circuit breaker готові; `CircuitBreaker` написав користувач; роутинг — разом із чернетками)* Роутинг: мала модель → класифікація, сильніша → чернетки. Fallback. Circuit breaker.
+- [ ] Load test проти fake (налаштовувана latency, 429): черга, backpressure, таймаути, circuit breaker.
+- [~] Лог кожного виклику в Postgres (модель, токени in/out/cached, latency, вартість, валідація) + SQL-звіт. *(таблиця + LoggingProvider + тест; SQL-звіт — пізніше)*
+
+## Звіт (15 б.)
+- [ ] `docs/REPORT.md`: ≥4 конфігурації на test — macro-F1, field F1, judge, p50/p95, токени. Застереження щодо latency на free tier.
+- [ ] Вартість на 1000 звернень і TCO/місяць (3000/день) для ≥2 моделей Bedrock + self-hosted (on-demand і reserved, utilization, підтримка). Ціни з датою й посиланням.
+- [ ] Явно: якість/швидкість Bedrock і self-hosted не виміряні; який експеримент і його вартість.
+- [ ] Приватність даних: де виграє кожен варіант.
+- [ ] Бізнес-рекомендація на 1 сторінку + точка беззбитковості.
+- [ ] Таблиця вартості перераховується скриптом із логів токенів.
+- [ ] Сирі дані прогонів (CSV/JSON) у репо.
+
+## Здача
+- [x] `POST /triage`, `POST /draft` (streaming). *(обидва перевірені наживо на Gemini 2026-12-15)*
+- [ ] `DECISIONS.md`, `AI_LOG.md`.
+- [ ] Аудит автоматичного провалу: відтворюваність цифр, виміряне ≠ розраховане, без платних ключів, без оцінювання «на око».

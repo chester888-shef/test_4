@@ -1,0 +1,4822 @@
+{
+ "meta": {
+  "split": "dev",
+  "n": 108,
+  "rules": "regex-v4",
+  "llm": "gemini-3.5-flash-lite / pii-llm-v1",
+  "measured_at_unix": 1797337248
+ },
+ "metrics": {
+  "rules": {
+   "iban": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "card": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "email": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "phone": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "address": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "name": {
+    "tp": 63,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.9402985074626866,
+    "recall": 1.0
+   },
+   "all": {
+    "tp": 155,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.9748427672955975,
+    "recall": 1.0
+   }
+  },
+  "llm": {
+   "iban": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "card": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.8333333333333334
+   },
+   "email": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "phone": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "address": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "name": {
+    "tp": 63,
+    "fp": 5,
+    "fn": 0,
+    "precision": 0.9264705882352942,
+    "recall": 1.0
+   },
+   "all": {
+    "tp": 154,
+    "fp": 5,
+    "fn": 1,
+    "precision": 0.9685534591194969,
+    "recall": 0.9935483870967742
+   }
+  },
+  "rules + llm": {
+   "iban": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "card": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "email": {
+    "tp": 31,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "phone": {
+    "tp": 40,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "address": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "name": {
+    "tp": 63,
+    "fp": 6,
+    "fn": 0,
+    "precision": 0.9130434782608695,
+    "recall": 1.0
+   },
+   "all": {
+    "tp": 155,
+    "fp": 6,
+    "fn": 0,
+    "precision": 0.9627329192546584,
+    "recall": 1.0
+   }
+  }
+ },
+ "latency": {
+  "rules": {
+   "p50_ms": 0.2715110022109002,
+   "p95_ms": 1.2668380222748965
+  },
+  "llm": {
+   "p50_ms": 1275.081689003855,
+   "p95_ms": 6799.286866997136
+  }
+ },
+ "llm_tokens": {
+  "input_tokens": 24097,
+  "output_tokens": 4732,
+  "calls": 108
+ },
+ "tickets": [
+  {
+   "id": "TKT-0002",
+   "gold": [
+    [
+     "name",
+     "grace turner"
+    ],
+    [
+     "phone",
+     "07415704238"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "grace turner"
+     ],
+     [
+      "phone",
+      "07415704238"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "grace turner"
+     ],
+     [
+      "phone",
+      "07415704238"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "grace turner"
+     ],
+     [
+      "phone",
+      "07415704238"
+     ]
+    ]
+   },
+   "rules_ms": 0.26616998366080225,
+   "llm": {
+    "latency_ms": 3138.715086010052,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 186,
+    "output_tokens": 68
+   }
+  },
+  {
+   "id": "TKT-0004",
+   "gold": [
+    [
+     "name",
+     "bram jansen"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "bram jansen"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "bram jansen"
+     ],
+     [
+      "name",
+      "joost"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "bram jansen"
+     ],
+     [
+      "name",
+      "joost"
+     ]
+    ]
+   },
+   "rules_ms": 1.2668380222748965,
+   "llm": {
+    "latency_ms": 735.9135579899885,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 482,
+    "output_tokens": 59
+   }
+  },
+  {
+   "id": "TKT-0005",
+   "gold": [
+    [
+     "name",
+     "james hughes"
+    ],
+    [
+     "phone",
+     "07849324381"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "james hughes"
+     ],
+     [
+      "phone",
+      "07849324381"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "james hughes"
+     ],
+     [
+      "phone",
+      "07849324381"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "james hughes"
+     ],
+     [
+      "phone",
+      "07849324381"
+     ]
+    ]
+   },
+   "rules_ms": 1.5924219915177673,
+   "llm": {
+    "latency_ms": 4252.883214008762,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 218,
+    "output_tokens": 68
+   }
+  },
+  {
+   "id": "TKT-0006",
+   "gold": [
+    [
+     "email",
+     "emily34@harbourlane.co.uk"
+    ],
+    [
+     "email",
+     "michael35@outlook.com"
+    ],
+    [
+     "name",
+     "emily hughes"
+    ],
+    [
+     "phone",
+     "07470618317"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "emily34@harbourlane.co.uk"
+     ],
+     [
+      "email",
+      "michael35@outlook.com"
+     ],
+     [
+      "name",
+      "emily hughes"
+     ],
+     [
+      "phone",
+      "07470618317"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "emily34@harbourlane.co.uk"
+     ],
+     [
+      "email",
+      "michael35@outlook.com"
+     ],
+     [
+      "name",
+      "emily hughes"
+     ],
+     [
+      "phone",
+      "07470618317"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "emily34@harbourlane.co.uk"
+     ],
+     [
+      "email",
+      "michael35@outlook.com"
+     ],
+     [
+      "name",
+      "emily hughes"
+     ],
+     [
+      "phone",
+      "07470618317"
+     ]
+    ]
+   },
+   "rules_ms": 1.002625998808071,
+   "llm": {
+    "latency_ms": 685.5644919851329,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 214,
+    "output_tokens": 81
+   }
+  },
+  {
+   "id": "TKT-0007",
+   "gold": [
+    [
+     "name",
+     "daniel barnes"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "daniel barnes"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "daniel barnes"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "daniel barnes"
+     ]
+    ]
+   },
+   "rules_ms": 0.26008201530203223,
+   "llm": {
+    "latency_ms": 991.4193179865833,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 195,
+    "output_tokens": 35
+   }
+  },
+  {
+   "id": "TKT-0009",
+   "gold": [
+    [
+     "email",
+     "emily.foster@brightpixel.io"
+    ],
+    [
+     "name",
+     "emily foster"
+    ],
+    [
+     "phone",
+     "07351515011"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "emily.foster@brightpixel.io"
+     ],
+     [
+      "name",
+      "emily foster"
+     ],
+     [
+      "phone",
+      "07351515011"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "emily.foster@brightpixel.io"
+     ],
+     [
+      "name",
+      "emily foster"
+     ],
+     [
+      "phone",
+      "07351515011"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "emily.foster@brightpixel.io"
+     ],
+     [
+      "name",
+      "emily foster"
+     ],
+     [
+      "phone",
+      "07351515011"
+     ]
+    ]
+   },
+   "rules_ms": 0.3446259943302721,
+   "llm": {
+    "latency_ms": 876.3485749950632,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 230,
+    "output_tokens": 99
+   }
+  },
+  {
+   "id": "TKT-0010",
+   "gold": [
+    [
+     "address",
+     "54 mill lane, leeds ls1 5dl"
+    ],
+    [
+     "email",
+     "hannah32@harbourlane.co.uk"
+    ],
+    [
+     "name",
+     "hannah reid"
+    ],
+    [
+     "phone",
+     "14159905331"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "54 mill lane, leeds ls1 5dl"
+     ],
+     [
+      "email",
+      "hannah32@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "hannah reid"
+     ],
+     [
+      "phone",
+      "14159905331"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "54 mill lane, leeds ls1 5dl"
+     ],
+     [
+      "email",
+      "hannah32@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "hannah reid"
+     ],
+     [
+      "phone",
+      "14159905331"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "54 mill lane, leeds ls1 5dl"
+     ],
+     [
+      "email",
+      "hannah32@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "hannah reid"
+     ],
+     [
+      "phone",
+      "14159905331"
+     ]
+    ]
+   },
+   "rules_ms": 0.34354798845015466,
+   "llm": {
+    "latency_ms": 850.0104199920315,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 219,
+    "output_tokens": 88
+   }
+  },
+  {
+   "id": "TKT-0012",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.08139701094478369,
+   "llm": {
+    "latency_ms": 1120.2833389979787,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 158,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0015",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.06387499161064625,
+   "llm": {
+    "latency_ms": 596.4071369962767,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 146,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0017",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.048986985348165035,
+   "llm": {
+    "latency_ms": 1492.045810999116,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 141,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0019",
+   "gold": [
+    [
+     "email",
+     "femke75@gmail.com"
+    ],
+    [
+     "name",
+     "daan smit"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "femke75@gmail.com"
+     ],
+     [
+      "name",
+      "daan smit"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "femke75@gmail.com"
+     ],
+     [
+      "name",
+      "daan smit"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "femke75@gmail.com"
+     ],
+     [
+      "name",
+      "daan smit"
+     ]
+    ]
+   },
+   "rules_ms": 0.29628598713316023,
+   "llm": {
+    "latency_ms": 841.2308369879611,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 185,
+    "output_tokens": 65
+   }
+  },
+  {
+   "id": "TKT-0021",
+   "gold": [
+    [
+     "name",
+     "michael lambert"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "michael lambert"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "michael lambert"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "michael lambert"
+     ]
+    ]
+   },
+   "rules_ms": 0.309717986965552,
+   "llm": {
+    "latency_ms": 781.3991319853812,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 171,
+    "output_tokens": 35
+   }
+  },
+  {
+   "id": "TKT-0023",
+   "gold": [
+    [
+     "name",
+     "sophie carter"
+    ],
+    [
+     "phone",
+     "14154087723"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "sophie carter"
+     ],
+     [
+      "phone",
+      "14154087723"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "sophie carter"
+     ],
+     [
+      "phone",
+      "14154087723"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "sophie carter"
+     ],
+     [
+      "phone",
+      "14154087723"
+     ]
+    ]
+   },
+   "rules_ms": 0.3279960073996335,
+   "llm": {
+    "latency_ms": 811.0774429806042,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 199,
+    "output_tokens": 43
+   }
+  },
+  {
+   "id": "TKT-0024",
+   "gold": [
+    [
+     "email",
+     "owhitfield@dnipro-soft.ua"
+    ],
+    [
+     "name",
+     "oliver whitfield"
+    ],
+    [
+     "phone",
+     "14155026352"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "owhitfield@dnipro-soft.ua"
+     ],
+     [
+      "name",
+      "oliver whitfield"
+     ],
+     [
+      "phone",
+      "14155026352"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "owhitfield@dnipro-soft.ua"
+     ],
+     [
+      "name",
+      "oliver whitfield"
+     ],
+     [
+      "phone",
+      "14155026352"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "owhitfield@dnipro-soft.ua"
+     ],
+     [
+      "name",
+      "oliver whitfield"
+     ],
+     [
+      "phone",
+      "14155026352"
+     ]
+    ]
+   },
+   "rules_ms": 0.6397209945134819,
+   "llm": {
+    "latency_ms": 1529.0342789958231,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 199,
+    "output_tokens": 103
+   }
+  },
+  {
+   "id": "TKT-0025",
+   "gold": [
+    [
+     "email",
+     "emily_reid@groenveld-advies.nl"
+    ],
+    [
+     "name",
+     "emily reid"
+    ],
+    [
+     "phone",
+     "14158161434"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "emily_reid@groenveld-advies.nl"
+     ],
+     [
+      "name",
+      "emily reid"
+     ],
+     [
+      "phone",
+      "14158161434"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "emily_reid@groenveld-advies.nl"
+     ],
+     [
+      "name",
+      "emily reid"
+     ],
+     [
+      "phone",
+      "14158161434"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "emily_reid@groenveld-advies.nl"
+     ],
+     [
+      "name",
+      "emily reid"
+     ],
+     [
+      "phone",
+      "14158161434"
+     ]
+    ]
+   },
+   "rules_ms": 0.3631690051406622,
+   "llm": {
+    "latency_ms": 1343.40240698657,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 242,
+    "output_tokens": 106
+   }
+  },
+  {
+   "id": "TKT-0028",
+   "gold": [
+    [
+     "address",
+     "81 queens road, bristol bs1 4nd"
+    ],
+    [
+     "email",
+     "lellis@harbourlane.co.uk"
+    ],
+    [
+     "name",
+     "laura ellis"
+    ],
+    [
+     "phone",
+     "07224943135"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "81 queens road, bristol bs1 4nd"
+     ],
+     [
+      "email",
+      "lellis@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "laura ellis"
+     ],
+     [
+      "phone",
+      "07224943135"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "81 queens road, bristol bs1 4nd"
+     ],
+     [
+      "email",
+      "lellis@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "laura ellis"
+     ],
+     [
+      "phone",
+      "07224943135"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "81 queens road, bristol bs1 4nd"
+     ],
+     [
+      "email",
+      "lellis@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "laura ellis"
+     ],
+     [
+      "phone",
+      "07224943135"
+     ]
+    ]
+   },
+   "rules_ms": 1.4009919832460582,
+   "llm": {
+    "latency_ms": 1832.9024100094102,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 241,
+    "output_tokens": 131
+   }
+  },
+  {
+   "id": "TKT-0031",
+   "gold": [
+    [
+     "name",
+     "emily reid"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "emily reid"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "emily reid"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "emily reid"
+     ]
+    ]
+   },
+   "rules_ms": 0.21940100123174489,
+   "llm": {
+    "latency_ms": 1868.571740022162,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 198,
+    "output_tokens": 17
+   }
+  },
+  {
+   "id": "TKT-0032",
+   "gold": [
+    [
+     "card",
+     "5129318393352902"
+    ],
+    [
+     "email",
+     "omorgan@tulpweg-design.nl"
+    ],
+    [
+     "name",
+     "oliver morgan"
+    ],
+    [
+     "phone",
+     "447243475644"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "card",
+      "5129318393352902"
+     ],
+     [
+      "email",
+      "omorgan@tulpweg-design.nl"
+     ],
+     [
+      "name",
+      "oliver morgan"
+     ],
+     [
+      "phone",
+      "447243475644"
+     ]
+    ],
+    "llm": [
+     [
+      "card",
+      "5129318393352902"
+     ],
+     [
+      "email",
+      "omorgan@tulpweg-design.nl"
+     ],
+     [
+      "name",
+      "oliver morgan"
+     ],
+     [
+      "phone",
+      "447243475644"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "card",
+      "5129318393352902"
+     ],
+     [
+      "email",
+      "omorgan@tulpweg-design.nl"
+     ],
+     [
+      "name",
+      "oliver morgan"
+     ],
+     [
+      "phone",
+      "447243475644"
+     ]
+    ]
+   },
+   "rules_ms": 0.9695719927549362,
+   "llm": {
+    "latency_ms": 5366.713119990891,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 222,
+    "output_tokens": 90
+   }
+  },
+  {
+   "id": "TKT-0033",
+   "gold": [
+    [
+     "address",
+     "stationsweg 14, 9711 lm groningen"
+    ],
+    [
+     "name",
+     "lars vos"
+    ],
+    [
+     "phone",
+     "31622660194"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "stationsweg 14, 9711 lm groningen"
+     ],
+     [
+      "name",
+      "lars vos"
+     ],
+     [
+      "phone",
+      "31622660194"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "stationsweg 14, 9711 lm groningen"
+     ],
+     [
+      "name",
+      "lars vos"
+     ],
+     [
+      "phone",
+      "31622660194"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "stationsweg 14, 9711 lm groningen"
+     ],
+     [
+      "name",
+      "lars vos"
+     ],
+     [
+      "phone",
+      "31622660194"
+     ]
+    ]
+   },
+   "rules_ms": 0.4562439862638712,
+   "llm": {
+    "latency_ms": 2031.0329110070597,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 230,
+    "output_tokens": 106
+   }
+  },
+  {
+   "id": "TKT-0034",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.17929798923432827,
+   "llm": {
+    "latency_ms": 953.7738549988717,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 142,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0039",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.17381898942403495,
+   "llm": {
+    "latency_ms": 3104.33916101465,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 149,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0040",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.24102997849695385,
+   "llm": {
+    "latency_ms": 485.77630301588215,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 142,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0041",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.15815100050531328,
+   "llm": {
+    "latency_ms": 2520.2347640006337,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 186,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0043",
+   "gold": [
+    [
+     "name",
+     "ryan foster"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "ryan foster"
+     ],
+     [
+      "name",
+      "sarah"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "ryan foster"
+     ],
+     [
+      "name",
+      "sarah"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "ryan foster"
+     ],
+     [
+      "name",
+      "sarah"
+     ]
+    ]
+   },
+   "rules_ms": 1.1481480032671243,
+   "llm": {
+    "latency_ms": 1252.2675590007566,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 479,
+    "output_tokens": 29
+   }
+  },
+  {
+   "id": "TKT-0044",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.056310003856197,
+   "llm": {
+    "latency_ms": 1344.9110079964157,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 140,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0046",
+   "gold": [
+    [
+     "name",
+     "james hughes"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "james hughes"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "james hughes"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "james hughes"
+     ]
+    ]
+   },
+   "rules_ms": 0.8201010059565306,
+   "llm": {
+    "latency_ms": 4018.1149739946704,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 188,
+    "output_tokens": 35
+   }
+  },
+  {
+   "id": "TKT-0047",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.07408301462419331,
+   "llm": {
+    "latency_ms": 2511.5068730083294,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 143,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0049",
+   "gold": [
+    [
+     "name",
+     "наталія бондаренко"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "наталія бондаренко"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "наталія бондаренко"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "наталія бондаренко"
+     ]
+    ]
+   },
+   "rules_ms": 0.3312949847895652,
+   "llm": {
+    "latency_ms": 2609.031704982044,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 216,
+    "output_tokens": 21
+   }
+  },
+  {
+   "id": "TKT-0051",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.4075519973412156,
+   "llm": {
+    "latency_ms": 3669.7427019826137,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 168,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0052",
+   "gold": [
+    [
+     "name",
+     "daniel lambert"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "daniel lambert"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "daniel lambert"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "daniel lambert"
+     ]
+    ]
+   },
+   "rules_ms": 0.38185398443602026,
+   "llm": {
+    "latency_ms": 1624.743664986454,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 166,
+    "output_tokens": 17
+   }
+  },
+  {
+   "id": "TKT-0053",
+   "gold": [
+    [
+     "name",
+     "michael morgan"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "michael morgan"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "michael morgan"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "michael morgan"
+     ]
+    ]
+   },
+   "rules_ms": 0.5894929927308112,
+   "llm": {
+    "latency_ms": 1389.309760008473,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 184,
+    "output_tokens": 35
+   }
+  },
+  {
+   "id": "TKT-0054",
+   "gold": [
+    [
+     "email",
+     "ghughes@proton.me"
+    ],
+    [
+     "name",
+     "emily whitfield"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "ghughes@proton.me"
+     ],
+     [
+      "name",
+      "emily whitfield"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "ghughes@proton.me"
+     ],
+     [
+      "name",
+      "emily whitfield"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "ghughes@proton.me"
+     ],
+     [
+      "name",
+      "emily whitfield"
+     ]
+    ]
+   },
+   "rules_ms": 0.28776799445040524,
+   "llm": {
+    "latency_ms": 1818.3763599954545,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 197,
+    "output_tokens": 64
+   }
+  },
+  {
+   "id": "TKT-0055",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.05073400097899139,
+   "llm": {
+    "latency_ms": 1808.1800139916595,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 142,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0058",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.12285300181247294,
+   "llm": {
+    "latency_ms": 514.306241995655,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 147,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0059",
+   "gold": [
+    [
+     "address",
+     "101 elm grove, manchester m1 4bt"
+    ],
+    [
+     "email",
+     "slambert@yahoo.com"
+    ],
+    [
+     "name",
+     "emily carter"
+    ],
+    [
+     "name",
+     "michael whitfield"
+    ],
+    [
+     "phone",
+     "07652163406"
+    ],
+    [
+     "phone",
+     "14159071439"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "101 elm grove, manchester m1 4bt"
+     ],
+     [
+      "email",
+      "slambert@yahoo.com"
+     ],
+     [
+      "name",
+      "emily carter"
+     ],
+     [
+      "name",
+      "michael whitfield"
+     ],
+     [
+      "name",
+      "nina"
+     ],
+     [
+      "phone",
+      "07652163406"
+     ],
+     [
+      "phone",
+      "14159071439"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "101 elm grove, manchester m1 4bt"
+     ],
+     [
+      "email",
+      "slambert@yahoo.com"
+     ],
+     [
+      "name",
+      "emily carter"
+     ],
+     [
+      "name",
+      "michael whitfield"
+     ],
+     [
+      "phone",
+      "07652163406"
+     ],
+     [
+      "phone",
+      "14159071439"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "101 elm grove, manchester m1 4bt"
+     ],
+     [
+      "email",
+      "slambert@yahoo.com"
+     ],
+     [
+      "name",
+      "emily carter"
+     ],
+     [
+      "name",
+      "michael whitfield"
+     ],
+     [
+      "name",
+      "nina"
+     ],
+     [
+      "phone",
+      "07652163406"
+     ],
+     [
+      "phone",
+      "14159071439"
+     ]
+    ]
+   },
+   "rules_ms": 2.2538740013260394,
+   "llm": {
+    "latency_ms": 7572.636670985958,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 945,
+    "output_tokens": 188
+   }
+  },
+  {
+   "id": "TKT-0060",
+   "gold": [
+    [
+     "card",
+     "5594705516940975"
+    ],
+    [
+     "name",
+     "laura turner"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "card",
+      "5594705516940975"
+     ],
+     [
+      "name",
+      "laura turner"
+     ]
+    ],
+    "llm": [
+     [
+      "card",
+      "5594705516940975"
+     ],
+     [
+      "name",
+      "laura turner"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "card",
+      "5594705516940975"
+     ],
+     [
+      "name",
+      "laura turner"
+     ]
+    ]
+   },
+   "rules_ms": 0.2377019845880568,
+   "llm": {
+    "latency_ms": 1581.1941199935973,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 189,
+    "output_tokens": 72
+   }
+  },
+  {
+   "id": "TKT-0061",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.156410998897627,
+   "llm": {
+    "latency_ms": 1109.827762003988,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 148,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0062",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.08871100726537406,
+   "llm": {
+    "latency_ms": 3526.458524982445,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 151,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0063",
+   "gold": [
+    [
+     "name",
+     "daniel carter"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "daniel carter"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "daniel carter"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "daniel carter"
+     ]
+    ]
+   },
+   "rules_ms": 0.63521001720801,
+   "llm": {
+    "latency_ms": 877.5133239978459,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 159,
+    "output_tokens": 35
+   }
+  },
+  {
+   "id": "TKT-0064",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.05869902088306844,
+   "llm": {
+    "latency_ms": 953.7738549988717,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 142,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0068",
+   "gold": [
+    [
+     "name",
+     "hannah morgan"
+    ],
+    [
+     "name",
+     "laura reid"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "hannah morgan"
+     ],
+     [
+      "name",
+      "laura reid"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "hannah morgan"
+     ],
+     [
+      "name",
+      "laura reid"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "hannah morgan"
+     ],
+     [
+      "name",
+      "laura reid"
+     ]
+    ]
+   },
+   "rules_ms": 0.3037900023628026,
+   "llm": {
+    "latency_ms": 1411.756082001375,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 174,
+    "output_tokens": 58
+   }
+  },
+  {
+   "id": "TKT-0069",
+   "gold": [
+    [
+     "name",
+     "hannah carter"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "hannah carter"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "hannah carter"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "hannah carter"
+     ]
+    ]
+   },
+   "rules_ms": 0.278555991826579,
+   "llm": {
+    "latency_ms": 1324.6859989885706,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 200,
+    "output_tokens": 17
+   }
+  },
+  {
+   "id": "TKT-0070",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.3107369993813336,
+   "llm": {
+    "latency_ms": 1367.7439720195252,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 150,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0073",
+   "gold": [
+    [
+     "email",
+     "eva12@northwave-logistics.com"
+    ],
+    [
+     "email",
+     "joris.jansen@yahoo.com"
+    ],
+    [
+     "iban",
+     "NL74ABNA4262655110"
+    ],
+    [
+     "name",
+     "eva meijer"
+    ],
+    [
+     "phone",
+     "310684757265"
+    ],
+    [
+     "phone",
+     "31643077929"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "eva12@northwave-logistics.com"
+     ],
+     [
+      "email",
+      "joris.jansen@yahoo.com"
+     ],
+     [
+      "iban",
+      "NL74ABNA4262655110"
+     ],
+     [
+      "name",
+      "eva meijer"
+     ],
+     [
+      "phone",
+      "310684757265"
+     ],
+     [
+      "phone",
+      "31643077929"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "eva12@northwave-logistics.com"
+     ],
+     [
+      "email",
+      "joris.jansen@yahoo.com"
+     ],
+     [
+      "iban",
+      "NL74ABNA4262655110"
+     ],
+     [
+      "name",
+      "eva meijer"
+     ],
+     [
+      "phone",
+      "310684757265"
+     ],
+     [
+      "phone",
+      "31643077929"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "eva12@northwave-logistics.com"
+     ],
+     [
+      "email",
+      "joris.jansen@yahoo.com"
+     ],
+     [
+      "iban",
+      "NL74ABNA4262655110"
+     ],
+     [
+      "name",
+      "eva meijer"
+     ],
+     [
+      "phone",
+      "310684757265"
+     ],
+     [
+      "phone",
+      "31643077929"
+     ]
+    ]
+   },
+   "rules_ms": 0.4230760096106678,
+   "llm": {
+    "latency_ms": 15257.42475799052,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 251,
+    "output_tokens": 140
+   }
+  },
+  {
+   "id": "TKT-0074",
+   "gold": [
+    [
+     "name",
+     "sophie turner"
+    ],
+    [
+     "phone",
+     "14153942922"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "sophie turner"
+     ],
+     [
+      "phone",
+      "14153942922"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "sophie turner"
+     ],
+     [
+      "phone",
+      "14153942922"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "sophie turner"
+     ],
+     [
+      "phone",
+      "14153942922"
+     ]
+    ]
+   },
+   "rules_ms": 0.2875609789043665,
+   "llm": {
+    "latency_ms": 4157.41187799722,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 222,
+    "output_tokens": 71
+   }
+  },
+  {
+   "id": "TKT-0075",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.17417001072317362,
+   "llm": {
+    "latency_ms": 18385.98219299456,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 142,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0083",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.16788698849268258,
+   "llm": {
+    "latency_ms": 1808.1800139916595,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 142,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0084",
+   "gold": [
+    [
+     "email",
+     "ryan_lambert@yahoo.com"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "ryan_lambert@yahoo.com"
+     ],
+     [
+      "name",
+      "ryan lambert"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "ryan_lambert@yahoo.com"
+     ],
+     [
+      "name",
+      "ryan lambert"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "ryan_lambert@yahoo.com"
+     ],
+     [
+      "name",
+      "ryan lambert"
+     ]
+    ]
+   },
+   "rules_ms": 1.0564519907347858,
+   "llm": {
+    "latency_ms": 2816.092938010115,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 213,
+    "output_tokens": 36
+   }
+  },
+  {
+   "id": "TKT-0086",
+   "gold": [
+    [
+     "name",
+     "наталія ткаченко"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "наталія ткаченко"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "наталія ткаченко"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "наталія ткаченко"
+     ]
+    ]
+   },
+   "rules_ms": 0.26626299950294197,
+   "llm": {
+    "latency_ms": 6216.749824990984,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 194,
+    "output_tokens": 21
+   }
+  },
+  {
+   "id": "TKT-0087",
+   "gold": [
+    [
+     "name",
+     "oliver reid"
+    ],
+    [
+     "phone",
+     "07999682851"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "oliver reid"
+     ],
+     [
+      "phone",
+      "07999682851"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "oliver reid"
+     ],
+     [
+      "phone",
+      "07999682851"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "oliver reid"
+     ],
+     [
+      "phone",
+      "07999682851"
+     ]
+    ]
+   },
+   "rules_ms": 0.2120469871442765,
+   "llm": {
+    "latency_ms": 8471.698478999315,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 180,
+    "output_tokens": 68
+   }
+  },
+  {
+   "id": "TKT-0089",
+   "gold": [
+    [
+     "card",
+     "5354615679334108"
+    ],
+    [
+     "phone",
+     "0616668700"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "card",
+      "5354615679334108"
+     ],
+     [
+      "phone",
+      "0616668700"
+     ]
+    ],
+    "llm": [
+     [
+      "phone",
+      "0616668700"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "card",
+      "5354615679334108"
+     ],
+     [
+      "phone",
+      "0616668700"
+     ]
+    ]
+   },
+   "rules_ms": 0.24832799681462348,
+   "llm": {
+    "latency_ms": 11294.125058018835,
+    "calls": 1,
+    "not_verbatim": [
+     [
+      "card",
+      "5354615679334108"
+     ]
+    ],
+    "input_tokens": 183,
+    "output_tokens": 61
+   }
+  },
+  {
+   "id": "TKT-0090",
+   "gold": [
+    [
+     "email",
+     "ruben_smit@yahoo.com"
+    ],
+    [
+     "name",
+     "ruben smit"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "ruben_smit@yahoo.com"
+     ],
+     [
+      "name",
+      "ruben smit"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "ruben_smit@yahoo.com"
+     ],
+     [
+      "name",
+      "ruben smit"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "ruben_smit@yahoo.com"
+     ],
+     [
+      "name",
+      "ruben smit"
+     ]
+    ]
+   },
+   "rules_ms": 0.5970339989289641,
+   "llm": {
+    "latency_ms": 3220.1353369746357,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 240,
+    "output_tokens": 66
+   }
+  },
+  {
+   "id": "TKT-0092",
+   "gold": [
+    [
+     "email",
+     "serhii_shevchuk@gmail.com"
+    ],
+    [
+     "name",
+     "юлія бондаренко"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "serhii_shevchuk@gmail.com"
+     ],
+     [
+      "name",
+      "юлія бондаренко"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "serhii_shevchuk@gmail.com"
+     ],
+     [
+      "name",
+      "юлія бондаренко"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "serhii_shevchuk@gmail.com"
+     ],
+     [
+      "name",
+      "юлія бондаренко"
+     ]
+    ]
+   },
+   "rules_ms": 0.2605360059533268,
+   "llm": {
+    "latency_ms": 6799.286866997136,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 192,
+    "output_tokens": 33
+   }
+  },
+  {
+   "id": "TKT-0093",
+   "gold": [
+    [
+     "email",
+     "michael_whitfield@kvitka-studio.com.ua"
+    ],
+    [
+     "name",
+     "michael whitfield"
+    ],
+    [
+     "phone",
+     "07592346205"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "michael_whitfield@kvitka-studio.com.ua"
+     ],
+     [
+      "name",
+      "michael whitfield"
+     ],
+     [
+      "phone",
+      "07592346205"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "michael_whitfield@kvitka-studio.com.ua"
+     ],
+     [
+      "name",
+      "michael whitfield"
+     ],
+     [
+      "phone",
+      "07592346205"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "michael_whitfield@kvitka-studio.com.ua"
+     ],
+     [
+      "name",
+      "michael whitfield"
+     ],
+     [
+      "phone",
+      "07592346205"
+     ]
+    ]
+   },
+   "rules_ms": 0.27074001263827085,
+   "llm": {
+    "latency_ms": 19852.706377016148,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 217,
+    "output_tokens": 54
+   }
+  },
+  {
+   "id": "TKT-0094",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.04451099084690213,
+   "llm": {
+    "latency_ms": 1067.9642700124532,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 138,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0096",
+   "gold": [
+    [
+     "email",
+     "grace.barnes@dnipro-soft.ua"
+    ],
+    [
+     "name",
+     "grace barnes"
+    ],
+    [
+     "phone",
+     "07920469038"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "grace.barnes@dnipro-soft.ua"
+     ],
+     [
+      "name",
+      "grace barnes"
+     ],
+     [
+      "phone",
+      "07920469038"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "grace.barnes@dnipro-soft.ua"
+     ],
+     [
+      "name",
+      "grace barnes"
+     ],
+     [
+      "phone",
+      "07920469038"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "grace.barnes@dnipro-soft.ua"
+     ],
+     [
+      "name",
+      "grace barnes"
+     ],
+     [
+      "phone",
+      "07920469038"
+     ]
+    ]
+   },
+   "rules_ms": 0.4595769860316068,
+   "llm": {
+    "latency_ms": 996.7492980067618,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 237,
+    "output_tokens": 62
+   }
+  },
+  {
+   "id": "TKT-0098",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.11934601934626698,
+   "llm": {
+    "latency_ms": 519.355762982741,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 180,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0099",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.07333498797379434,
+   "llm": {
+    "latency_ms": 718.023514986271,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 146,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0100",
+   "gold": [
+    [
+     "card",
+     "5322535841438422"
+    ],
+    [
+     "name",
+     "марія руденко"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "card",
+      "5322535841438422"
+     ],
+     [
+      "name",
+      "марія руденко"
+     ]
+    ],
+    "llm": [
+     [
+      "card",
+      "5322535841438422"
+     ],
+     [
+      "name",
+      "марія руденко"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "card",
+      "5322535841438422"
+     ],
+     [
+      "name",
+      "марія руденко"
+     ]
+    ]
+   },
+   "rules_ms": 0.28218497755005956,
+   "llm": {
+    "latency_ms": 775.412065006094,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 200,
+    "output_tokens": 78
+   }
+  },
+  {
+   "id": "TKT-0101",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.22263498976826668,
+   "llm": {
+    "latency_ms": 554.110210010549,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 142,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0102",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.07629499305039644,
+   "llm": {
+    "latency_ms": 829.5366730017122,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 141,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0103",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.14990198542363942,
+   "llm": {
+    "latency_ms": 872.84053498297,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 179,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0105",
+   "gold": [
+    [
+     "card",
+     "5392124998569845"
+    ],
+    [
+     "name",
+     "юлія руденко"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "card",
+      "5392124998569845"
+     ],
+     [
+      "name",
+      "юлія руденко"
+     ]
+    ],
+    "llm": [
+     [
+      "card",
+      "5392124998569845"
+     ],
+     [
+      "name",
+      "юлія руденко"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "card",
+      "5392124998569845"
+     ],
+     [
+      "name",
+      "юлія руденко"
+     ]
+    ]
+   },
+   "rules_ms": 0.34894997952505946,
+   "llm": {
+    "latency_ms": 1665.6004289980046,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 197,
+    "output_tokens": 75
+   }
+  },
+  {
+   "id": "TKT-0112",
+   "gold": [
+    [
+     "name",
+     "oliver hughes"
+    ],
+    [
+     "phone",
+     "14155692108"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "oliver hughes"
+     ],
+     [
+      "phone",
+      "14155692108"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "oliver hughes"
+     ],
+     [
+      "phone",
+      "14155692108"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "oliver hughes"
+     ],
+     [
+      "phone",
+      "14155692108"
+     ]
+    ]
+   },
+   "rules_ms": 0.8814320026431233,
+   "llm": {
+    "latency_ms": 762.5849089818075,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 266,
+    "output_tokens": 43
+   }
+  },
+  {
+   "id": "TKT-0113",
+   "gold": [
+    [
+     "address",
+     "kerkstraat 40, 9711 lm groningen"
+    ],
+    [
+     "name",
+     "lotte bos"
+    ],
+    [
+     "phone",
+     "310611698142"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "kerkstraat 40, 9711 lm groningen"
+     ],
+     [
+      "name",
+      "lotte bos"
+     ],
+     [
+      "phone",
+      "310611698142"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "kerkstraat 40, 9711 lm groningen"
+     ],
+     [
+      "name",
+      "lotte bos"
+     ],
+     [
+      "phone",
+      "310611698142"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "kerkstraat 40, 9711 lm groningen"
+     ],
+     [
+      "name",
+      "lotte bos"
+     ],
+     [
+      "phone",
+      "310611698142"
+     ]
+    ]
+   },
+   "rules_ms": 1.1336469906382263,
+   "llm": {
+    "latency_ms": 1055.3451550076716,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 226,
+    "output_tokens": 69
+   }
+  },
+  {
+   "id": "TKT-0115",
+   "gold": [
+    [
+     "phone",
+     "07033300845"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "phone",
+      "07033300845"
+     ]
+    ],
+    "llm": [
+     [
+      "phone",
+      "07033300845"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "phone",
+      "07033300845"
+     ]
+    ]
+   },
+   "rules_ms": 0.2443470002617687,
+   "llm": {
+    "latency_ms": 950.7971620187163,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 183,
+    "output_tokens": 45
+   }
+  },
+  {
+   "id": "TKT-0117",
+   "gold": [
+    [
+     "name",
+     "hannah ellis"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "hannah ellis"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "hannah ellis"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "hannah ellis"
+     ]
+    ]
+   },
+   "rules_ms": 0.7712450169492513,
+   "llm": {
+    "latency_ms": 1382.0731730083935,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 170,
+    "output_tokens": 17
+   }
+  },
+  {
+   "id": "TKT-0118",
+   "gold": [
+    [
+     "name",
+     "ryan lambert"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "ryan lambert"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "ryan lambert"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "ryan lambert"
+     ]
+    ]
+   },
+   "rules_ms": 0.1635890221223235,
+   "llm": {
+    "latency_ms": 1286.9035020121373,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 171,
+    "output_tokens": 35
+   }
+  },
+  {
+   "id": "TKT-0119",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 1.1047459847759455,
+   "llm": {
+    "latency_ms": 1346.265506988857,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 225,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0120",
+   "gold": [
+    [
+     "name",
+     "daniel morgan"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "daniel morgan"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "daniel morgan"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "daniel morgan"
+     ]
+    ]
+   },
+   "rules_ms": 0.2715110022109002,
+   "llm": {
+    "latency_ms": 767.7858539973386,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 192,
+    "output_tokens": 35
+   }
+  },
+  {
+   "id": "TKT-0121",
+   "gold": [
+    [
+     "address",
+     "stationsweg 20, 3511 ab utrecht"
+    ],
+    [
+     "address",
+     "stationsweg 43, 9711 lm groningen"
+    ],
+    [
+     "email",
+     "rsmit@northwave-logistics.com"
+    ],
+    [
+     "email",
+     "ruben.smit@dnipro-soft.ua"
+    ],
+    [
+     "name",
+     "ruben smit"
+    ],
+    [
+     "phone",
+     "0612694823"
+    ],
+    [
+     "phone",
+     "31644448045"
+    ],
+    [
+     "phone",
+     "31662559853"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "stationsweg 20, 3511 ab utrecht"
+     ],
+     [
+      "address",
+      "stationsweg 43, 9711 lm groningen"
+     ],
+     [
+      "email",
+      "rsmit@northwave-logistics.com"
+     ],
+     [
+      "email",
+      "ruben.smit@dnipro-soft.ua"
+     ],
+     [
+      "name",
+      "ruben smit"
+     ],
+     [
+      "phone",
+      "0612694823"
+     ],
+     [
+      "phone",
+      "31644448045"
+     ],
+     [
+      "phone",
+      "31662559853"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "stationsweg 20, 3511 ab utrecht"
+     ],
+     [
+      "address",
+      "stationsweg 43, 9711 lm groningen"
+     ],
+     [
+      "email",
+      "rsmit@northwave-logistics.com"
+     ],
+     [
+      "email",
+      "ruben.smit@dnipro-soft.ua"
+     ],
+     [
+      "name",
+      "ruben smit"
+     ],
+     [
+      "name",
+      "sanne"
+     ],
+     [
+      "phone",
+      "0612694823"
+     ],
+     [
+      "phone",
+      "31644448045"
+     ],
+     [
+      "phone",
+      "31662559853"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "stationsweg 20, 3511 ab utrecht"
+     ],
+     [
+      "address",
+      "stationsweg 43, 9711 lm groningen"
+     ],
+     [
+      "email",
+      "rsmit@northwave-logistics.com"
+     ],
+     [
+      "email",
+      "ruben.smit@dnipro-soft.ua"
+     ],
+     [
+      "name",
+      "ruben smit"
+     ],
+     [
+      "name",
+      "sanne"
+     ],
+     [
+      "phone",
+      "0612694823"
+     ],
+     [
+      "phone",
+      "31644448045"
+     ],
+     [
+      "phone",
+      "31662559853"
+     ]
+    ]
+   },
+   "rules_ms": 3.899862989783287,
+   "llm": {
+    "latency_ms": 1103.7827740074135,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 1302,
+    "output_tokens": 164
+   }
+  },
+  {
+   "id": "TKT-0123",
+   "gold": [
+    [
+     "name",
+     "ірина коваленко"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "олег"
+     ],
+     [
+      "name",
+      "ірина коваленко"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "олег"
+     ],
+     [
+      "name",
+      "ірина коваленко"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "олег"
+     ],
+     [
+      "name",
+      "ірина коваленко"
+     ]
+    ]
+   },
+   "rules_ms": 6.350298004690558,
+   "llm": {
+    "latency_ms": 1230.3998690040316,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 1164,
+    "output_tokens": 33
+   }
+  },
+  {
+   "id": "TKT-0124",
+   "gold": [
+    [
+     "email",
+     "oliver48@atlas-ops.com"
+    ],
+    [
+     "name",
+     "oliver turner"
+    ],
+    [
+     "phone",
+     "14152333513"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "oliver48@atlas-ops.com"
+     ],
+     [
+      "name",
+      "oliver turner"
+     ],
+     [
+      "phone",
+      "14152333513"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "oliver48@atlas-ops.com"
+     ],
+     [
+      "name",
+      "oliver turner"
+     ],
+     [
+      "phone",
+      "14152333513"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "oliver48@atlas-ops.com"
+     ],
+     [
+      "name",
+      "oliver turner"
+     ],
+     [
+      "phone",
+      "14152333513"
+     ]
+    ]
+   },
+   "rules_ms": 0.3773119824472815,
+   "llm": {
+    "latency_ms": 703.1737389916088,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 232,
+    "output_tokens": 102
+   }
+  },
+  {
+   "id": "TKT-0125",
+   "gold": [
+    [
+     "name",
+     "james morgan"
+    ],
+    [
+     "name",
+     "sophie whitfield"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "james morgan"
+     ],
+     [
+      "name",
+      "sophie whitfield"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "james morgan"
+     ],
+     [
+      "name",
+      "sophie whitfield"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "james morgan"
+     ],
+     [
+      "name",
+      "sophie whitfield"
+     ]
+    ]
+   },
+   "rules_ms": 0.279421015875414,
+   "llm": {
+    "latency_ms": 1190.9139630151913,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 170,
+    "output_tokens": 31
+   }
+  },
+  {
+   "id": "TKT-0126",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.13727601617574692,
+   "llm": {
+    "latency_ms": 687.0457669720054,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 163,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0128",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.0636089826002717,
+   "llm": {
+    "latency_ms": 596.4071369962767,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 146,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0130",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.03843300510197878,
+   "llm": {
+    "latency_ms": 1067.9642700124532,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 138,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0133",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.08297699969261885,
+   "llm": {
+    "latency_ms": 593.5459329921287,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 151,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0134",
+   "gold": [
+    [
+     "email",
+     "andrii_kravets@gmail.com"
+    ],
+    [
+     "email",
+     "mariia_savchuk@atlas-ops.com"
+    ],
+    [
+     "name",
+     "марія савчук"
+    ],
+    [
+     "phone",
+     "0933543051"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "andrii_kravets@gmail.com"
+     ],
+     [
+      "email",
+      "mariia_savchuk@atlas-ops.com"
+     ],
+     [
+      "name",
+      "марія савчук"
+     ],
+     [
+      "phone",
+      "0933543051"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "andrii_kravets@gmail.com"
+     ],
+     [
+      "email",
+      "mariia_savchuk@atlas-ops.com"
+     ],
+     [
+      "name",
+      "марія савчук"
+     ],
+     [
+      "phone",
+      "0933543051"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "andrii_kravets@gmail.com"
+     ],
+     [
+      "email",
+      "mariia_savchuk@atlas-ops.com"
+     ],
+     [
+      "name",
+      "марія савчук"
+     ],
+     [
+      "phone",
+      "0933543051"
+     ]
+    ]
+   },
+   "rules_ms": 0.3904240147676319,
+   "llm": {
+    "latency_ms": 1064.4070710113738,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 274,
+    "output_tokens": 135
+   }
+  },
+  {
+   "id": "TKT-0137",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.11260699830017984,
+   "llm": {
+    "latency_ms": 2511.5068730083294,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 143,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0139",
+   "gold": [
+    [
+     "card",
+     "5536576615654523"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "card",
+      "5536576615654523"
+     ]
+    ],
+    "llm": [
+     [
+      "card",
+      "5536576615654523"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "card",
+      "5536576615654523"
+     ]
+    ]
+   },
+   "rules_ms": 0.582490989472717,
+   "llm": {
+    "latency_ms": 1394.5330280112103,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 244,
+    "output_tokens": 34
+   }
+  },
+  {
+   "id": "TKT-0140",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.08661500760354102,
+   "llm": {
+    "latency_ms": 593.5459329921287,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 151,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0142",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.3070450038649142,
+   "llm": {
+    "latency_ms": 1577.460983011406,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 243,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0143",
+   "gold": [
+    [
+     "email",
+     "bram_bos@kvitka-studio.com.ua"
+    ],
+    [
+     "name",
+     "bram bos"
+    ],
+    [
+     "phone",
+     "0684411983"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "bram_bos@kvitka-studio.com.ua"
+     ],
+     [
+      "name",
+      "bram bos"
+     ],
+     [
+      "phone",
+      "0684411983"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "bram_bos@kvitka-studio.com.ua"
+     ],
+     [
+      "name",
+      "bram bos"
+     ],
+     [
+      "phone",
+      "0684411983"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "bram_bos@kvitka-studio.com.ua"
+     ],
+     [
+      "name",
+      "bram bos"
+     ],
+     [
+      "phone",
+      "0684411983"
+     ]
+    ]
+   },
+   "rules_ms": 0.28707997989840806,
+   "llm": {
+    "latency_ms": 792.5181979953777,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 216,
+    "output_tokens": 65
+   }
+  },
+  {
+   "id": "TKT-0146",
+   "gold": [
+    [
+     "email",
+     "serhii_rudenko@harbourlane.co.uk"
+    ],
+    [
+     "name",
+     "сергій руденко"
+    ],
+    [
+     "phone",
+     "380503665851"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "serhii_rudenko@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "сергій руденко"
+     ],
+     [
+      "phone",
+      "380503665851"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "serhii_rudenko@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "сергій руденко"
+     ],
+     [
+      "phone",
+      "380503665851"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "serhii_rudenko@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "сергій руденко"
+     ],
+     [
+      "phone",
+      "380503665851"
+     ]
+    ]
+   },
+   "rules_ms": 0.7046419777907431,
+   "llm": {
+    "latency_ms": 1695.7785120175686,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 234,
+    "output_tokens": 106
+   }
+  },
+  {
+   "id": "TKT-0147",
+   "gold": [
+    [
+     "name",
+     "олена мельник"
+    ],
+    [
+     "phone",
+     "0939347970"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "олена мельник"
+     ],
+     [
+      "phone",
+      "0939347970"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "олена мельник"
+     ],
+     [
+      "phone",
+      "0939347970"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "олена мельник"
+     ],
+     [
+      "phone",
+      "0939347970"
+     ]
+    ]
+   },
+   "rules_ms": 0.5254260031506419,
+   "llm": {
+    "latency_ms": 732.4882420070935,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 281,
+    "output_tokens": 71
+   }
+  },
+  {
+   "id": "TKT-0149",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.04961100057698786,
+   "llm": {
+    "latency_ms": 1344.9110079964157,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 140,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0151",
+   "gold": [
+    [
+     "address",
+     "180 queens road, leeds ls1 5dl"
+    ],
+    [
+     "email",
+     "laura82@kvitka-studio.com.ua"
+    ],
+    [
+     "name",
+     "laura barnes"
+    ],
+    [
+     "phone",
+     "07307996865"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "180 queens road, leeds ls1 5dl"
+     ],
+     [
+      "email",
+      "laura82@kvitka-studio.com.ua"
+     ],
+     [
+      "name",
+      "laura barnes"
+     ],
+     [
+      "phone",
+      "07307996865"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "180 queens road, leeds ls1 5dl"
+     ],
+     [
+      "email",
+      "laura82@kvitka-studio.com.ua"
+     ],
+     [
+      "name",
+      "laura barnes"
+     ],
+     [
+      "phone",
+      "07307996865"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "180 queens road, leeds ls1 5dl"
+     ],
+     [
+      "email",
+      "laura82@kvitka-studio.com.ua"
+     ],
+     [
+      "name",
+      "laura barnes"
+     ],
+     [
+      "phone",
+      "07307996865"
+     ]
+    ]
+   },
+   "rules_ms": 0.3128910029772669,
+   "llm": {
+    "latency_ms": 905.229997006245,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 240,
+    "output_tokens": 88
+   }
+  },
+  {
+   "id": "TKT-0152",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.0499119923915714,
+   "llm": {
+    "latency_ms": 1492.045810999116,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 141,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0153",
+   "gold": [
+    [
+     "email",
+     "hannah95@harbourlane.co.uk"
+    ],
+    [
+     "name",
+     "hannah morgan"
+    ],
+    [
+     "phone",
+     "14156695215"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "hannah95@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "hannah morgan"
+     ],
+     [
+      "phone",
+      "14156695215"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "hannah95@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "hannah morgan"
+     ],
+     [
+      "phone",
+      "14156695215"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "hannah95@harbourlane.co.uk"
+     ],
+     [
+      "name",
+      "hannah morgan"
+     ],
+     [
+      "phone",
+      "14156695215"
+     ]
+    ]
+   },
+   "rules_ms": 0.2515509841032326,
+   "llm": {
+    "latency_ms": 1555.4793519841041,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 228,
+    "output_tokens": 66
+   }
+  },
+  {
+   "id": "TKT-0154",
+   "gold": [
+    [
+     "address",
+     "136 queens road, manchester m1 4bt"
+    ],
+    [
+     "email",
+     "daniel8@dnipro-soft.ua"
+    ],
+    [
+     "email",
+     "ryan_foster@yahoo.com"
+    ],
+    [
+     "name",
+     "daniel ellis"
+    ],
+    [
+     "phone",
+     "14152704846"
+    ],
+    [
+     "phone",
+     "447725827712"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "136 queens road, manchester m1 4bt"
+     ],
+     [
+      "email",
+      "daniel8@dnipro-soft.ua"
+     ],
+     [
+      "email",
+      "ryan_foster@yahoo.com"
+     ],
+     [
+      "name",
+      "daniel ellis"
+     ],
+     [
+      "phone",
+      "14152704846"
+     ],
+     [
+      "phone",
+      "447725827712"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "136 queens road, manchester m1 4bt"
+     ],
+     [
+      "email",
+      "daniel8@dnipro-soft.ua"
+     ],
+     [
+      "email",
+      "ryan_foster@yahoo.com"
+     ],
+     [
+      "name",
+      "daniel ellis"
+     ],
+     [
+      "phone",
+      "14152704846"
+     ],
+     [
+      "phone",
+      "447725827712"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "136 queens road, manchester m1 4bt"
+     ],
+     [
+      "email",
+      "daniel8@dnipro-soft.ua"
+     ],
+     [
+      "email",
+      "ryan_foster@yahoo.com"
+     ],
+     [
+      "name",
+      "daniel ellis"
+     ],
+     [
+      "phone",
+      "14152704846"
+     ],
+     [
+      "phone",
+      "447725827712"
+     ]
+    ]
+   },
+   "rules_ms": 0.48783901729620993,
+   "llm": {
+    "latency_ms": 1637.0691359916236,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 246,
+    "output_tokens": 198
+   }
+  },
+  {
+   "id": "TKT-0156",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.09583900100551546,
+   "llm": {
+    "latency_ms": 1155.608986999141,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 151,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0157",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.14569397899322212,
+   "llm": {
+    "latency_ms": 622.4770089902449,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 173,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0161",
+   "gold": [
+    [
+     "address",
+     "129 elm grove, bristol bs1 4nd"
+    ],
+    [
+     "name",
+     "daniel foster"
+    ],
+    [
+     "phone",
+     "447566161324"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "129 elm grove, bristol bs1 4nd"
+     ],
+     [
+      "name",
+      "daniel foster"
+     ],
+     [
+      "phone",
+      "447566161324"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "129 elm grove, bristol bs1 4nd"
+     ],
+     [
+      "name",
+      "daniel foster"
+     ],
+     [
+      "phone",
+      "447566161324"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "129 elm grove, bristol bs1 4nd"
+     ],
+     [
+      "name",
+      "daniel foster"
+     ],
+     [
+      "phone",
+      "447566161324"
+     ]
+    ]
+   },
+   "rules_ms": 1.1648869840428233,
+   "llm": {
+    "latency_ms": 1747.0092840085272,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 230,
+    "output_tokens": 65
+   }
+  },
+  {
+   "id": "TKT-0163",
+   "gold": [
+    [
+     "name",
+     "michael carter"
+    ],
+    [
+     "name",
+     "michael ellis"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "michael carter"
+     ],
+     [
+      "name",
+      "michael ellis"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "michael carter"
+     ],
+     [
+      "name",
+      "michael ellis"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "michael carter"
+     ],
+     [
+      "name",
+      "michael ellis"
+     ]
+    ]
+   },
+   "rules_ms": 0.2913579810410738,
+   "llm": {
+    "latency_ms": 682.6208799902815,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 173,
+    "output_tokens": 58
+   }
+  },
+  {
+   "id": "TKT-0164",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.08708698442205787,
+   "llm": {
+    "latency_ms": 880.6129250151571,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 149,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0165",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.8348159899469465,
+   "llm": {
+    "latency_ms": 668.1205609929748,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 532,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0166",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.11753098806366324,
+   "llm": {
+    "latency_ms": 916.6588440129999,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 178,
+    "output_tokens": 4
+   }
+  },
+  {
+   "id": "TKT-0167",
+   "gold": [
+    [
+     "email",
+     "olena20@gmail.com"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "olena20@gmail.com"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "olena20@gmail.com"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "olena20@gmail.com"
+     ]
+    ]
+   },
+   "rules_ms": 0.12214601156301796,
+   "llm": {
+    "latency_ms": 777.6171409932431,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 182,
+    "output_tokens": 23
+   }
+  },
+  {
+   "id": "TKT-0168",
+   "gold": [
+    [
+     "address",
+     "158 baker street, leeds ls1 5dl"
+    ],
+    [
+     "name",
+     "michael turner"
+    ],
+    [
+     "phone",
+     "447843421384"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "158 baker street, leeds ls1 5dl"
+     ],
+     [
+      "name",
+      "michael turner"
+     ],
+     [
+      "phone",
+      "447843421384"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "158 baker street, leeds ls1 5dl"
+     ],
+     [
+      "name",
+      "michael turner"
+     ],
+     [
+      "phone",
+      "447843421384"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "158 baker street, leeds ls1 5dl"
+     ],
+     [
+      "name",
+      "michael turner"
+     ],
+     [
+      "phone",
+      "447843421384"
+     ]
+    ]
+   },
+   "rules_ms": 0.5767979891970754,
+   "llm": {
+    "latency_ms": 1275.081689003855,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 209,
+    "output_tokens": 103
+   }
+  },
+  {
+   "id": "TKT-0170",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.07940101204439998,
+   "llm": {
+    "latency_ms": 3104.33916101465,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 149,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0171",
+   "gold": [
+    [
+     "phone",
+     "0978977710"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "phone",
+      "0978977710"
+     ]
+    ],
+    "llm": [
+     [
+      "phone",
+      "0978977710"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "phone",
+      "0978977710"
+     ]
+    ]
+   },
+   "rules_ms": 0.16334702377207577,
+   "llm": {
+    "latency_ms": 2827.8358459938318,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 216,
+    "output_tokens": 46
+   }
+  },
+  {
+   "id": "TKT-0172",
+   "gold": [
+    [
+     "name",
+     "grace lambert"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "grace lambert"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "grace lambert"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "grace lambert"
+     ]
+    ]
+   },
+   "rules_ms": 0.2636709832586348,
+   "llm": {
+    "latency_ms": 1488.68095697253,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 181,
+    "output_tokens": 35
+   }
+  },
+  {
+   "id": "TKT-0174",
+   "gold": [
+    [
+     "email",
+     "anouk.visser@yahoo.com"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "email",
+      "anouk.visser@yahoo.com"
+     ]
+    ],
+    "llm": [
+     [
+      "email",
+      "anouk.visser@yahoo.com"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "email",
+      "anouk.visser@yahoo.com"
+     ]
+    ]
+   },
+   "rules_ms": 0.1580909884069115,
+   "llm": {
+    "latency_ms": 1141.2436150130816,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 184,
+    "output_tokens": 24
+   }
+  },
+  {
+   "id": "TKT-0175",
+   "gold": [
+    [
+     "name",
+     "femke jansen"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "name",
+      "femke jansen"
+     ]
+    ],
+    "llm": [
+     [
+      "name",
+      "femke jansen"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "name",
+      "femke jansen"
+     ]
+    ]
+   },
+   "rules_ms": 0.40958201861940324,
+   "llm": {
+    "latency_ms": 670.637707982678,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 238,
+    "output_tokens": 36
+   }
+  },
+  {
+   "id": "TKT-0176",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.07318498683162034,
+   "llm": {
+    "latency_ms": 554.110210010549,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 142,
+    "output_tokens": 9
+   }
+  },
+  {
+   "id": "TKT-0179",
+   "gold": [],
+   "found": {
+    "rules": [],
+    "llm": [],
+    "rules + llm": []
+   },
+   "rules_ms": 0.15272499877028167,
+   "llm": {
+    "latency_ms": 673.4771680203266,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 170,
+    "output_tokens": 5
+   }
+  },
+  {
+   "id": "TKT-0180",
+   "gold": [
+    [
+     "address",
+     "вул. садова, 99, кв. 97, харків, 61000"
+    ],
+    [
+     "address",
+     "просп. перемоги, 126, кв. 30, одеса, 65000"
+    ],
+    [
+     "iban",
+     "UA296591803397401489025039261"
+    ],
+    [
+     "name",
+     "ірина шевчук"
+    ],
+    [
+     "phone",
+     "0676774082"
+    ],
+    [
+     "phone",
+     "0679581953"
+    ]
+   ],
+   "found": {
+    "rules": [
+     [
+      "address",
+      "вул. садова, 99, кв. 97, харків, 61000"
+     ],
+     [
+      "address",
+      "просп. перемоги, 126, кв. 30, одеса, 65000"
+     ],
+     [
+      "iban",
+      "UA296591803397401489025039261"
+     ],
+     [
+      "name",
+      "ірина шевчук"
+     ],
+     [
+      "phone",
+      "0676774082"
+     ],
+     [
+      "phone",
+      "0679581953"
+     ]
+    ],
+    "llm": [
+     [
+      "address",
+      "вул. садова, 99, кв. 97, харків, 61000"
+     ],
+     [
+      "address",
+      "просп. перемоги, 126, кв. 30, одеса, 65000"
+     ],
+     [
+      "iban",
+      "UA296591803397401489025039261"
+     ],
+     [
+      "name",
+      "ірина шевчук"
+     ],
+     [
+      "phone",
+      "0676774082"
+     ],
+     [
+      "phone",
+      "0679581953"
+     ]
+    ],
+    "rules + llm": [
+     [
+      "address",
+      "вул. садова, 99, кв. 97, харків, 61000"
+     ],
+     [
+      "address",
+      "просп. перемоги, 126, кв. 30, одеса, 65000"
+     ],
+     [
+      "iban",
+      "UA296591803397401489025039261"
+     ],
+     [
+      "name",
+      "ірина шевчук"
+     ],
+     [
+      "phone",
+      "0676774082"
+     ],
+     [
+      "phone",
+      "0679581953"
+     ]
+    ]
+   },
+   "rules_ms": 2.025960013270378,
+   "llm": {
+    "latency_ms": 1437.769918993581,
+    "calls": 1,
+    "not_verbatim": [],
+    "input_tokens": 301,
+    "output_tokens": 186
+   }
+  }
+ ]
+}

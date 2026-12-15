@@ -1,0 +1,1 @@
+{"text": "{\"category\": \"refund\", \"priority\": \"P2\", \"sentiment\": \"neutral\", \"fields\": {\"order_id\": \"TL-526156\", \"email\": null, \"product\": \"Business plan\", \"amount\": \"€9.00\"}}", "usage": {"input_tokens": 611, "output_tokens": 59, "cached_tokens": null}, "provider": "gemini", "model": "gemini-3.5-flash-lite", "latency_ms": 688.581182010239}

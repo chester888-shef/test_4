@@ -1,0 +1,140 @@
+{
+  "probed_at": "2026-12-14T09:20:09.675015+00:00",
+  "results": [
+    {
+      "provider": "gemini",
+      "models": [
+        "antigravity-preview-05-2026",
+        "antigravity-preview-09-2026",
+        "antigravity-preview-latest",
+        "deep-research-max-preview-04-2026",
+        "deep-research-preview-04-2026",
+        "gemini-2.5-computer-use-preview-10-2025",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-image",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash-preview-tts",
+        "gemini-2.5-pro",
+        "gemini-2.5-pro-preview-tts",
+        "gemini-3-flash-preview",
+        "gemini-3-pro-image",
+        "gemini-3-pro-image-preview",
+        "gemini-3.1-flash-image",
+        "gemini-3.1-flash-image-preview",
+        "gemini-3.1-flash-lite",
+        "gemini-3.1-flash-lite-image",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-3.1-flash-tts-preview",
+        "gemini-3.1-pro-preview",
+        "gemini-3.1-pro-preview-customtools",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-transcribe",
+        "gemini-3.6-flash",
+        "gemini-3.7-flash",
+        "gemini-3.8-flash",
+        "gemini-3.8-flash-lite-tts",
+        "gemini-3.8-flash-tts",
+        "gemini-4-argon",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "gemini-flash-latest",
+        "gemini-flash-lite-latest",
+        "gemini-nano-banana-2.1",
+        "gemini-nano-banana-3",
+        "gemini-omni-1.1-flash",
+        "gemini-omni-1.2-flash",
+        "gemini-omni-flash-preview",
+        "gemini-pro-latest",
+        "gemini-robotics-er-2-preview",
+        "gemini-transcribe-1",
+        "gemma-4-26b-a4b-it",
+        "gemma-4-31b-it",
+        "lyria-3-clip-preview",
+        "lyria-3-pro-preview",
+        "lyria-3.5",
+        "nano-banana-pro-preview"
+      ],
+      "configured_model": "gemini-2.5-flash",
+      "hello": {
+        "ok": false,
+        "error_type": "ProviderError",
+        "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/d"
+      },
+      "cache_stable_1": {
+        "ok": false,
+        "error_type": "ProviderError",
+        "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/d"
+      },
+      "cache_stable_2": {
+        "ok": false,
+        "error_type": "ProviderError",
+        "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/d"
+      },
+      "cache_broken": {
+        "ok": false,
+        "error_type": "ProviderError",
+        "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/d"
+      }
+    },
+    {
+      "provider": "groq",
+      "models": [
+        "allam-2-7b",
+        "canopylabs/orpheus-arabic-saudi",
+        "canopylabs/orpheus-v1-english",
+        "meta-llama/llama-prompt-guard-2-22m",
+        "meta-llama/llama-prompt-guard-2-86m",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-safeguard-20b",
+        "qwen/qwen3.8-27b",
+        "whisper-large-v3",
+        "whisper-large-v3-turbo"
+      ],
+      "rate_limit_headers": {
+        "status": 200,
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "999",
+        "x-ratelimit-remaining-tokens": "7922",
+        "x-ratelimit-reset-requests": "1m26.4s",
+        "x-ratelimit-reset-tokens": "585ms"
+      },
+      "configured_model": "openai/gpt-oss-20b",
+      "hello": {
+        "ok": true,
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 568.2,
+        "input_tokens": 76,
+        "output_tokens": 41,
+        "cached_tokens": null,
+        "text": "ok"
+      },
+      "cache_stable_1": {
+        "ok": true,
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 289.1,
+        "input_tokens": 2961,
+        "output_tokens": 66,
+        "cached_tokens": null,
+        "text": "For monthly plans, refunds are available within **7 days** of purchase."
+      },
+      "cache_stable_2": {
+        "ok": true,
+        "model": "openai/gpt-oss-20b",
+        "latency_ms": 320.1,
+        "input_tokens": 2961,
+        "output_tokens": 59,
+        "cached_tokens": null,
+        "text": "For annual plans, refunds are available within **14 days** of purchase."
+      },
+      "cache_broken": {
+        "ok": false,
+        "error_type": "RateLimitError",
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_[redacted]` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5770, Requested 3137. Please try again in 6.8025s. Need more tokens? Upgrade to Dev Tier t"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"text": "{\n  \"category\": \"other\",\n  \"priority\": \"P3\",\n  \"sentiment\": \"neutral\",\n  \"fields\": {\n    \"order_id\": null,\n    \"email\": null,\n    \"product\": null,\n    \"amount\": null\n  }\n}", "usage": {"input_tokens": 599, "output_tokens": 66, "cached_tokens": null}, "provider": "gemini", "model": "gemini-3.5-flash-lite", "latency_ms": 686.128039000323}

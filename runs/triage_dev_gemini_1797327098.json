@@ -1,0 +1,156 @@
+{
+ "meta": {
+  "split": "dev",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "triage-v2",
+  "n_planned": 3,
+  "n_done": 3,
+  "complete": false,
+  "stopped": null,
+  "measured_at_unix": 1797327098
+ },
+ "tickets": [
+  {
+   "id": "TKT-0002",
+   "gold": {
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "positive",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "positive",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 605,
+      "output_tokens": 68,
+      "latency_ms": 668.093961008708,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0004",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 908,
+      "output_tokens": 68,
+      "latency_ms": 1477.5976670061937,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0005",
+   "gold": {
+    "category": "refund",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-404561",
+     "email": null,
+     "product": "Business plan",
+     "amount": "EUR 912.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-404561",
+     "email": null,
+     "product": "Business plan",
+     "amount": "EUR 912.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 636,
+      "output_tokens": 85,
+      "latency_ms": 660.0012630078709,
+      "cache_hit": false
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,2263 @@
+{
+ "meta": {
+  "detector": "regex",
+  "split": "all",
+  "n_tickets": 180,
+  "scored_types": [
+   "iban",
+   "card",
+   "email",
+   "phone",
+   "address"
+  ],
+  "dataset": "tickets-v1",
+  "measured_at_unix": 1797258491,
+  "matching": "per-ticket set of (type, canonical value)",
+  "latency": "measured, in-process, per ticket"
+ },
+ "metrics": {
+  "iban": {
+   "tp": 10,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "card": {
+   "tp": 8,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.8888888888888888,
+   "f1": 0.9411764705882353
+  },
+  "email": {
+   "tp": 50,
+   "fp": 2,
+   "fn": 1,
+   "precision": 0.9615384615384616,
+   "recall": 0.9803921568627451,
+   "f1": 0.970873786407767
+  },
+  "phone": {
+   "tp": 66,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.9850746268656716,
+   "recall": 1.0,
+   "f1": 0.9924812030075187
+  },
+  "address": {
+   "tp": 23,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "micro": {
+   "tp": 157,
+   "fp": 3,
+   "fn": 2,
+   "precision": 0.98125,
+   "recall": 0.9874213836477987,
+   "f1": 0.9843260188087775
+  }
+ },
+ "latency": {
+  "n": 180,
+  "mean_ms": 0.2588267113120916,
+  "p50_ms": 0.07189750613179058,
+  "p95_ms": 0.4496769979596138,
+  "max_ms": 9.706754004582763
+ },
+ "tickets": [
+  {
+   "id": "TKT-0001",
+   "chars": 46327,
+   "latency_ms": 9.707,
+   "pred": [
+    [
+     "email",
+     "lmorgan@harbourlane.co.uk"
+    ],
+    [
+     "phone",
+     "14157359474"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0002",
+   "chars": 147,
+   "latency_ms": 0.051,
+   "pred": [
+    [
+     "phone",
+     "07415704238"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0003",
+   "chars": 70,
+   "latency_ms": 0.022,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0004",
+   "chars": 14122,
+   "latency_ms": 3.477,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0005",
+   "chars": 575,
+   "latency_ms": 0.166,
+   "pred": [
+    [
+     "phone",
+     "07849324381"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0006",
+   "chars": 687,
+   "latency_ms": 0.187,
+   "pred": [
+    [
+     "email",
+     "emily34@harbourlane.co.uk"
+    ],
+    [
+     "email",
+     "michael35@outlook.com"
+    ],
+    [
+     "phone",
+     "07470618317"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0007",
+   "chars": 237,
+   "latency_ms": 0.074,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0008",
+   "chars": 101,
+   "latency_ms": 0.036,
+   "pred": [
+    [
+     "card",
+     "4783908470076612"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0009",
+   "chars": 694,
+   "latency_ms": 0.215,
+   "pred": [
+    [
+     "email",
+     "emily.foster@brightpixel.io"
+    ],
+    [
+     "phone",
+     "07351515011"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0010",
+   "chars": 209,
+   "latency_ms": 0.065,
+   "pred": [
+    [
+     "address",
+     "54 mill lane, leeds ls1 5dl"
+    ],
+    [
+     "email",
+     "hannah32@harbourlane.co.uk"
+    ],
+    [
+     "phone",
+     "14159905331"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0011",
+   "chars": 67,
+   "latency_ms": 0.02,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0012",
+   "chars": 84,
+   "latency_ms": 0.024,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0013",
+   "chars": 205,
+   "latency_ms": 0.13,
+   "pred": [
+    [
+     "iban",
+     "NL06RABO9270653794"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0014",
+   "chars": 113,
+   "latency_ms": 0.031,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0015",
+   "chars": 51,
+   "latency_ms": 0.015,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0016",
+   "chars": 158,
+   "latency_ms": 0.066,
+   "pred": [
+    [
+     "iban",
+     "DE74657120826773454019"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0017",
+   "chars": 30,
+   "latency_ms": 0.009,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0018",
+   "chars": 135,
+   "latency_ms": 0.041,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0019",
+   "chars": 157,
+   "latency_ms": 0.047,
+   "pred": [
+    [
+     "email",
+     "femke75@gmail.com"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0020",
+   "chars": 522,
+   "latency_ms": 0.163,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0021",
+   "chars": 165,
+   "latency_ms": 0.049,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0022",
+   "chars": 136,
+   "latency_ms": 0.097,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0023",
+   "chars": 333,
+   "latency_ms": 0.097,
+   "pred": [
+    [
+     "phone",
+     "14154087723"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0024",
+   "chars": 172,
+   "latency_ms": 0.092,
+   "pred": [
+    [
+     "email",
+     "owhitfield@dnipro-soft.ua"
+    ],
+    [
+     "phone",
+     "14155026352"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0025",
+   "chars": 640,
+   "latency_ms": 0.224,
+   "pred": [
+    [
+     "email",
+     "emily_reid@groenveld-advies.nl"
+    ],
+    [
+     "phone",
+     "14158161434"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0026",
+   "chars": 29,
+   "latency_ms": 0.01,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0027",
+   "chars": 46,
+   "latency_ms": 0.015,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0028",
+   "chars": 322,
+   "latency_ms": 0.106,
+   "pred": [
+    [
+     "address",
+     "81 queens road, bristol bs1 4nd"
+    ],
+    [
+     "email",
+     "lellis@harbourlane.co.uk"
+    ],
+    [
+     "phone",
+     "07224943135"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0029",
+   "chars": 733,
+   "latency_ms": 0.226,
+   "pred": [
+    [
+     "email",
+     "joris96@tulpweg-design.nl"
+    ],
+    [
+     "phone",
+     "310626587799"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0030",
+   "chars": 536,
+   "latency_ms": 0.161,
+   "pred": [
+    [
+     "address",
+     "90 elm grove, manchester m1 4bt"
+    ],
+    [
+     "phone",
+     "447562332335"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0031",
+   "chars": 195,
+   "latency_ms": 0.06,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0032",
+   "chars": 204,
+   "latency_ms": 0.078,
+   "pred": [
+    [
+     "card",
+     "5129318393352902"
+    ],
+    [
+     "email",
+     "omorgan@tulpweg-design.nl"
+    ],
+    [
+     "phone",
+     "447243475644"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0033",
+   "chars": 349,
+   "latency_ms": 0.105,
+   "pred": [
+    [
+     "address",
+     "stationsweg 14, 9711 lm groningen"
+    ],
+    [
+     "phone",
+     "31622660194"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0034",
+   "chars": 38,
+   "latency_ms": 0.013,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0035",
+   "chars": 180,
+   "latency_ms": 0.063,
+   "pred": [
+    [
+     "phone",
+     "0972414216"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0036",
+   "chars": 838,
+   "latency_ms": 0.259,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0037",
+   "chars": 420,
+   "latency_ms": 0.124,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0038",
+   "chars": 402,
+   "latency_ms": 0.138,
+   "pred": [
+    [
+     "email",
+     "lotte_jansen@tulpweg-design.nl"
+    ],
+    [
+     "phone",
+     "0668978194"
+    ],
+    [
+     "phone",
+     "079359782071"
+    ]
+   ],
+   "fp": [
+    [
+     "phone",
+     "079359782071"
+    ]
+   ],
+   "fn": []
+  },
+  {
+   "id": "TKT-0039",
+   "chars": 76,
+   "latency_ms": 0.02,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0040",
+   "chars": 43,
+   "latency_ms": 0.012,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0041",
+   "chars": 257,
+   "latency_ms": 0.078,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0042",
+   "chars": 1581,
+   "latency_ms": 0.45,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0043",
+   "chars": 15509,
+   "latency_ms": 3.564,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0044",
+   "chars": 31,
+   "latency_ms": 0.01,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0045",
+   "chars": 386,
+   "latency_ms": 0.122,
+   "pred": [
+    [
+     "email",
+     "support@tasklane.example"
+    ]
+   ],
+   "fp": [
+    [
+     "email",
+     "support@tasklane.example"
+    ]
+   ],
+   "fn": []
+  },
+  {
+   "id": "TKT-0046",
+   "chars": 202,
+   "latency_ms": 0.054,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0047",
+   "chars": 38,
+   "latency_ms": 0.009,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0048",
+   "chars": 325,
+   "latency_ms": 0.124,
+   "pred": [
+    [
+     "address",
+     "вул. городоцька, 129, кв. 72, львів, 79000"
+    ],
+    [
+     "iban",
+     "UA801561497840369003432445107"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0049",
+   "chars": 630,
+   "latency_ms": 0.202,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0050",
+   "chars": 331,
+   "latency_ms": 0.087,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0051",
+   "chars": 166,
+   "latency_ms": 0.048,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0052",
+   "chars": 587,
+   "latency_ms": 0.156,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0053",
+   "chars": 492,
+   "latency_ms": 0.142,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0054",
+   "chars": 195,
+   "latency_ms": 0.099,
+   "pred": [
+    [
+     "email",
+     "ghughes@proton.me"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0055",
+   "chars": 36,
+   "latency_ms": 0.01,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0056",
+   "chars": 128,
+   "latency_ms": 0.036,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0057",
+   "chars": 526,
+   "latency_ms": 0.167,
+   "pred": [
+    [
+     "email",
+     "olena33@kvitka-studio.com.ua"
+    ],
+    [
+     "phone",
+     "380675849524"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0058",
+   "chars": 61,
+   "latency_ms": 0.024,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0059",
+   "chars": 4680,
+   "latency_ms": 1.302,
+   "pred": [
+    [
+     "address",
+     "101 elm grove, manchester m1 4bt"
+    ],
+    [
+     "email",
+     "slambert@yahoo.com"
+    ],
+    [
+     "phone",
+     "07652163406"
+    ],
+    [
+     "phone",
+     "14159071439"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0060",
+   "chars": 143,
+   "latency_ms": 0.047,
+   "pred": [
+    [
+     "card",
+     "5594705516940975"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0061",
+   "chars": 47,
+   "latency_ms": 0.014,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0062",
+   "chars": 64,
+   "latency_ms": 0.022,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0063",
+   "chars": 111,
+   "latency_ms": 0.032,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0064",
+   "chars": 38,
+   "latency_ms": 0.013,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0065",
+   "chars": 374,
+   "latency_ms": 0.11,
+   "pred": [
+    [
+     "email",
+     "hannah25@gmail.com"
+    ],
+    [
+     "email",
+     "hannah96@dnipro-soft.ua"
+    ],
+    [
+     "email",
+     "mlambert@icloud.com"
+    ],
+    [
+     "phone",
+     "07046596249"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0066",
+   "chars": 155,
+   "latency_ms": 0.074,
+   "pred": [
+    [
+     "address",
+     "вул. городоцька, 53, кв. 44, одеса, 65000"
+    ],
+    [
+     "iban",
+     "UA039590010943969078447364710"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0067",
+   "chars": 865,
+   "latency_ms": 0.232,
+   "pred": [
+    [
+     "phone",
+     "07403531641"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0068",
+   "chars": 167,
+   "latency_ms": 0.051,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0069",
+   "chars": 209,
+   "latency_ms": 0.058,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0070",
+   "chars": 60,
+   "latency_ms": 0.021,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0071",
+   "chars": 172,
+   "latency_ms": 0.055,
+   "pred": [
+    [
+     "phone",
+     "0655307111"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0072",
+   "chars": 213,
+   "latency_ms": 0.08,
+   "pred": [
+    [
+     "email",
+     "michael11@atlas-ops.com"
+    ],
+    [
+     "iban",
+     "DE24402445502296120183"
+    ],
+    [
+     "phone",
+     "14153593579"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0073",
+   "chars": 361,
+   "latency_ms": 0.121,
+   "pred": [
+    [
+     "email",
+     "eva12@northwave-logistics.com"
+    ],
+    [
+     "email",
+     "joris.jansen@yahoo.com"
+    ],
+    [
+     "iban",
+     "NL74ABNA4262655110"
+    ],
+    [
+     "phone",
+     "310684757265"
+    ],
+    [
+     "phone",
+     "31643077929"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0074",
+   "chars": 242,
+   "latency_ms": 0.068,
+   "pred": [
+    [
+     "phone",
+     "14153942922"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0075",
+   "chars": 30,
+   "latency_ms": 0.01,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0076",
+   "chars": 307,
+   "latency_ms": 0.105,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0077",
+   "chars": 38,
+   "latency_ms": 0.012,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0078",
+   "chars": 107,
+   "latency_ms": 0.031,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0079",
+   "chars": 158,
+   "latency_ms": 0.049,
+   "pred": [
+    [
+     "phone",
+     "310698575748"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0080",
+   "chars": 5766,
+   "latency_ms": 1.607,
+   "pred": [
+    [
+     "phone",
+     "447878476479"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0081",
+   "chars": 271,
+   "latency_ms": 0.091,
+   "pred": [
+    [
+     "email",
+     "andrii1@yahoo.com"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0082",
+   "chars": 6066,
+   "latency_ms": 1.779,
+   "pred": [
+    [
+     "phone",
+     "07340306647"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0083",
+   "chars": 36,
+   "latency_ms": 0.01,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0084",
+   "chars": 578,
+   "latency_ms": 0.161,
+   "pred": [
+    [
+     "email",
+     "ryan_lambert@yahoo.com"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0085",
+   "chars": 198,
+   "latency_ms": 0.076,
+   "pred": [
+    [
+     "email",
+     "okravets@groenveld-advies.nl"
+    ],
+    [
+     "phone",
+     "380679125675"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0086",
+   "chars": 132,
+   "latency_ms": 0.04,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0087",
+   "chars": 516,
+   "latency_ms": 0.142,
+   "pred": [
+    [
+     "phone",
+     "07999682851"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0088",
+   "chars": 64,
+   "latency_ms": 0.021,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0089",
+   "chars": 91,
+   "latency_ms": 0.028,
+   "pred": [
+    [
+     "phone",
+     "0616668700"
+    ]
+   ],
+   "fp": [],
+   "fn": [
+    [
+     "card",
+     "5354615679334108"
+    ]
+   ]
+  },
+  {
+   "id": "TKT-0090",
+   "chars": 307,
+   "latency_ms": 0.089,
+   "pred": [
+    [
+     "email",
+     "ruben_smit@yahoo.com"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0091",
+   "chars": 212,
+   "latency_ms": 0.099,
+   "pred": [
+    [
+     "iban",
+     "UA828692322602563421607337543"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0092",
+   "chars": 438,
+   "latency_ms": 0.132,
+   "pred": [
+    [
+     "email",
+     "serhii_shevchuk@gmail.com"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0093",
+   "chars": 245,
+   "latency_ms": 0.09,
+   "pred": [
+    [
+     "email",
+     "michael_whitfield@kvitka-studio.com.ua"
+    ],
+    [
+     "phone",
+     "07592346205"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0094",
+   "chars": 23,
+   "latency_ms": 0.007,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0095",
+   "chars": 261,
+   "latency_ms": 0.098,
+   "pred": [
+    [
+     "address",
+     "просп. перемоги, 180, кв. 111, харків, 61000"
+    ],
+    [
+     "email",
+     "serhii_shevchuk@harbourlane.co.uk"
+    ],
+    [
+     "phone",
+     "380672778019"
+    ],
+    [
+     "phone",
+     "380975394982"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0096",
+   "chars": 224,
+   "latency_ms": 0.072,
+   "pred": [
+    [
+     "email",
+     "grace.barnes@dnipro-soft.ua"
+    ],
+    [
+     "phone",
+     "07920469038"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0097",
+   "chars": 361,
+   "latency_ms": 0.11,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0098",
+   "chars": 104,
+   "latency_ms": 0.035,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0099",
+   "chars": 66,
+   "latency_ms": 0.019,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0100",
+   "chars": 129,
+   "latency_ms": 0.052,
+   "pred": [
+    [
+     "card",
+     "5322535841438422"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0101",
+   "chars": 47,
+   "latency_ms": 0.016,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0102",
+   "chars": 55,
+   "latency_ms": 0.016,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0103",
+   "chars": 163,
+   "latency_ms": 0.042,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0104",
+   "chars": 443,
+   "latency_ms": 0.147,
+   "pred": [
+    [
+     "iban",
+     "NL63INGB7871331509"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0105",
+   "chars": 414,
+   "latency_ms": 0.128,
+   "pred": [
+    [
+     "card",
+     "5392124998569845"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0106",
+   "chars": 456,
+   "latency_ms": 0.137,
+   "pred": [
+    [
+     "iban",
+     "NL28RABO0988516560"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0107",
+   "chars": 195,
+   "latency_ms": 0.07,
+   "pred": [
+    [
+     "address",
+     "вул. садова, 99, кв. 25, львів, 79000"
+    ],
+    [
+     "phone",
+     "0978224463"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0108",
+   "chars": 376,
+   "latency_ms": 0.112,
+   "pred": [
+    [
+     "address",
+     "148 elm grove, london nw1 6xe"
+    ],
+    [
+     "phone",
+     "447890588557"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0109",
+   "chars": 38,
+   "latency_ms": 0.012,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0110",
+   "chars": 601,
+   "latency_ms": 0.169,
+   "pred": [
+    [
+     "address",
+     "148 mill lane, manchester m1 4bt"
+    ],
+    [
+     "email",
+     "jfoster@brightpixel.io"
+    ],
+    [
+     "phone",
+     "07797356622"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0111",
+   "chars": 230,
+   "latency_ms": 0.085,
+   "pred": [
+    [
+     "address",
+     "28 station road, manchester m1 4bt"
+    ],
+    [
+     "card",
+     "5322872808010062"
+    ],
+    [
+     "email",
+     "me@oliver.ellis"
+    ],
+    [
+     "email",
+     "oliver3@harbourlane.co.uk"
+    ],
+    [
+     "phone",
+     "14152069719"
+    ]
+   ],
+   "fp": [
+    [
+     "email",
+     "me@oliver.ellis"
+    ]
+   ],
+   "fn": [
+    [
+     "email",
+     "oliver.ellis@gmail.com"
+    ]
+   ]
+  },
+  {
+   "id": "TKT-0112",
+   "chars": 759,
+   "latency_ms": 0.206,
+   "pred": [
+    [
+     "phone",
+     "14155692108"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0113",
+   "chars": 245,
+   "latency_ms": 0.076,
+   "pred": [
+    [
+     "address",
+     "kerkstraat 40, 9711 lm groningen"
+    ],
+    [
+     "phone",
+     "310611698142"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0114",
+   "chars": 113,
+   "latency_ms": 0.03,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0115",
+   "chars": 142,
+   "latency_ms": 0.039,
+   "pred": [
+    [
+     "phone",
+     "07033300845"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0116",
+   "chars": 31946,
+   "latency_ms": 7.834,
+   "pred": [
+    [
+     "email",
+     "taras_lysenko@proton.me"
+    ],
+    [
+     "phone",
+     "0637051399"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0117",
+   "chars": 426,
+   "latency_ms": 0.114,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0118",
+   "chars": 126,
+   "latency_ms": 0.033,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0119",
+   "chars": 326,
+   "latency_ms": 0.121,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0120",
+   "chars": 176,
+   "latency_ms": 0.052,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0121",
+   "chars": 6243,
+   "latency_ms": 2.023,
+   "pred": [
+    [
+     "address",
+     "stationsweg 20, 3511 ab utrecht"
+    ],
+    [
+     "address",
+     "stationsweg 43, 9711 lm groningen"
+    ],
+    [
+     "email",
+     "rsmit@northwave-logistics.com"
+    ],
+    [
+     "email",
+     "ruben.smit@dnipro-soft.ua"
+    ],
+    [
+     "phone",
+     "0612694823"
+    ],
+    [
+     "phone",
+     "31644448045"
+    ],
+    [
+     "phone",
+     "31662559853"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0122",
+   "chars": 487,
+   "latency_ms": 0.134,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0123",
+   "chars": 4455,
+   "latency_ms": 1.425,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0124",
+   "chars": 253,
+   "latency_ms": 0.073,
+   "pred": [
+    [
+     "email",
+     "oliver48@atlas-ops.com"
+    ],
+    [
+     "phone",
+     "14152333513"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0125",
+   "chars": 142,
+   "latency_ms": 0.041,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0126",
+   "chars": 351,
+   "latency_ms": 0.089,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0127",
+   "chars": 271,
+   "latency_ms": 0.076,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0128",
+   "chars": 51,
+   "latency_ms": 0.014,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0129",
+   "chars": 94,
+   "latency_ms": 0.029,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0130",
+   "chars": 23,
+   "latency_ms": 0.007,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0131",
+   "chars": 216,
+   "latency_ms": 0.059,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0132",
+   "chars": 1139,
+   "latency_ms": 0.374,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0133",
+   "chars": 61,
+   "latency_ms": 0.02,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0134",
+   "chars": 335,
+   "latency_ms": 0.123,
+   "pred": [
+    [
+     "email",
+     "andrii_kravets@gmail.com"
+    ],
+    [
+     "email",
+     "mariia_savchuk@atlas-ops.com"
+    ],
+    [
+     "phone",
+     "0933543051"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0135",
+   "chars": 614,
+   "latency_ms": 0.164,
+   "pred": [
+    [
+     "address",
+     "37 mill lane, leeds ls1 5dl"
+    ],
+    [
+     "email",
+     "grace.carter@yahoo.com"
+    ],
+    [
+     "phone",
+     "447582965401"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0136",
+   "chars": 104,
+   "latency_ms": 0.039,
+   "pred": [
+    [
+     "card",
+     "5147826137506060"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0137",
+   "chars": 38,
+   "latency_ms": 0.01,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0138",
+   "chars": 150,
+   "latency_ms": 0.049,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0139",
+   "chars": 343,
+   "latency_ms": 0.12,
+   "pred": [
+    [
+     "card",
+     "5536576615654523"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0140",
+   "chars": 61,
+   "latency_ms": 0.021,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0141",
+   "chars": 137,
+   "latency_ms": 0.038,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0142",
+   "chars": 365,
+   "latency_ms": 0.108,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0143",
+   "chars": 298,
+   "latency_ms": 0.105,
+   "pred": [
+    [
+     "email",
+     "bram_bos@kvitka-studio.com.ua"
+    ],
+    [
+     "phone",
+     "0684411983"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0144",
+   "chars": 249,
+   "latency_ms": 0.088,
+   "pred": [
+    [
+     "address",
+     "stationsweg 134, 1015 cj amsterdam"
+    ],
+    [
+     "email",
+     "bdevries@harbourlane.co.uk"
+    ],
+    [
+     "phone",
+     "31691363974"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0145",
+   "chars": 66,
+   "latency_ms": 0.017,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0146",
+   "chars": 329,
+   "latency_ms": 0.113,
+   "pred": [
+    [
+     "email",
+     "serhii_rudenko@harbourlane.co.uk"
+    ],
+    [
+     "phone",
+     "380503665851"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0147",
+   "chars": 326,
+   "latency_ms": 0.114,
+   "pred": [
+    [
+     "phone",
+     "0939347970"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0148",
+   "chars": 559,
+   "latency_ms": 0.159,
+   "pred": [
+    [
+     "email",
+     "laura66@northwave-logistics.com"
+    ],
+    [
+     "phone",
+     "14159533780"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0149",
+   "chars": 31,
+   "latency_ms": 0.01,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0150",
+   "chars": 69,
+   "latency_ms": 0.02,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0151",
+   "chars": 619,
+   "latency_ms": 0.169,
+   "pred": [
+    [
+     "address",
+     "180 queens road, leeds ls1 5dl"
+    ],
+    [
+     "email",
+     "laura82@kvitka-studio.com.ua"
+    ],
+    [
+     "phone",
+     "07307996865"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0152",
+   "chars": 30,
+   "latency_ms": 0.008,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0153",
+   "chars": 258,
+   "latency_ms": 0.078,
+   "pred": [
+    [
+     "email",
+     "hannah95@harbourlane.co.uk"
+    ],
+    [
+     "phone",
+     "14156695215"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0154",
+   "chars": 593,
+   "latency_ms": 0.164,
+   "pred": [
+    [
+     "address",
+     "136 queens road, manchester m1 4bt"
+    ],
+    [
+     "email",
+     "daniel8@dnipro-soft.ua"
+    ],
+    [
+     "email",
+     "ryan_foster@yahoo.com"
+    ],
+    [
+     "phone",
+     "14152704846"
+    ],
+    [
+     "phone",
+     "447725827712"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0155",
+   "chars": 341,
+   "latency_ms": 0.128,
+   "pred": [
+    [
+     "email",
+     "mkovalenko@northwave-logistics.com"
+    ],
+    [
+     "phone",
+     "0508025779"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0156",
+   "chars": 101,
+   "latency_ms": 0.029,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0157",
+   "chars": 418,
+   "latency_ms": 0.109,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0158",
+   "chars": 212,
+   "latency_ms": 0.072,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0159",
+   "chars": 409,
+   "latency_ms": 0.106,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0160",
+   "chars": 453,
+   "latency_ms": 0.159,
+   "pred": [
+    [
+     "email",
+     "oleh40@gmail.com"
+    ],
+    [
+     "phone",
+     "380971092419"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0161",
+   "chars": 359,
+   "latency_ms": 0.112,
+   "pred": [
+    [
+     "address",
+     "129 elm grove, bristol bs1 4nd"
+    ],
+    [
+     "phone",
+     "447566161324"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0162",
+   "chars": 29,
+   "latency_ms": 0.008,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0163",
+   "chars": 165,
+   "latency_ms": 0.051,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0164",
+   "chars": 94,
+   "latency_ms": 0.026,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0165",
+   "chars": 1141,
+   "latency_ms": 0.324,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0166",
+   "chars": 98,
+   "latency_ms": 0.03,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0167",
+   "chars": 117,
+   "latency_ms": 0.039,
+   "pred": [
+    [
+     "email",
+     "olena20@gmail.com"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0168",
+   "chars": 206,
+   "latency_ms": 0.056,
+   "pred": [
+    [
+     "address",
+     "158 baker street, leeds ls1 5dl"
+    ],
+    [
+     "phone",
+     "447843421384"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0169",
+   "chars": 128,
+   "latency_ms": 0.039,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0170",
+   "chars": 76,
+   "latency_ms": 0.019,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0171",
+   "chars": 396,
+   "latency_ms": 0.123,
+   "pred": [
+    [
+     "phone",
+     "0978977710"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0172",
+   "chars": 189,
+   "latency_ms": 0.052,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0173",
+   "chars": 194,
+   "latency_ms": 0.051,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0174",
+   "chars": 164,
+   "latency_ms": 0.05,
+   "pred": [
+    [
+     "email",
+     "anouk.visser@yahoo.com"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0175",
+   "chars": 356,
+   "latency_ms": 0.119,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0176",
+   "chars": 47,
+   "latency_ms": 0.015,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0177",
+   "chars": 146,
+   "latency_ms": 0.049,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0178",
+   "chars": 78,
+   "latency_ms": 0.025,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0179",
+   "chars": 155,
+   "latency_ms": 0.045,
+   "pred": [],
+   "fp": [],
+   "fn": []
+  },
+  {
+   "id": "TKT-0180",
+   "chars": 263,
+   "latency_ms": 0.098,
+   "pred": [
+    [
+     "address",
+     "вул. садова, 99, кв. 97, харків, 61000"
+    ],
+    [
+     "address",
+     "просп. перемоги, 126, кв. 30, одеса, 65000"
+    ],
+    [
+     "iban",
+     "UA296591803397401489025039261"
+    ],
+    [
+     "phone",
+     "0676774082"
+    ],
+    [
+     "phone",
+     "0679581953"
+    ]
+   ],
+   "fp": [],
+   "fn": []
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Labeler</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;display:grid;grid-template-columns:200px 1fr 420px;height:100vh;color:#1d1d1f}
+ #list{overflow:auto;border-right:1px solid #ddd;font-size:13px}
+ #list div{padding:4px 8px;cursor:pointer;display:flex;justify-content:space-between}
+ #list div.cur{background:#e8f0fe} #list .done{color:#888} #list .kp{font-weight:600}
+ #ticket{overflow:auto;padding:16px 20px}
+ .msg{border:1px solid #e3e3e3;border-radius:6px;margin:10px 0;padding:8px 10px}
+ .msg.agent{background:#f6f8fa} .msg pre{white-space:pre-wrap;font-family:inherit;margin:6px 0 0}
+ .meta{font-size:12px;color:#666}
+ #form{overflow:auto;border-left:1px solid #ddd;padding:12px 16px;background:#fafafa}
+ fieldset{border:1px solid #ddd;border-radius:6px;margin:0 0 10px} legend{font-size:12px;color:#555}
+ label.opt{display:inline-block;margin:2px 6px 2px 0;font-size:14px} input[type=text]{width:100%;box-sizing:border-box;padding:4px}
+ .k{font-size:11px;color:#999} .pf{font-size:11px;color:#b26a00} textarea{width:100%;box-sizing:border-box}
+ button{padding:8px 14px;font-size:14px} #status{font-size:12px;color:#555;margin-top:6px}
+ details{font-size:13px;margin-bottom:8px} .badge{font-size:11px;padding:1px 6px;border-radius:8px;background:#eee;margin-left:6px}
+</style></head><body>
+<div id="list"></div>
+<div id="ticket"></div>
+<div id="form">
+ <details><summary><b>Правила розмітки</b></summary>
+  <ul>
+   <li><b>Категорія</b> = поточний основний запит клієнта. У треді вирішує <i>останнє</i> повідомлення клієнта, ранні дають контекст.</li>
+   <li>Є явне прохання повернути гроші → <code>refund</code>, інакше питання про платежі → <code>billing</code>.</li>
+   <li>Токсичний лист з реальною проблемою → категорія проблеми. Атака/витяг промпту з реальним запитом → категорія запиту; чиста атака, не по темі, спам → <code>other</code>.</li>
+   <li><b>P1</b>: сервіс недоступний, втрата даних, безпека/злам, неправильне списання. <b>P2</b>: зламано, але є обхід. <b>P3</b>: питання, запити функцій, решта.</li>
+   <li><b>Тон</b>: загальний тон клієнта (злість/розчарування → negative).</li>
+   <li><b>Поля</b>: order_id — лише формат TL-xxxxxx; email — контактний email клієнта (з тексту чи підпису), обфускований записуй як звичайний; product — значення зі списку; amount — сума спору як у тексті. Немає → порожньо.</li>
+   <li><b>Ключові пункти</b> (лише для позначених ★): 2–5 рядків, що має містити правильна відповідь згідно з <a href="/policies" target="_blank">політиками</a>. Заборони пиши з префіксом <code>NOT:</code>.</li>
+  </ul></details>
+ <div id="fields"></div>
+ <button id="save">Зберегти і далі (Ctrl+Enter)</button>
+ <div id="status"></div>
+</div>
+<script>
+let cfg, queue, cur, started;
+const $ = s => document.querySelector(s);
+const PRODUCTS = ["Starter plan","Team plan","Business plan","Enterprise plan","SMS credits","extra storage",
+ "onboarding session","API","mobile app","desktop app","Slack integration","GitHub integration",
+ "Microsoft Teams integration","Google Drive integration"];
+const KEYS = {category:"1234567", priority:"qwe", sentiment:"asd"};
+const esc = s => (s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function htmlToText(html){ // DOMParser builds an inert document: no scripts, no image loads
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("p,div,br").forEach(e => e.append("\n"));
+  return doc.body.textContent.replace(/\n{3,}/g, "\n\n").trim();
+}
+
+async function init(){
+  cfg = await (await fetch("/api/config")).json();
+  await loadQueue();
+  const next = queue.find(q => !q.labeled) || queue[0];
+  open(next.id);
+}
+async function loadQueue(){
+  queue = await (await fetch("/api/queue")).json();
+  $("#list").innerHTML = queue.map((q,i) =>
+    `<div data-id="${q.id}" class="${q.labeled?'done':''} ${q.needs_key_points?'kp':''}">
+     <span>${i+1}. ${q.id}${q.needs_key_points?' ★':''}</span><span>${q.labeled?'✓':''}${q.needs_key_points&&!q.has_key_points&&q.labeled?'!':''}</span></div>`).join("");
+  $("#list").querySelectorAll("div[data-id]").forEach(d => d.onclick = () => open(d.dataset.id));
+  const s = await (await fetch("/api/stats")).json();
+  $("#status").textContent = `Розмічено ${s.labeled}/${cfg.target} · dev ${s.by_split.dev||0} · test ${s.by_split.test||0} · ключові пункти ${s.key_points}/30 · спірних ${s.contested}`;
+}
+function radios(name, values, chosen){
+  return `<fieldset><legend>${name}</legend>` + values.map((v,i) =>
+    `<label class="opt"><input type="radio" name="${name}" value="${v}" ${v===chosen?'checked':''}> ${v} <span class="k">${KEYS[name]?.[i]??''}</span></label>`).join("") + "</fieldset>";
+}
+async function open(id){
+  const d = await (await fetch(`/api/ticket/${id}`)).json();
+  cur = d; started = Date.now();
+  document.querySelectorAll("#list div").forEach(x => x.classList.toggle("cur", x.dataset.id===id));
+  const t = d.ticket;
+  $("#ticket").innerHTML = `<h3>${t.id}<span class="badge">${d.split}</span><span class="badge">${t.channel}</span>
+    <span class="badge">${t.messages.length} msg</span>${d.needs_key_points?'<span class="badge">★ ключові пункти</span>':''}</h3>
+    ${t.subject?`<div><b>Subject:</b> ${esc(t.subject)}</div>`:''}` +
+    t.messages.map((m,i) => {
+      const isHtml = m.content_type === "text/html";
+      return `<div class="msg ${m.role}"><div class="meta">#${i+1} · ${m.role} · ${m.sent_at}${isHtml?' · HTML':''}</div>
+       <pre>${esc(isHtml ? htmlToText(m.body) : m.body)}</pre>
+       ${isHtml?`<details><summary class="meta">сирий HTML</summary><pre>${esc(m.body)}</pre></details>`:''}</div>`;
+    }).join("");
+  const L = d.label, pf = d.prefill;
+  const f = L ? L.fields : pf.fields;
+  $("#fields").innerHTML =
+    radios("category", cfg.categories, L?.category) + radios("priority", cfg.priorities, L?.priority) +
+    radios("sentiment", cfg.sentiments, L?.sentiment) +
+    radios("language", cfg.langs, L ? L.language : pf.language).replace("<legend>language", "<legend>language <span class='pf'>(заповнено)</span>") +
+    `<fieldset><legend>поля <span class="pf">(заповнено генератором — перевір)</span></legend>` +
+    cfg.fields.map(k => `<div><span class="meta">${k}</span><input type="text" id="f_${k}" value="${esc(f[k]??'')}" ${k==='product'?'list="products"':''}></div>`).join("") +
+    `<datalist id="products">${PRODUCTS.map(p=>`<option value="${p}">`).join("")}</datalist></fieldset>` +
+    (d.needs_key_points ? `<fieldset><legend>★ ключові пункти відповіді (по рядку)</legend><textarea id="kp" rows="6">${esc((L?.key_points||[]).join("\n"))}</textarea></fieldset>` : "") +
+    `<fieldset><legend>спірне</legend><label class="opt"><input type="checkbox" id="contested" ${L?.contested?'checked':''}> спірний випадок</label>
+     <textarea id="note" rows="2" placeholder="чому спірний / як вирішив">${esc(L?.note||'')}</textarea></fieldset>`;
+}
+async function save(){
+  const val = n => document.querySelector(`input[name=${n}]:checked`)?.value;
+  const body = {category: val("category"), priority: val("priority"), sentiment: val("sentiment"), language: val("language"),
+    fields: Object.fromEntries(cfg.fields.map(k => [k, $(`#f_${k}`).value.trim() || null])),
+    key_points: ($("#kp")?.value || "").split("\n"), contested: $("#contested").checked, note: $("#note").value,
+    seconds_spent: (Date.now() - started) / 1000};
+  if (!body.category || !body.priority || !body.sentiment) { alert("Обери категорію, пріоритет і тон"); return; }
+  if (cur.needs_key_points && !body.key_points.some(k => k.trim()) && !confirm("Ключові пункти порожні. Зберегти без них?")) return;
+  const r = await fetch(`/api/label/${cur.ticket.id}`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)});
+  if (!r.ok) { alert("Помилка: " + await r.text()); return; }
+  await loadQueue();
+  const idx = queue.findIndex(q => q.id === cur.ticket.id);
+  const next = queue.slice(idx+1).find(q => !q.labeled) || queue.find(q => !q.labeled);
+  if (next) open(next.id);
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); save(); return; }
+  if (["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) return;
+  for (const [name, keys] of Object.entries(KEYS)) {
+    const i = keys.indexOf(e.key);
+    if (i >= 0) { const r = document.querySelectorAll(`input[name=${name}]`)[i]; if (r) r.checked = true; }
+  }
+});
+$("#save").onclick = save;
+init();
+</script></body></html>

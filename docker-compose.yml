@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: triage
+      POSTGRES_PASSWORD: triage
+      POSTGRES_DB: triage
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U triage"]
+      interval: 2s
+      retries: 20
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://triage:triage@db:5432/triage
+    ports: ["8000:8000", "8001:8001"]  # 8001: labeling tool
+    depends_on:
+      db: {condition: service_healthy}
+    volumes: [".:/srv"]  # dev: live code, datasets and runs shared with host
+volumes:
+  pgdata:

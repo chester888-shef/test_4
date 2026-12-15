@@ -1,0 +1,1 @@
+{"text": "{\"category\":\"account_access\",\"priority\":\"P2\",\"sentiment\":\"neutral\",\"fields\":{\"order_id\":null,\"email\":null,\"product\":null,\"amount\":null}}", "usage": {"input_tokens": 588, "output_tokens": 36, "cached_tokens": null}, "provider": "gemini", "model": "gemini-3.5-flash-lite", "latency_ms": 622.8183729981538}

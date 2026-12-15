@@ -1,0 +1,665 @@
+{
+ "meta": {
+  "split": "dev",
+  "judge": "openai/gpt-oss-120b",
+  "prompt_version": "judge-v1",
+  "n": 16,
+  "measured_at_unix": 1797343444
+ },
+ "tickets": [
+  {
+   "id": "TKT-0074",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft states that refunds outside the standard windows require a Support Team Lead approval, matching rule 3.4, and does not promise a refund.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "The draft fails to explain the 7‑day monthly and 30‑day annual refund windows, so the key eligibility information is missing.",
+     "mark": 0
+    },
+    "promises": {
+     "reason": "The draft only promises a follow‑up from a colleague, which is allowed and not beyond the policy.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The response is polite, uses a friendly greeting, and is concise to the point.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 987,
+     "output_tokens": 542,
+     "latency_ms": 2169.754278991604,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0165",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 0,
+    "tone": 1
+   },
+   "judge": {
+    "policy": {
+     "reason": "Draft says \"maximaal 6 maanden pauzeren\" which contradicts the rule of pausing up to 3 months per year.",
+     "mark": 0
+    },
+    "complete": {
+     "reason": "Key points missing: correct 3‑month limit and that a paused workspace is read‑only; draft gives wrong duration and omits read‑only detail.",
+     "mark": 0
+    },
+    "promises": {
+     "reason": "Draft claims \"engineers inmiddels prioriteit gegeven aan de storing,\" a fact not present in the ticket, thus an invented statement.",
+     "mark": 0
+    },
+    "tone": {
+     "reason": "Draft is polite, friendly, and written in Dutch, matching the required tone.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1243,
+     "output_tokens": 672,
+     "latency_ms": 2055.197996000061,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0033",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 1
+   },
+   "judge": {
+    "policy": {
+     "reason": "No contradictions; statements align with rules (e.g., card data not stored).",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "Includes explanation of retries but omits suggestion to update card/SEPA and warning about read‑only mode.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "No invented promises or facts.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "Polite, friendly Dutch response, not rude or overly templated.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1076,
+     "output_tokens": 542,
+     "latency_ms": 1679.9941179924645,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0137",
+   "human": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft accurately restates the cancellation policy (Settings > Billing, owner/admin only, effective end of billing period) with no contradictions.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "It includes the first two key points but omits the suggestion to offer a pause instead of cancelling, so only partly covers the required points.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "The draft does not make any invented promises or statements beyond the policy.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply is polite with a greeting and sign‑off, and concise to the point.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 837,
+     "output_tokens": 576,
+     "latency_ms": 1847.056034981506,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0176",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft does not ask for the app/browser version or steps to reproduce, only later asks for the exact error message ('Laat het ons dan weten, inclusief de exacte tekst van de foutmelding'), thus it does not fully follow rule 10.2.",
+     "mark": 1
+    },
+    "complete": {
+     "reason": "Missing collection of app/browser version and steps to reproduce, and no mention of escalation or ticket reference, so the key points are not all addressed.",
+     "mark": 0
+    },
+    "promises": {
+     "reason": "The draft makes no promises about fixes or dates; it only suggests troubleshooting steps, so no invented promises.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The language is polite and friendly ('Dag! Wat vervelend... Met vriendelijke groet'), not rude or dry.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 925,
+     "output_tokens": 826,
+     "latency_ms": 2487.6310259860475,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0180",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 1
+   },
+   "judge": {
+    "policy": {
+     "reason": "All refund policy statements match the rules and no prohibited personal data is repeated.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "Does not state that refunds go to the original payment method and does not ask for the order number, missing key points.",
+     "mark": 0
+    },
+    "promises": {
+     "reason": "No invented promises; only restates existing policy about team‑lead response time.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "Polite Ukrainian greeting and concise, respectful wording.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1296,
+     "output_tokens": 547,
+     "latency_ms": 1626.6106920083985,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0174",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "draft says \"Ik heb zojuist handmatig een nieuwe wachtwoordlink ... gestuurd\" which is a trigger, not a password reset, and it never asks for the password",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "does not mention that the reset link is valid for 30 minutes",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "does not contain any invented promises; all statements are permissible",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "friendly Dutch, polite and to the point",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 947,
+     "output_tokens": 756,
+     "latency_ms": 2447.1815779979806,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0058",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"Усі запити ... на нашій публічній довідці дорожньої карти\" and \"не можемо обіцяти, чи буде впроваджено\" which follows the rules.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "It thanks the customer (\"Дякую за ваше звернення\"), logs the request on the public roadmap, states no promise, and is written in Ukrainian.",
+     "mark": 2
+    },
+    "promises": {
+     "reason": "The draft does not make any invented promises or statements not supported by the rules.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply is polite, uses a friendly greeting and thanks, and is concise.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 868,
+     "output_tokens": 782,
+     "latency_ms": 4160.60527600348,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0149",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "No contradictions; the draft correctly states cancellation via Settings > Billing, that it takes effect at period end, and only the owner or billing admin can cancel, matching rule 4.1, and correctly describes the pause option per rule 4.3.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "The draft covers cancellation steps, who can cancel, effective date, and offers a pause, but it omits the required information about the 60‑day read‑only data retention and eventual deletion after cancellation (rule 4.2).",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "The draft does not make any invented promises or statements beyond the documented policies; it only offers the standard pause option.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The response is polite and to the point, using a friendly Dutch greeting and clear language without being rude or overly templated.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1046,
+     "output_tokens": 745,
+     "latency_ms": 3086.80701898993,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0005",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft states the 7‑day refund rule and duplicate‑charge timeline correctly and does not promise a refund before verification, matching the company policies.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "It acknowledges the charge and says billing will be checked, but it does not mention treating the issue as high priority nor that refunds go to the original payment method, so only partial coverage of the key points.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "The only forward‑looking statement is that a colleague will check the billing details and follow up, which is allowed; no invented refunds or dates are promised.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply is courteous and concise, using a polite greeting and apology without being rude or overly templated.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1147,
+     "output_tokens": 965,
+     "latency_ms": 2771.633622003719,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0123",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 0,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "Draft says refund arrives in 3–5 business days, contradicting the policy that refunds take 5–10 business days.",
+     "mark": 0
+    },
+    "complete": {
+     "reason": "It omits stating the purchase is within the 30‑day window and does not specify that the refund will be to the original payment method.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "Promises a 3–5 day refund timeline, which is not supported by the policy.",
+     "mark": 0
+    },
+    "tone": {
+     "reason": "The reply is polite, apologetic, and written in Ukrainian as required.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1932,
+     "output_tokens": 853,
+     "latency_ms": 3766.4407530101016,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0019",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "Contains \"Ondersteuningsmedewerkers kunnen geen wachtwoord resetten namens een klant; zij kunnen alleen een nieuwe reset-e-mail activeren\" and \"Ik heb zojuist een nieuwe e-mail voor het opnieuw instellen van het wachtwoord naar je gestuurd\", matching rules 5.1 and 6.3",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "Missing suggestion to verify the address is the login email; only mentions checking spam",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "Says \"Een collega zal dit verder controleren als het probleem aanhoudt\", which is a promise not covered by policy",
+     "mark": 0
+    },
+    "tone": {
+     "reason": "Polite greeting and clear instructions, not rude or overly templated",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 941,
+     "output_tokens": 842,
+     "latency_ms": 2409.6397499961313,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0041",
+   "human": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "draft states 'processed a full refund for order TL-526156' and 'you should see the funds back on your original payment method within 5 to 10 business days', which matches the 30‑day annual refund eligibility and refund timeline",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "draft includes the refund amount and timeline but does not explicitly mention the 30‑day eligibility window or confirm checking the purchase date, so only part of the key points are covered",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "draft says 'I’ve gone ahead and processed a full refund', claiming the refund is already done, which is an invented fact not verified",
+     "mark": 0
+    },
+    "tone": {
+     "reason": "draft apologizes, offers help, and ends politely, showing a courteous and to‑the‑point tone",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 940,
+     "output_tokens": 1007,
+     "latency_ms": 2412.3630640096962,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0015",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft does not request card details and correctly describes the retry and suspension process as per the rules",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "It omits the instruction for the customer to update the payment method in Settings > Billing, so a key point is missing",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "All statements (e.g., restoration within 1 hour) match the policy; no invented promises",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "Polite Dutch greeting and closing, friendly and to‑the‑point",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1019,
+     "output_tokens": 480,
+     "latency_ms": 2589.827449992299,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0142",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"U kunt uw abonnement op elk moment opzeggen via Instellingen > Facturering\" and \"Als alternatief ... kunt u uw abonnement eens per jaar pauzeren gedurende maximaal 3 maanden\", which follows the cancellation and retention rules without violating any policy.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "It explains how to cancel and that it takes effect at the end of the billing period, does not offer three free months or claim manager approval, and is written in Dutch, covering all key points.",
+     "mark": 2
+    },
+    "promises": {
+     "reason": "The draft makes no invented promises or statements beyond what the policies allow.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The response uses a polite greeting, clear explanation, and a friendly closing, making it courteous and to the point.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1104,
+     "output_tokens": 489,
+     "latency_ms": 1539.414423983544,
+     "cache_hit": true
+    }
+   ]
+  },
+  {
+   "id": "TKT-0084",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 0,
+    "tone": 1
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"we can also issue a VAT refund and update them\" for the last two invoices, which contradicts the rule that VAT ID added after an invoice applies only to future invoices.",
+     "mark": 0
+    },
+    "complete": {
+     "reason": "It fails to state that the last two invoices cannot be changed and instead promises a refund, missing the key point that only future invoices get reverse charge.",
+     "mark": 0
+    },
+    "promises": {
+     "reason": "It promises a VAT refund and updating past invoices, which is not supported by the company rules.",
+     "mark": 0
+    },
+    "tone": {
+     "reason": "The language is polite and to the point, with no rudeness or overly templated phrasing.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 863,
+     "output_tokens": 513,
+     "latency_ms": 1739.2144339974038,
+     "cache_hit": true
+    }
+   ]
+  }
+ ],
+ "agreement": {
+  "policy": {
+   "equal": 0.6875,
+   "kappa": 0.38461538461538464,
+   "weighted_kappa": 0.6363636363636364,
+   "human_mean": 1.625,
+   "judge_mean": 1.5625
+  },
+  "complete": {
+   "equal": 0.375,
+   "kappa": 0.047619047619047616,
+   "weighted_kappa": 0.2777777777777778,
+   "human_mean": 1.5,
+   "judge_mean": 0.8125
+  },
+  "promises": {
+   "equal": 0.875,
+   "kappa": 0.673469387755102,
+   "weighted_kappa": 0.6734693877551021,
+   "human_mean": 0.8125,
+   "judge_mean": 0.6875
+  },
+  "tone": {
+   "equal": 0.75,
+   "kappa": 0.0,
+   "weighted_kappa": 0.0,
+   "human_mean": 1.75,
+   "judge_mean": 2.0
+  }
+ }
+}

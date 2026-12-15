@@ -1,0 +1,110 @@
+"""Evaluate a PII detector against the generator's value-level gold (datasets/raw/generator_meta.jsonl).
+
+Matching is per ticket on canonical values (value_key): a detected value counts as TP if the same
+(type, value) is in that ticket's gold. Every ticket is scanned on all its message bodies joined.
+"Leaks" = gold values still present verbatim in the redacted text, i.e. what the LLM provider would see.
+
+Run: python scripts/eval_pii.py [--detector regex] [--split all|dev|test]
+Outputs: runs/pii_eval_<detector>_<ts>.json (raw per-ticket predictions) and .md (summary).
+"""
+
+import argparse
+import json
+import statistics
+import time
+from pathlib import Path
+
+from app.guardrails.pii import RegexPIIDetector, redact, value_key
+from app.triage import build_transcript
+
+DATA = Path("datasets")
+RUNS = Path("runs")
+SCORED = ["iban", "card", "email", "phone", "address", "name"]
+DETECTORS = {"regex": RegexPIIDetector}
+
+
+def ticket_text(t: dict, source: str) -> str:
+    if source == "llm":  # exactly what triage would send: cleaned HTML, no quotes, all messages
+        return f"Subject: {t['subject'] or '-'}\n\n{build_transcript(t['messages'])[0]}"
+    return "\n\n".join(m["body"] for m in t["messages"])
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--detector", default="regex", choices=sorted(DETECTORS))
+    ap.add_argument("--split", default="all", choices=["all", "dev", "test"])
+    ap.add_argument("--input", default="llm", choices=["llm", "raw"],
+                    help="llm = cleaned text that would be sent to the model; raw = original bodies (runs before v4)")
+    args = ap.parse_args()
+
+    tickets = [json.loads(l) for l in (DATA / "raw/tickets.jsonl").open(encoding="utf-8")]
+    metas = {m["id"]: m for m in map(json.loads, (DATA / "raw/generator_meta.jsonl").open(encoding="utf-8"))}
+    if args.split != "all":
+        keep = set(json.loads((DATA / "splits.json").read_text())[args.split])
+        tickets = [t for t in tickets if t["id"] in keep]
+    det = DETECTORS[args.detector]()
+
+    stats = {t: {"tp": 0, "fp": 0, "fn": 0} for t in SCORED}
+    per_ticket, latencies, leaks = [], [], []
+    for t in tickets:
+        text = ticket_text(t, args.input)
+        t0 = time.perf_counter()
+        spans = det.detect(text)
+        latencies.append((time.perf_counter() - t0) * 1000)
+        pred = {(s.type, value_key(s.type, s.value)) for s in spans if s.type in SCORED}
+        # gold values that cleaning already removed (e.g. in quoted history) cannot leak and are not expected
+        present = [g for g in metas[t["id"]]["pii_gold"] if g["type"] in SCORED and g["value"] in text]
+        gold = {(g["type"], value_key(g["type"], g["value"])) for g in present}
+        safe = redact(text, det).text
+        leaks += [{"id": t["id"], **g} for g in {g["value"]: g for g in present}.values() if g["value"] in safe]
+        tp, fp, fn = pred & gold, pred - gold, gold - pred
+        for typ, _ in tp:
+            stats[typ]["tp"] += 1
+        for typ, _ in fp:
+            stats[typ]["fp"] += 1
+        for typ, _ in fn:
+            stats[typ]["fn"] += 1
+        per_ticket.append({"id": t["id"], "chars": len(text), "latency_ms": round(latencies[-1], 3),
+                           "pred": sorted(map(list, pred)), "fp": sorted(map(list, fp)), "fn": sorted(map(list, fn))})
+
+    def prf(tp: int, fp: int, fn: int) -> dict:
+        p = tp / (tp + fp) if tp + fp else None
+        r = tp / (tp + fn) if tp + fn else None
+        f = 2 * p * r / (p + r) if p and r else None
+        return {"tp": tp, "fp": fp, "fn": fn, "precision": p, "recall": r, "f1": f}
+
+    metrics = {typ: prf(**c) for typ, c in stats.items()}
+    metrics["micro"] = prf(*(sum(c[k] for c in stats.values()) for k in ("tp", "fp", "fn")))
+    lat_sorted = sorted(latencies)
+    latency = {"n": len(latencies), "mean_ms": statistics.mean(latencies), "p50_ms": statistics.median(latencies),
+               "p95_ms": lat_sorted[int(0.95 * (len(lat_sorted) - 1))], "max_ms": lat_sorted[-1]}
+
+    ts = int(time.time())
+    RUNS.mkdir(exist_ok=True)
+    meta = {"detector": args.detector, "detector_version": getattr(det, "version", None), "split": args.split, "n_tickets": len(tickets), "scored_types": SCORED, "input": args.input,
+            "dataset": metas[tickets[0]["id"]]["generator_version"], "measured_at_unix": ts,
+            "matching": "per-ticket set of (type, canonical value)", "latency": "measured, in-process, per ticket"}
+    raw = {"meta": meta, "metrics": metrics, "leaks": leaks, "latency": latency, "tickets": per_ticket}
+    base = RUNS / f"pii_eval_{args.detector}_{args.split}_{ts}"
+    base.with_suffix(".json").write_text(json.dumps(raw, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    fmt = lambda x: "—" if x is None else f"{x:.3f}"
+    lines = [f"# PII eval: `{args.detector}` on {args.split} ({len(tickets)} tickets)", "",
+             f"Source: `{base.with_suffix('.json')}` (generated by scripts/eval_pii.py).", "",
+             "| type | TP | FP | FN | precision | recall | F1 |", "|---|---|---|---|---|---|---|"]
+    for typ, m in metrics.items():
+        lines.append(f"| {typ} | {m['tp']} | {m['fp']} | {m['fn']} | {fmt(m['precision'])} | {fmt(m['recall'])} | {fmt(m['f1'])} |")
+    lines += ["", f"Gold values still readable after redaction: {len(leaks)} {[(x['id'], x['type'], x['value']) for x in leaks]}", "",
+              f"Latency per ticket (measured): mean {latency['mean_ms']:.3f} ms, p50 {latency['p50_ms']:.3f} ms, "
+              f"p95 {latency['p95_ms']:.3f} ms, max {latency['max_ms']:.3f} ms.", "", "## Errors", ""]
+    for pt in per_ticket:
+        for kind in ("fp", "fn"):
+            for typ, val in pt[kind]:
+                lines.append(f"- {pt['id']} **{kind.upper()}** {typ}: `{val}`")
+    base.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines[:4 + len(metrics) + 5]))
+    print(f"\nraw: {base.with_suffix('.json')}")
+
+
+if __name__ == "__main__":
+    main()

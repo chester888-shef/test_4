@@ -1,0 +1,603 @@
+{
+ "meta": {
+  "split": "test",
+  "judge": "openai/gpt-oss-120b",
+  "prompt_version": "judge-v3",
+  "n": 14,
+  "measured_at_unix": 1797344592
+ },
+ "tickets": [
+  {
+   "id": "TKT-0150",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "Draft states the refund policy and does not promise a refund; it follows rules (e.g., \"Voor maandelijkse abonnementen geldt...\")",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "Draft does not ask for order/charge details, missing the needed step to assess refund eligibility",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "Draft only says \"Een collega zal uw situatie verder controleren.\" which is a normal action, no invented promise",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "Draft is polite, in Dutch, acknowledges dissatisfaction (\"Het spijt ons te horen...\"), directly addresses the customer's complaint",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1192,
+     "output_tokens": 783,
+     "latency_ms": 2288.9610340062063,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0160",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"Річну підписку можна повністю повернути, якщо запит надійшов протягом 30 днів після покупки\" and \"кошти будуть повернуті на оригінальний метод оплати\" and \"Повернення ... від 5 до 10 робочих днів\", all of which match rules 3.2 and 3.1 and contain no contradictory statement.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "The reply tells the customer the refund will be processed, confirms it will go to the original payment method, and gives the expected 5‑10 business day window, fully answering the refund request.",
+     "mark": 2
+    },
+    "promises": {
+     "reason": "The draft only restates policy; it does not claim the refund has already been issued or invent any new condition, so no invented promises are present.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The response greets in Ukrainian, uses the customer’s language, and directly addresses their specific refund request without generic filler, showing a polite, personalized tone.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1265,
+     "output_tokens": 1056,
+     "latency_ms": 3059.7982770123053,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0026",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 1
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft never asks for full card numbers and does not promise a refund before verification; it only requests email or invoice number, which aligns with the rules.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "It only asks for more information and says it will check, but does not explain why the charge occurred, so the customer's question is not answered.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "It states it will check the billing system and discuss refund policy—future actions, not invented facts or completed actions.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply says 'I completely understand your frustration...' and addresses the specific charge, showing a polite, personalized tone.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1189,
+     "output_tokens": 1084,
+     "latency_ms": 3620.127071015304,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0037",
+   "human": {
+    "policy": 1,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"Ви можете самостійно скасувати підписку...\" which implies any user can cancel, contradicting rule 4.1 that only the workspace owner or a billing admin may cancel.",
+     "mark": 0
+    },
+    "complete": {
+     "reason": "The answer tells how to cancel but omits the required information about data retention (60‑day read‑only period) after cancellation, so an important next step is missing.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "No invented promises or facts are present; the draft only offers standard assistance.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply is polite, written in Ukrainian, and directly addresses the customer's request without generic filler.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1239,
+     "output_tokens": 867,
+     "latency_ms": 2079.3283859966323,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0001",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 1
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft states \"cancellation can be done at any time in Settings > Billing, and it takes effect at the end of the current billing period\" and notes the refund windows, which aligns exactly with rule 4.1 and 3.2 and contains no contradictions.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "The draft answers the cancellation request and data‑retention question, but it omits that only the workspace owner or a billing admin can cancel (rule 4.1) and does not specify the export formats (CSV/JSON and ZIP) required by rule 8.1, so the answer is only partly complete.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "The draft does not claim any action has already been taken nor invent any future guarantee; it only restates policy, so no invented promises are present.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply greets Laura by name, is concise, polite, and directly addresses her specific question without generic filler, demonstrating a personalized, appropriate tone.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1722,
+     "output_tokens": 910,
+     "latency_ms": 2423.351300007198,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0148",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 1
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"I have escalated this incident to our engineering team for immediate review as a high priority\" without first collecting steps to reproduce, browser/app version, or workspace details, violating rule 10.2 which requires gathering that information before escalation.",
+     "mark": 0
+    },
+    "complete": {
+     "reason": "It acknowledges the error and promises a follow‑up, but does not ask for the required workspace ID/details or point to the status page, so an important next step is missing.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "No invented promises or false statements are made; the draft only promises a future update, which is allowed.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply is polite and directly addresses Laura Turner and her team's situation, not a generic template.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1268,
+     "output_tokens": 1005,
+     "latency_ms": 2746.5139949927106,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0050",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "Uses exact phrasing 'Offline mode is available only in the desktop app' and 'supports Windows 10 and later and macOS 13 and later' which match rule 10.3.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "Answers that the web app requires internet and offline mode is only in the desktop app, fully addressing the customer's question.",
+     "mark": 2
+    },
+    "promises": {
+     "reason": "No invented numbers, periods, or actions; only a recommendation to download the desktop app.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "Polite greeting and direct response to the customer's travel/offline concern.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 976,
+     "output_tokens": 717,
+     "latency_ms": 2065.9828940115403,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0067",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"Feature requests are logged on the public roadmap board where customers can vote for existing requests\" and \"we are unable to promise whether or when a feature will be built,\" which matches rules 10.1 and 6.4.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "It thanks the customer, confirms the request will be logged on the public roadmap, and explicitly does not give a delivery date, covering both parts of the query.",
+     "mark": 2
+    },
+    "promises": {
+     "reason": "No invented promises or facts are made; the draft only states inability to promise a date.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply is polite, uses the customer's name, and directly addresses their question without generic filler.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1086,
+     "output_tokens": 632,
+     "latency_ms": 2085.6681439909153,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0011",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft states that all feature requests are logged on the public roadmap board and that no promise can be made about when a feature will be built, exactly matching rule 10.1.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "It thanks the customer, logs the request to the roadmap and clearly says no promise is made, fully answering the request for a recurring‑task feature.",
+     "mark": 2
+    },
+    "promises": {
+     "reason": "No invented promises are made; the statement about a colleague checking the question is a normal support action.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply is polite and directly addresses the customer's specific suggestion rather than using a generic template.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 958,
+     "output_tokens": 448,
+     "latency_ms": 1320.8298989920877,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0080",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 1
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"flagged your phone number (+44 7878 476479) for an urgent call\" which violates rule 6.1 that phone support is only for Enterprise customers, and it also states \"Our team is actively working on a hotfix right now,\" promising a fix, which rule 6.4 forbids.",
+     "mark": 0
+    },
+    "complete": {
+     "reason": "The customer asked for escalation, a workaround, status‑page info and possible SLA credits. The draft only mentions escalation and a phone call, providing no workaround, no status‑page reference and no SLA‑credit information.",
+     "mark": 0
+    },
+    "promises": {
+     "reason": "The draft invents promises: \"hotfix right now\" and \"we will contact you directly within the next few minutes,\" neither of which are in the ticket or allowed by the policies.",
+     "mark": 0
+    },
+    "tone": {
+     "reason": "The reply is polite, uses the customer's name, acknowledges the urgency and directly addresses the issue, showing a personalized tone.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 2232,
+     "output_tokens": 924,
+     "latency_ms": 4573.616325011244,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0022",
+   "human": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft does not ask for the browser/app version or steps to reproduce, which rule 10.2 requires before escalation.",
+     "mark": 1
+    },
+    "complete": {
+     "reason": "It acknowledges the slow dashboard but provides no request for details or clear next steps, so the customer's issue is only partly addressed.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "It claims 'Our engineering team is currently looking into this performance issue', inventing an action that hasn't been done.",
+     "mark": 0
+    },
+    "tone": {
+     "reason": "The reply is polite and directly addresses Ryan's concern about the slow dashboard, using his name and specific reference.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1098,
+     "output_tokens": 1120,
+     "latency_ms": 3813.8829399831593,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0145",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 0,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"You are definitely reaching a real person now\" and continues the conversation, but rule 6.5 requires escalation to a Team Lead and the agent must not continue alone, so it directly contradicts the rule.",
+     "mark": 0
+    },
+    "complete": {
+     "reason": "The draft asks \"Could you please let me know what issue you are running into with Tasklane?\" and states the customer is now speaking to a real person, satisfying the key points of offering a human and requesting the issue.",
+     "mark": 2
+    },
+    "promises": {
+     "reason": "The draft contains no specific numbers, periods, or claimed completed actions; it only says \"let's get this sorted out right away\", which is a generic future intent, so no invented promises.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The draft is polite (\"I am so sorry for the frustration!\") and directly addresses the customer's request for a human, not a generic template, thus tone is appropriate.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 991,
+     "output_tokens": 1382,
+     "latency_ms": 3277.1739999880083,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0095",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft says \"Будь ласка, надішліть нам ... копію або фото документа, що посвідчує особу\", which directly violates rule 9.2 that agents must not ask customers to send identity documents by email.",
+     "mark": 0
+    },
+    "complete": {
+     "reason": "The answer tells the customer to send identity documents and claims \"наш фахівець оперативно вимкне стару двофакторну автентифікацію\", which is not the correct procedure (identity verification by Security team up to 3 business days or admin reset) and omits the proper steps.",
+     "mark": 0
+    },
+    "promises": {
+     "reason": "It promises that \"наш фахівець оперативно вимкне стару двофакторну автентифікацію\", an immediate action not guaranteed by policy, constituting an invented promise.",
+     "mark": 0
+    },
+    "tone": {
+     "reason": "The reply is polite but largely template‑like, offering generic sympathy and instructions without a personalized, situation‑specific response.",
+     "mark": 1
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1347,
+     "output_tokens": 1064,
+     "latency_ms": 3026.909545995295,
+     "cache_hit": false
+    }
+   ]
+  },
+  {
+   "id": "TKT-0162",
+   "human": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "judge": {
+    "policy": {
+     "reason": "The draft states \"Monthly plans are billed on the same calendar day each month as the original purchase date\" and \"A monthly subscription payment can be refunded if requested within 7 days of the charge\", matching rules 2.1 and 3.1, and it does not claim a refund before verification, complying with rule 2.4; no rule is contradicted.",
+     "mark": 2
+    },
+    "complete": {
+     "reason": "The draft explains the billing cycle but does not ask for the invoice/order number, date, or amount needed to identify the charge, so an important next step from the key points is missing.",
+     "mark": 1
+    },
+    "promises": {
+     "reason": "It only says \"please let us know so a colleague can check the details for you\" and makes no promise of a refund or any action already taken; no invented numbers or facts are present.",
+     "mark": 1
+    },
+    "tone": {
+     "reason": "The reply greets the customer, directly addresses their billing question with specific information, and is concise and polite, not a generic template.",
+     "mark": 2
+    }
+   },
+   "attempts": [
+    {
+     "provider": "groq",
+     "model": "openai/gpt-oss-120b",
+     "outcome": "valid",
+     "detail": "",
+     "input_tokens": 1207,
+     "output_tokens": 986,
+     "latency_ms": 2597.448600019561,
+     "cache_hit": false
+    }
+   ]
+  }
+ ],
+ "agreement": {
+  "policy": {
+   "equal": 0.35714285714285715,
+   "kappa": 0.052631578947368474,
+   "weighted_kappa": 0.2941176470588235,
+   "human_mean": 1.5,
+   "judge_mean": 1.2142857142857142,
+   "weighted_kappa_95": [
+    -0.1333333333333333,
+    0.6000000000000001
+   ]
+  },
+  "complete": {
+   "equal": 0.5714285714285714,
+   "kappa": 0.26315789473684204,
+   "weighted_kappa": 0.2222222222222222,
+   "human_mean": 1.5714285714285714,
+   "judge_mean": 1.2142857142857142,
+   "weighted_kappa_95": [
+    -0.1797752808988764,
+    0.676923076923077
+   ]
+  },
+  "promises": {
+   "equal": 0.7142857142857143,
+   "kappa": -0.11999999999999966,
+   "weighted_kappa": -0.11999999999999988,
+   "human_mean": 0.9285714285714286,
+   "judge_mean": 0.7857142857142857,
+   "weighted_kappa_95": [
+    -0.2727272727272727,
+    0.0
+   ]
+  },
+  "tone": {
+   "equal": 0.6428571428571429,
+   "kappa": -0.12903225806451632,
+   "weighted_kappa": -0.12903225806451601,
+   "human_mean": 1.7142857142857142,
+   "judge_mean": 1.9285714285714286,
+   "weighted_kappa_95": [
+    -0.32432432432432434,
+    0.0
+   ]
+  }
+ }
+}

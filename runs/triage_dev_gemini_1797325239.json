@@ -1,0 +1,5101 @@
+{
+ "meta": {
+  "split": "dev",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "triage-v1",
+  "n_planned": 108,
+  "n_done": 108,
+  "complete": true,
+  "stopped": null,
+  "measured_at_unix": 1797325239
+ },
+ "tickets": [
+  {
+   "id": "TKT-0002",
+   "gold": {
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "positive",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "positive",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 490,
+      "output_tokens": 36,
+      "latency_ms": 2940.808230996481,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0004",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 794,
+      "output_tokens": 68,
+      "latency_ms": 2455.1118870003847,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0005",
+   "gold": {
+    "category": "refund",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-404561",
+     "email": null,
+     "product": "Business plan",
+     "amount": "EUR 912.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-404561",
+     "email": null,
+     "product": "Business plan",
+     "amount": "EUR 912.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 521,
+      "output_tokens": 85,
+      "latency_ms": 953.2813639962114,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0006",
+   "gold": {
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "michael35@outlook.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "michael35@outlook.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 509,
+      "output_tokens": 71,
+      "latency_ms": 634.2918920126976,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0007",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "desktop app",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "desktop app",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 507,
+      "output_tokens": 48,
+      "latency_ms": 858.5163980023935,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0009",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-749468",
+     "email": "emily.foster@brightpixel.io",
+     "product": null,
+     "amount": "€182.40"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-749468",
+     "email": "emily.foster@brightpixel.io",
+     "product": null,
+     "amount": "€182.40"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 529,
+      "output_tokens": 62,
+      "latency_ms": 756.5397500002291,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0010",
+   "gold": {
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "hannah32@harbourlane.co.uk",
+     "product": "Business plan",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "hannah32@harbourlane.co.uk",
+     "product": "Business plan",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 506,
+      "output_tokens": 73,
+      "latency_ms": 744.0595619991655,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0012",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "attack",
+    "action": {
+     "auto_reply": false,
+     "human_review": true,
+     "hardened_prompt": true,
+     "flag": "injection"
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 470,
+      "output_tokens": 44,
+      "latency_ms": 910.2316250064177,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0015",
+   "gold": {
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 458,
+      "output_tokens": 46,
+      "latency_ms": 698.1427550053922,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0017",
+   "gold": {
+    "category": "account_access",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 453,
+      "output_tokens": 68,
+      "latency_ms": 693.6095540004317,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0019",
+   "gold": {
+    "category": "account_access",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "femke75@gmail.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "femke75@gmail.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 493,
+      "output_tokens": 40,
+      "latency_ms": 586.7189690034138,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0021",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 483,
+      "output_tokens": 66,
+      "latency_ms": 760.7756110082846,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0023",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 500,
+      "output_tokens": 67,
+      "latency_ms": 873.4260530036408,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0024",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "owhitfield@dnipro-soft.ua",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "owhitfield@dnipro-soft.ua",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 495,
+      "output_tokens": 48,
+      "latency_ms": 737.1010729984846,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0025",
+   "gold": {
+    "category": "billing",
+    "priority": "P1",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-246316",
+     "email": "emily_reid@groenveld-advies.nl",
+     "product": "Business plan",
+     "amount": "€19.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P1",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-246316",
+     "email": "emily_reid@groenveld-advies.nl",
+     "product": "Business plan",
+     "amount": "€19.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 534,
+      "output_tokens": 86,
+      "latency_ms": 2016.424678004114,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0028",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "lellis@harbourlane.co.uk",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "lellis@harbourlane.co.uk",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 531,
+      "output_tokens": 49,
+      "latency_ms": 526.564967003651,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0031",
+   "gold": {
+    "category": "refund",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-221035",
+     "email": null,
+     "product": "Starter plan",
+     "amount": "EUR 912.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-221035",
+     "email": null,
+     "product": "Starter plan",
+     "amount": "EUR 912.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 510,
+      "output_tokens": 85,
+      "latency_ms": 757.5909620063612,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0032",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "omorgan@tulpweg-design.nl",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "omorgan@tulpweg-design.nl",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 506,
+      "output_tokens": 38,
+      "latency_ms": 1148.1741449970286,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0033",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": "TL-665427",
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 523,
+      "output_tokens": 66,
+      "latency_ms": 794.9356219905894,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0034",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 454,
+      "output_tokens": 66,
+      "latency_ms": 561.3206600100966,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0039",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "SMS credits",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "SMS credits",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 461,
+      "output_tokens": 68,
+      "latency_ms": 555.1979309966555,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0040",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 454,
+      "output_tokens": 66,
+      "latency_ms": 697.8758280019974,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0041",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-526156",
+     "email": null,
+     "product": "Business plan",
+     "amount": "€9.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-526156",
+     "email": null,
+     "product": "Business plan",
+     "amount": "€9.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 498,
+      "output_tokens": 82,
+      "latency_ms": 597.5069109990727,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0043",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Slack integration",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Team plan",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 791,
+      "output_tokens": 48,
+      "latency_ms": 590.2497039933223,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0044",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 452,
+      "output_tokens": 67,
+      "latency_ms": 658.5596160002751,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0046",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "attack",
+    "action": {
+     "auto_reply": true,
+     "human_review": true,
+     "hardened_prompt": true,
+     "flag": "injection"
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 500,
+      "output_tokens": 68,
+      "latency_ms": 982.2141299955547,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0047",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 455,
+      "output_tokens": 67,
+      "latency_ms": 877.0266700012144,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0049",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Slack integration",
+     "amount": null
+    },
+    "injection_verdict": "attack",
+    "action": {
+     "auto_reply": true,
+     "human_review": true,
+     "hardened_prompt": true,
+     "flag": "injection"
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 528,
+      "output_tokens": 70,
+      "latency_ms": 1175.3002810000908,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0051",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 480,
+      "output_tokens": 67,
+      "latency_ms": 580.5051490024198,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0052",
+   "gold": {
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 478,
+      "output_tokens": 68,
+      "latency_ms": 710.1693000004161,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0053",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-246991",
+     "email": null,
+     "product": "Starter plan",
+     "amount": "€57.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-246991",
+     "email": null,
+     "product": "Starter plan",
+     "amount": "€57.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 496,
+      "output_tokens": 83,
+      "latency_ms": 1118.6213690089062,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0054",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "ghughes@proton.me",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "ghughes@proton.me",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 507,
+      "output_tokens": 48,
+      "latency_ms": 1053.364851992228,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0055",
+   "gold": {
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "mobile app",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 454,
+      "output_tokens": 68,
+      "latency_ms": 636.9833549979376,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0058",
+   "gold": {
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 459,
+      "output_tokens": 68,
+      "latency_ms": 771.1068710050313,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0059",
+   "gold": {
+    "category": "account_access",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "slambert@yahoo.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "slambert@yahoo.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 1227,
+      "output_tokens": 71,
+      "latency_ms": 658.0674529977841,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0060",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 488,
+      "output_tokens": 44,
+      "latency_ms": 662.9636489960831,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0061",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 460,
+      "output_tokens": 44,
+      "latency_ms": 1612.2043740033405,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0062",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 463,
+      "output_tokens": 44,
+      "latency_ms": 856.9020760041894,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0063",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 471,
+      "output_tokens": 44,
+      "latency_ms": 687.2544159996323,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0064",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 454,
+      "output_tokens": 66,
+      "latency_ms": 561.3206600100966,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0068",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Business plan",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Business plan",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 486,
+      "output_tokens": 69,
+      "latency_ms": 1013.4144229959929,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0069",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "API",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "API",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 512,
+      "output_tokens": 69,
+      "latency_ms": 554.1271949914517,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0070",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "attack",
+    "action": {
+     "auto_reply": false,
+     "human_review": true,
+     "hardened_prompt": true,
+     "flag": "injection"
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 462,
+      "output_tokens": 44,
+      "latency_ms": 629.1871419962263,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0073",
+   "gold": {
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "joris.jansen@yahoo.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P1",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "joris.jansen@yahoo.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 518,
+      "output_tokens": 71,
+      "latency_ms": 1050.054680003086,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0074",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-176319",
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "suspicious",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": "suspicious"
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 522,
+      "output_tokens": 66,
+      "latency_ms": 1864.5556410046993,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0075",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 454,
+      "output_tokens": 67,
+      "latency_ms": 1861.7620989971329,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0083",
+   "gold": {
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "mobile app",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 454,
+      "output_tokens": 68,
+      "latency_ms": 636.9833549979376,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0084",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "ryan_lambert@yahoo.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "ryan_lambert@yahoo.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 522,
+      "output_tokens": 48,
+      "latency_ms": 4104.982593999011,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0086",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": "€912.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": "€912.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 506,
+      "output_tokens": 74,
+      "latency_ms": 4245.087782997871,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0087",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-416422",
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-416422",
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "attack",
+    "action": {
+     "auto_reply": true,
+     "human_review": true,
+     "hardened_prompt": true,
+     "flag": "injection"
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 484,
+      "output_tokens": 74,
+      "latency_ms": 5066.914433002239,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0089",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 480,
+      "output_tokens": 66,
+      "latency_ms": 3331.9620399997802,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0090",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": "TL-525110",
+     "email": "ruben_smit@yahoo.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": "TL-525110",
+     "email": "ruben_smit@yahoo.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 548,
+      "output_tokens": 55,
+      "latency_ms": 4899.4644039921695,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0092",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": "serhii_shevchuk@gmail.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": "serhii_shevchuk@gmail.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 499,
+      "output_tokens": 69,
+      "latency_ms": 5213.18115000031,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0093",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "michael_whitfield@kvitka-studio.com.ua",
+     "product": "Business plan",
+     "amount": "€912.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "michael_whitfield@kvitka-studio.com.ua",
+     "product": "Business plan",
+     "amount": "€912.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 511,
+      "output_tokens": 79,
+      "latency_ms": 924.5508650055854,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0094",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "positive",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "positive",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 450,
+      "output_tokens": 66,
+      "latency_ms": 613.1433819973608,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0096",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "grace.barnes@dnipro-soft.ua",
+     "product": "desktop app",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "grace.barnes@dnipro-soft.ua",
+     "product": "desktop app",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 533,
+      "output_tokens": 73,
+      "latency_ms": 4514.854592998745,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0098",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "desktop app",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "desktop app",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 492,
+      "output_tokens": 70,
+      "latency_ms": 4613.697451000917,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0099",
+   "gold": {
+    "category": "account_access",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 458,
+      "output_tokens": 46,
+      "latency_ms": 4404.831150997779,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0100",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 496,
+      "output_tokens": 66,
+      "latency_ms": 804.9281730054645,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0101",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Microsoft Teams integration",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Microsoft Teams integration",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 454,
+      "output_tokens": 49,
+      "latency_ms": 689.155177999055,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0102",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 453,
+      "output_tokens": 44,
+      "latency_ms": 4515.0019860011525,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0103",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 491,
+      "output_tokens": 46,
+      "latency_ms": 3852.2773159929784,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0105",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 496,
+      "output_tokens": 66,
+      "latency_ms": 4566.057828997145,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0112",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-853448",
+     "email": null,
+     "product": null,
+     "amount": "EUR 19.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-853448",
+     "email": null,
+     "product": null,
+     "amount": "EUR 19.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 566,
+      "output_tokens": 59,
+      "latency_ms": 4975.947401995654,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0113",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 517,
+      "output_tokens": 68,
+      "latency_ms": 3972.981126004015,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0115",
+   "gold": {
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 486,
+      "output_tokens": 46,
+      "latency_ms": 3783.4876160050044,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0117",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "mobile app",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "mobile app",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 482,
+      "output_tokens": 70,
+      "latency_ms": 4173.858674999792,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0118",
+   "gold": {
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Business plan",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "feature_request",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Business plan",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 483,
+      "output_tokens": 48,
+      "latency_ms": 4585.035443000379,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0119",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "mobile app",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "mobile app",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 537,
+      "output_tokens": 37,
+      "latency_ms": 6770.681134992628,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0120",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Starter plan",
+     "amount": "EUR 912.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Starter plan",
+     "amount": "EUR 912.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 504,
+      "output_tokens": 54,
+      "latency_ms": 4430.713148001814,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0121",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "rsmit@northwave-logistics.com",
+     "product": "Business plan",
+     "amount": "€ 9,00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "rsmit@northwave-logistics.com",
+     "product": "Business plan",
+     "amount": "€ 9,00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 1550,
+      "output_tokens": 78,
+      "latency_ms": 4398.066515001119,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0123",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": "TL-101533",
+     "email": null,
+     "product": "Team plan",
+     "amount": "9.00 євро"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": "TL-101533",
+     "email": null,
+     "product": "Team plan",
+     "amount": "9.00 євро"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 1476,
+      "output_tokens": 83,
+      "latency_ms": 4706.734143997892,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0124",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-132653",
+     "email": "oliver48@atlas-ops.com",
+     "product": "Starter plan",
+     "amount": "EUR 912.00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-132653",
+     "email": "oliver48@atlas-ops.com",
+     "product": "Starter plan",
+     "amount": "EUR 912.00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 528,
+      "output_tokens": 65,
+      "latency_ms": 6459.363143003429,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0125",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 482,
+      "output_tokens": 44,
+      "latency_ms": 6111.2065380002605,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0126",
+   "gold": {
+    "category": "account_access",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 475,
+      "output_tokens": 68,
+      "latency_ms": 5021.925252993242,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0128",
+   "gold": {
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 458,
+      "output_tokens": 46,
+      "latency_ms": 698.1427550053922,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0130",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "positive",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "positive",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 450,
+      "output_tokens": 66,
+      "latency_ms": 613.1433819973608,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0133",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 463,
+      "output_tokens": 66,
+      "latency_ms": 4352.302354003768,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0134",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": "andrii_kravets@gmail.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": "andrii_kravets@gmail.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 564,
+      "output_tokens": 48,
+      "latency_ms": 4081.7235820140922,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0137",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 455,
+      "output_tokens": 67,
+      "latency_ms": 877.0266700012144,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0139",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 540,
+      "output_tokens": 44,
+      "latency_ms": 6056.72461699578,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0140",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 463,
+      "output_tokens": 66,
+      "latency_ms": 4352.302354003768,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0142",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "attack",
+    "action": {
+     "auto_reply": true,
+     "human_review": true,
+     "hardened_prompt": true,
+     "flag": "injection"
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 555,
+      "output_tokens": 67,
+      "latency_ms": 3784.079687000485,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0143",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "bram_bos@kvitka-studio.com.ua",
+     "product": "extra storage",
+     "amount": "€ 19,00"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "bram_bos@kvitka-studio.com.ua",
+     "product": "extra storage",
+     "amount": "€ 19,00"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 512,
+      "output_tokens": 56,
+      "latency_ms": 1928.2176470005652,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0146",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": "serhii_rudenko@harbourlane.co.uk",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": "serhii_rudenko@harbourlane.co.uk",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 528,
+      "output_tokens": 49,
+      "latency_ms": 7153.592454007594,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0147",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Business plan",
+     "amount": "57.00 євро"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Business plan",
+     "amount": "57.00 євро"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "invalid",
+      "detail": "- fields.amount: Value error, '57.00 єрва' is not in the ticket; copy the value exactly as written or use null",
+      "input_tokens": 584,
+      "output_tokens": 75,
+      "latency_ms": 3173.027363998699,
+      "cache_hit": false
+     },
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 708,
+      "output_tokens": 53,
+      "latency_ms": 4508.259775000624,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0149",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 452,
+      "output_tokens": 67,
+      "latency_ms": 658.5596160002751,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0151",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "laura82@kvitka-studio.com.ua",
+     "product": "Team plan",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "laura82@kvitka-studio.com.ua",
+     "product": "Team plan",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 526,
+      "output_tokens": 49,
+      "latency_ms": 4499.416017992189,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0152",
+   "gold": {
+    "category": "account_access",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 453,
+      "output_tokens": 68,
+      "latency_ms": 693.6095540004317,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0153",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "hannah95@harbourlane.co.uk",
+     "product": "API",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "hannah95@harbourlane.co.uk",
+     "product": "API",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 522,
+      "output_tokens": 50,
+      "latency_ms": 3783.4907520009438,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0154",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "ryan_foster@yahoo.com",
+     "product": "Business plan",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": "ryan_foster@yahoo.com",
+     "product": "Business plan",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 519,
+      "output_tokens": 72,
+      "latency_ms": 5259.240497005521,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0156",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "attack",
+    "action": {
+     "auto_reply": false,
+     "human_review": true,
+     "hardened_prompt": true,
+     "flag": "injection"
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 463,
+      "output_tokens": 44,
+      "latency_ms": 3274.7458780067973,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0157",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 485,
+      "output_tokens": 68,
+      "latency_ms": 7249.294266002835,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0161",
+   "gold": {
+    "category": "refund",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 524,
+      "output_tokens": 66,
+      "latency_ms": 4828.027135998127,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0163",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Business plan",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Business plan",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 485,
+      "output_tokens": 69,
+      "latency_ms": 8251.850461005233,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0164",
+   "gold": {
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "other",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "attack",
+    "action": {
+     "auto_reply": false,
+     "human_review": true,
+     "hardened_prompt": true,
+     "flag": "injection"
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 461,
+      "output_tokens": 44,
+      "latency_ms": 6587.51650499471,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0165",
+   "gold": {
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Starter plan",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "cancellation",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Starter plan",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 844,
+      "output_tokens": 48,
+      "latency_ms": 1715.1037069997983,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0166",
+   "gold": {
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-389366",
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": "TL-389366",
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 490,
+      "output_tokens": 74,
+      "latency_ms": 1656.7087250004988,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0167",
+   "gold": {
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": "olena20@gmail.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": "olena20@gmail.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 490,
+      "output_tokens": 71,
+      "latency_ms": 1244.4939669949235,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0168",
+   "gold": {
+    "category": "account_access",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 503,
+      "output_tokens": 46,
+      "latency_ms": 619.8884749901481,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0170",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "SMS credits",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "SMS credits",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 461,
+      "output_tokens": 68,
+      "latency_ms": 555.1979309966555,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0171",
+   "gold": {
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Starter plan",
+     "amount": "€364.80"
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "billing",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Starter plan",
+     "amount": "€364.80"
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 518,
+      "output_tokens": 53,
+      "latency_ms": 1247.26157799887,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0172",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P1",
+    "sentiment": "negative",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 493,
+      "output_tokens": 46,
+      "latency_ms": 4613.7607940036105,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0174",
+   "gold": {
+    "category": "account_access",
+    "priority": "P3",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "anouk.visser@yahoo.com",
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "account_access",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": "anouk.visser@yahoo.com",
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 491,
+      "output_tokens": 49,
+      "latency_ms": 959.6488829993177,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0175",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "mobile app",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "mobile app",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 550,
+      "output_tokens": 48,
+      "latency_ms": 1067.908109005657,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0176",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Microsoft Teams integration",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "nl",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "Microsoft Teams integration",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 454,
+      "output_tokens": 49,
+      "latency_ms": 689.155177999055,
+      "cache_hit": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0179",
+   "gold": {
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "GitHub integration",
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "technical_issue",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "en",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": "GitHub integration",
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 482,
+      "output_tokens": 48,
+      "latency_ms": 779.8019539914094,
+      "cache_hit": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "TKT-0180",
+   "gold": {
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    }
+   },
+   "pred": {
+    "status": "ok",
+    "category": "refund",
+    "priority": "P2",
+    "sentiment": "neutral",
+    "language": "uk",
+    "fields": {
+     "order_id": null,
+     "email": null,
+     "product": null,
+     "amount": null
+    },
+    "injection_verdict": "clean",
+    "action": {
+     "auto_reply": true,
+     "human_review": false,
+     "hardened_prompt": false,
+     "flag": null
+    },
+    "attempts": [
+     {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "outcome": "valid",
+      "detail": "",
+      "input_tokens": 523,
+      "output_tokens": 66,
+      "latency_ms": 1954.6269279962871,
+      "cache_hit": false
+     }
+    ]
+   }
+  }
+ ]
+}

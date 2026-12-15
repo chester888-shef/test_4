@@ -1,0 +1,4 @@
+2.1 OK | attempt 3: ok
+7.2 FAILED | attempt 3: it contains numbers not present in the FACTS: 0.10, 0.25, 98.5, 99.95
+
+sections: 41/42, words: 42009, ~pages (500 w/p): 84

@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16-alpine
+        env: {POSTGRES_USER: triage, POSTGRES_PASSWORD: triage, POSTGRES_DB: triage}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U triage" --health-interval 3s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://triage:triage@localhost:5432/triage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements-dev.txt -c requirements.lock
+      - run: python -m pytest -q
+      # No API keys here: stored answers are replayed. Fails if macro-F1 drops by more than 3 points,
+      # or if the prompt changed and evals/responses/ was not refreshed.
+      - name: Quality gate
+        run: python -m evals.run --split dev --offline

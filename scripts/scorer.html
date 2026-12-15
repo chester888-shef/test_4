@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Оцінка чернеток</title>
+<style>
+:root{color-scheme:light dark;--line:color-mix(in srgb,currentColor 18%,transparent);--soft:color-mix(in srgb,currentColor 6%,transparent);--accent:#2563eb}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0}
+header{position:sticky;top:0;z-index:1;background:Canvas;border-bottom:1px solid var(--line);padding:.6rem 1.2rem;display:flex;gap:1rem;align-items:center}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;padding:1.2rem;max-width:92rem;margin:auto}
+@media(max-width:60rem){main{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:1rem;margin:0 0 .5rem}section{margin-bottom:1.3rem}summary{cursor:pointer;padding:.4rem 1rem}details .text{margin-top:.2rem}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:.8rem 1rem;border-radius:.5rem}
+.draft{border-radius:.5rem;outline:2px solid var(--accent)}ul{margin:.3rem 0;padding-left:1.2rem}
+fieldset{border:0;padding:0;margin:0 0 .9rem}legend{font-weight:600;padding:0;margin-bottom:.35rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}.opts label{border:1px solid var(--line);border-radius:.5rem;padding:.4rem .8rem;cursor:pointer}
+.opts label:has(:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+.opts label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.opts input{position:absolute;opacity:0}
+button{font:inherit;padding:.5rem 1.1rem;border-radius:.5rem;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+textarea{width:100%;font:inherit;padding:.5rem;border-radius:.5rem;border:1px solid var(--line);background:transparent;color:inherit}
+#msg{min-height:1.5em}
+</style></head><body>
+<header><strong id="pos"></strong><span id="done"></span><span style="flex:1"></span><button id="prev">Назад</button><button id="next">Далі</button></header>
+<main><div><section><h2>Лист клієнта</h2><div id="ticket"></div></section>
+<section><details><summary>Правила компанії, які тут важливі (англійською)</summary><div id="policy"></div></details></section></div>
+<div><section><h2>Чернетка відповіді, яку оцінюємо</h2><div id="draft" class="draft"></div></section>
+<section><h2>Ключові пункти доброї відповіді</h2><ul id="points"></ul></section>
+<form id="form"><div id="rubric"></div><label>Коментар, за бажанням<textarea id="note" rows="2"></textarea></label>
+<p id="msg" role="status"></p><button class="main">Зберегти і далі</button></form></div></main>
+<script>
+const $ = id => document.getElementById(id);
+let data, at = 0, opened = 0;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+function show() {
+  const it = data.items[at]; opened = Date.now();
+  $("pos").textContent = `${at + 1} з ${data.items.length}`;
+  $("done").textContent = `оцінено ${data.items.filter(i => i.saved).length}`;
+  const last = it.messages.map(m => m.role).lastIndexOf("customer"), box = $("ticket"); box.replaceChildren();
+  if (it.subject) box.append(el("p", "Тема: " + it.subject));
+  const pair = (uk, original) => { if (!uk) return [el("div", original, "text")]; const d = el("details"); d.append(el("summary", "Оригінал"), el("div", original, "text")); return [el("div", uk, "text"), d]; };
+  box.append(...pair(it.uk?.ticket, it.messages[last].text));
+  if (it.messages.length > 1) {
+    const d = el("details"); d.append(el("summary", `Уся переписка, ${it.messages.length} повідомлень`));
+    it.messages.forEach(m => { d.append(el("p", m.role === "customer" ? "Клієнт:" : "Агент:")); d.append(el("div", m.text, "text")); }); box.append(d);
+  }
+  $("draft").replaceChildren(...pair(it.uk?.draft, it.draft));
+  $("points").replaceChildren(...it.key_points.map(p => el("li", p)));
+  $("policy").replaceChildren(...it.policy.map(s => { const d = el("div"); d.append(el("strong", `${s.id} ${s.title}`)); const u = el("ul"); u.append(...s.facts.map(f => el("li", f))); d.append(u); return d; }));
+  $("rubric").replaceChildren(...data.rubric.map(q => {
+    const f = el("fieldset"); f.append(el("legend", q.question)); const o = el("div", null, "opts");
+    q.options.forEach(([v, text]) => { const l = el("label"), i = el("input"); i.type = "radio"; i.name = q.key; i.value = v; i.checked = it.saved?.scores[q.key] === v; l.append(i, text); o.append(l); });
+    f.append(o); return f; }));
+  $("note").value = it.saved?.note ?? ""; $("msg").textContent = ""; $("prev").disabled = !at; $("next").disabled = at === data.items.length - 1; scrollTo(0, 0);
+}
+$("prev").onclick = () => { at--; show(); }; $("next").onclick = () => { at++; show(); };
+$("form").onsubmit = async e => {
+  e.preventDefault(); const it = data.items[at], scores = {};
+  for (const q of data.rubric) { const c = document.querySelector(`input[name=${q.key}]:checked`); if (!c) { $("msg").textContent = "Дай відповідь на питання: " + q.question; return; } scores[q.key] = +c.value; }
+  const body = { scores, note: $("note").value, seconds: (Date.now() - opened) / 1000 };
+  let r; try { r = await fetch("/api/score/" + it.id, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); } catch { r = null; }
+  if (!r?.ok) { $("msg").textContent = "Не збереглося. Перевір, чи працює сервер, і натисни ще раз."; return; }
+  it.saved = body; const left = data.items.findIndex(i => !i.saved);
+  if (left < 0) { show(); $("msg").textContent = "Усі 30 оцінено. Дякую!"; return; }
+  at = data.items[at + 1] && !data.items[at + 1].saved ? at + 1 : left; show();
+};
+fetch("/api/items").then(r => r.json()).then(d => { data = d; at = Math.max(0, d.items.findIndex(i => !i.saved)); show(); })
+  .catch(() => { $("pos").textContent = "Не вдалося завантажити чернетки"; });
+</script></body></html>

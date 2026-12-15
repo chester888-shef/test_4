@@ -1,0 +1,9 @@
+1.5 OK | attempt 1: ok
+2.1 FAILED | attempt 1: ProviderUnavailableError
+2.4 OK | attempt 1: ok
+3.1 OK | attempt 1: ok
+3.2 OK | attempt 1: ok
+4.1 OK | attempt 1: ok
+7.2 FAILED | attempt 3: it contains numbers not present in the FACTS: 98.2, 99.4, 99.5, 99.89
+
+sections: 40/42, words: 40918, ~pages (500 w/p): 82

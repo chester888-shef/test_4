@@ -1,0 +1,7 @@
+{
+  "dev/gemini-3.5-flash-lite": {
+    "macro_f1": 0.9748633009502575,
+    "n": 108,
+    "prompt_version": "triage-v2"
+  }
+}

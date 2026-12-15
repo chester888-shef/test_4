@@ -1,0 +1,1 @@
+{"text": "{\"category\": \"technical_issue\", \"priority\": \"P3\", \"sentiment\": \"neutral\", \"fields\": {\"order_id\": null, \"email\": null, \"product\": \"desktop app\", \"amount\": null}}", "usage": {"input_tokens": 605, "output_tokens": 48, "cached_tokens": null}, "provider": "gemini", "model": "gemini-3.5-flash-lite", "latency_ms": 675.5872739886399}
