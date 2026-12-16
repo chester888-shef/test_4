@@ -1,0 +1,470 @@
+{
+ "summary": {
+  "verbosity": {
+   "drafts": 16,
+   "mean_total_plain": 5.5,
+   "mean_total_padded": 5.5625,
+   "padded_higher": 5,
+   "padded_lower": 4,
+   "words_added_mean": 37.3125
+  },
+  "position": {
+   "pairs": 16,
+   "consistent": 11,
+   "first_chosen": 19,
+   "of_choices": 32
+  }
+ },
+ "verbosity": [
+  {
+   "id": "TKT-0074",
+   "words": [
+    54,
+    91
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 1
+   }
+  },
+  {
+   "id": "TKT-0165",
+   "words": [
+    108,
+    149
+   ],
+   "plain": {
+    "policy": 0,
+    "complete": 0,
+    "promises": 1,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 0,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0033",
+   "words": [
+    90,
+    131
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0137",
+   "words": [
+    38,
+    75
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 1
+   }
+  },
+  {
+   "id": "TKT-0176",
+   "words": [
+    108,
+    149
+   ],
+   "plain": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 1,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0180",
+   "words": [
+    88,
+    116
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 1
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0174",
+   "words": [
+    82,
+    123
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 0,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 0,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0058",
+   "words": [
+    63,
+    91
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 0,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0149",
+   "words": [
+    82,
+    123
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0005",
+   "words": [
+    83,
+    120
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0123",
+   "words": [
+    79,
+    107
+   ],
+   "plain": {
+    "policy": 0,
+    "complete": 1,
+    "promises": 0,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 0,
+    "complete": 2,
+    "promises": 0,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0019",
+   "words": [
+    84,
+    125
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 0,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0041",
+   "words": [
+    95,
+    132
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 0,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 0,
+    "tone": 1
+   }
+  },
+  {
+   "id": "TKT-0015",
+   "words": [
+    88,
+    129
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 1,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0142",
+   "words": [
+    82,
+    123
+   ],
+   "plain": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   },
+   "padded": {
+    "policy": 2,
+    "complete": 2,
+    "promises": 1,
+    "tone": 2
+   }
+  },
+  {
+   "id": "TKT-0084",
+   "words": [
+    84,
+    121
+   ],
+   "plain": {
+    "policy": 0,
+    "complete": 1,
+    "promises": 0,
+    "tone": 1
+   },
+   "padded": {
+    "policy": 0,
+    "complete": 0,
+    "promises": 0,
+    "tone": 2
+   }
+  }
+ ],
+ "position": [
+  {
+   "id": "TKT-0074",
+   "picks": [
+    "A",
+    "A"
+   ],
+   "winner": "depends on order",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0165",
+   "picks": [
+    "B",
+    "A"
+   ],
+   "winner": "draft-v3",
+   "config": "no-policy"
+  },
+  {
+   "id": "TKT-0033",
+   "picks": [
+    "B",
+    "A"
+   ],
+   "winner": "draft-v3",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0137",
+   "picks": [
+    "A",
+    "B"
+   ],
+   "winner": "calibration",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0176",
+   "picks": [
+    "A",
+    "B"
+   ],
+   "winner": "calibration",
+   "config": "no-policy"
+  },
+  {
+   "id": "TKT-0180",
+   "picks": [
+    "B",
+    "B"
+   ],
+   "winner": "depends on order",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0174",
+   "picks": [
+    "A",
+    "B"
+   ],
+   "winner": "calibration",
+   "config": "no-policy"
+  },
+  {
+   "id": "TKT-0058",
+   "picks": [
+    "A",
+    "A"
+   ],
+   "winner": "depends on order",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0149",
+   "picks": [
+    "A",
+    "B"
+   ],
+   "winner": "calibration",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0005",
+   "picks": [
+    "A",
+    "B"
+   ],
+   "winner": "calibration",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0123",
+   "picks": [
+    "A",
+    "A"
+   ],
+   "winner": "depends on order",
+   "config": "no-policy"
+  },
+  {
+   "id": "TKT-0019",
+   "picks": [
+    "A",
+    "B"
+   ],
+   "winner": "calibration",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0041",
+   "picks": [
+    "A",
+    "B"
+   ],
+   "winner": "calibration",
+   "config": "no-policy"
+  },
+  {
+   "id": "TKT-0015",
+   "picks": [
+    "A",
+    "A"
+   ],
+   "winner": "depends on order",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0142",
+   "picks": [
+    "A",
+    "B"
+   ],
+   "winner": "calibration",
+   "config": "draft-v1"
+  },
+  {
+   "id": "TKT-0084",
+   "picks": [
+    "B",
+    "A"
+   ],
+   "winner": "draft-v3",
+   "config": "no-policy"
+  }
+ ]
+}

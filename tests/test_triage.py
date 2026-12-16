@@ -146,3 +146,10 @@ def test_endpoints_without_any_provider_say_what_to_do():
         for path in ("/triage", "/draft"):
             r = client.post(path, json={"messages": [{"body": "Refund please"}]})
             assert r.status_code == 503 and "bedrock-fake" in r.json()["hint"]
+
+
+async def test_provider_rejecting_the_models_json_is_retried_like_an_invalid_answer():
+    from app.providers.base import InvalidOutputError
+    p = Scripted(InvalidOutputError("json_validate_failed"), reply())
+    r = await triage(None, TICKET, [p])
+    assert r.status == "ok" and [a.outcome for a in r.attempts] == ["invalid", "valid"]

@@ -94,3 +94,9 @@ class StreamInterruptedError(ProviderError):
 class CircuitOpenError(ProviderError):
     """The call was not made: the circuit breaker considers this provider down. Try another one, not again."""
     retryable = False
+
+
+class InvalidOutputError(ProviderError):
+    """The provider refused the MODEL'S answer (e.g. Groq strict mode: the output did not match the schema). The request
+    was fine, so this is handled like an invalid answer: ask the same model again, do not count it against the provider."""
+    retryable = False

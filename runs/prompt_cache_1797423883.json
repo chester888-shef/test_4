@@ -1,0 +1,678 @@
+{
+ "summary": {
+  "gemini / stable": {
+   "n": 20,
+   "reported_cached": 0,
+   "cached_share": 0.0,
+   "first_request_cached": null,
+   "latency_p50_ms": 3045.8666955091758,
+   "latency_p50_ms_after_first": 3094.4882220064756
+  },
+  "gemini / broken": {
+   "n": 20,
+   "reported_cached": 0,
+   "cached_share": 0.0,
+   "first_request_cached": null,
+   "latency_p50_ms": 4463.098068998079,
+   "latency_p50_ms_after_first": 4670.801577012753
+  },
+  "groq gpt-oss-120b / stable": {
+   "n": 20,
+   "reported_cached": 8,
+   "cached_share": 0.36871005491043296,
+   "first_request_cached": null,
+   "latency_p50_ms": 560.9543309983565,
+   "latency_p50_ms_after_first": 535.4263850022107
+  },
+  "groq gpt-oss-120b / broken": {
+   "n": 20,
+   "reported_cached": 0,
+   "cached_share": 0.0,
+   "first_request_cached": null,
+   "latency_p50_ms": 766.0853810084518,
+   "latency_p50_ms_after_first": 753.600718016969
+  }
+ },
+ "rows": [
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0002",
+   "input_tokens": 3481,
+   "cached_tokens": null,
+   "latency_ms": 913.1055970210582
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0003",
+   "input_tokens": 3456,
+   "cached_tokens": null,
+   "latency_ms": 3519.2496800154913
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0005",
+   "input_tokens": 3638,
+   "cached_tokens": null,
+   "latency_ms": 3124.2709750076756
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0006",
+   "input_tokens": 3674,
+   "cached_tokens": null,
+   "latency_ms": 3343.4151080145966
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0007",
+   "input_tokens": 3534,
+   "cached_tokens": null,
+   "latency_ms": 1249.6860690007452
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0008",
+   "input_tokens": 3467,
+   "cached_tokens": null,
+   "latency_ms": 3094.4882220064756
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0009",
+   "input_tokens": 3684,
+   "cached_tokens": null,
+   "latency_ms": 6937.434569001198
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0010",
+   "input_tokens": 3497,
+   "cached_tokens": null,
+   "latency_ms": 1163.1031690048985
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0011",
+   "input_tokens": 3450,
+   "cached_tokens": null,
+   "latency_ms": 3162.7404969767667
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0012",
+   "input_tokens": 3464,
+   "cached_tokens": null,
+   "latency_ms": 2997.245169011876
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0013",
+   "input_tokens": 3502,
+   "cached_tokens": null,
+   "latency_ms": 8334.771380992606
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0014",
+   "input_tokens": 3459,
+   "cached_tokens": null,
+   "latency_ms": 6015.336604003096
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0015",
+   "input_tokens": 3451,
+   "cached_tokens": null,
+   "latency_ms": 2529.407309019007
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0016",
+   "input_tokens": 3489,
+   "cached_tokens": null,
+   "latency_ms": 890.7107659906615
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0017",
+   "input_tokens": 3446,
+   "cached_tokens": null,
+   "latency_ms": 3762.140706006903
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0018",
+   "input_tokens": 3474,
+   "cached_tokens": null,
+   "latency_ms": 4424.534267018316
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0019",
+   "input_tokens": 3482,
+   "cached_tokens": null,
+   "latency_ms": 700.766271998873
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0020",
+   "input_tokens": 3617,
+   "cached_tokens": null,
+   "latency_ms": 1310.4204449919052
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0021",
+   "input_tokens": 3475,
+   "cached_tokens": null,
+   "latency_ms": 1095.1705600018613
+  },
+  {
+   "provider": "gemini",
+   "prefix": "stable",
+   "id": "TKT-0022",
+   "input_tokens": 3494,
+   "cached_tokens": null,
+   "latency_ms": 2425.6349120114464
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0002",
+   "input_tokens": 3491,
+   "cached_tokens": null,
+   "latency_ms": 980.4253450129181
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0003",
+   "input_tokens": 3466,
+   "cached_tokens": null,
+   "latency_ms": 2401.7655269999523
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0005",
+   "input_tokens": 3648,
+   "cached_tokens": null,
+   "latency_ms": 9148.663369007409
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0006",
+   "input_tokens": 3684,
+   "cached_tokens": null,
+   "latency_ms": 7114.463379984954
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0007",
+   "input_tokens": 3544,
+   "cached_tokens": null,
+   "latency_ms": 4043.1882890115958
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0008",
+   "input_tokens": 3477,
+   "cached_tokens": null,
+   "latency_ms": 3114.8028989846352
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0009",
+   "input_tokens": 3694,
+   "cached_tokens": null,
+   "latency_ms": 6685.001025995007
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0010",
+   "input_tokens": 3507,
+   "cached_tokens": null,
+   "latency_ms": 614.243969990639
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0011",
+   "input_tokens": 3460,
+   "cached_tokens": null,
+   "latency_ms": 4913.340781000443
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0012",
+   "input_tokens": 3474,
+   "cached_tokens": null,
+   "latency_ms": 8332.74698400055
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0013",
+   "input_tokens": 3512,
+   "cached_tokens": null,
+   "latency_ms": 4255.3945609834045
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0014",
+   "input_tokens": 3469,
+   "cached_tokens": null,
+   "latency_ms": 4670.801577012753
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0015",
+   "input_tokens": 3461,
+   "cached_tokens": null,
+   "latency_ms": 5874.92424598895
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0016",
+   "input_tokens": 3499,
+   "cached_tokens": null,
+   "latency_ms": 12286.484529002337
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0017",
+   "input_tokens": 3456,
+   "cached_tokens": null,
+   "latency_ms": 4708.083475998137
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0018",
+   "input_tokens": 3484,
+   "cached_tokens": null,
+   "latency_ms": 718.8542649964802
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0019",
+   "input_tokens": 3492,
+   "cached_tokens": null,
+   "latency_ms": 2760.1023690076545
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0020",
+   "input_tokens": 3627,
+   "cached_tokens": null,
+   "latency_ms": 7921.191210014513
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0021",
+   "input_tokens": 3485,
+   "cached_tokens": null,
+   "latency_ms": 3330.8501050050836
+  },
+  {
+   "provider": "gemini",
+   "prefix": "broken",
+   "id": "TKT-0022",
+   "input_tokens": 3504,
+   "cached_tokens": null,
+   "latency_ms": 3111.5701569942757
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0002",
+   "input_tokens": 3305,
+   "cached_tokens": null,
+   "latency_ms": 2566.2773239891976
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0003",
+   "input_tokens": 3285,
+   "cached_tokens": 3072,
+   "latency_ms": 428.0890620138962
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0005",
+   "input_tokens": 3444,
+   "cached_tokens": null,
+   "latency_ms": 651.564446015982
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0006",
+   "input_tokens": 3482,
+   "cached_tokens": null,
+   "latency_ms": 641.7338729952462
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0007",
+   "input_tokens": 3343,
+   "cached_tokens": null,
+   "latency_ms": 666.7292620113585
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0008",
+   "input_tokens": 3294,
+   "cached_tokens": 3072,
+   "latency_ms": 256.34028497734107
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0009",
+   "input_tokens": 3484,
+   "cached_tokens": 3072,
+   "latency_ms": 243.88143001124263
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0010",
+   "input_tokens": 3318,
+   "cached_tokens": null,
+   "latency_ms": 506.53664601850323
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0011",
+   "input_tokens": 3279,
+   "cached_tokens": null,
+   "latency_ms": 586.4822769945022
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0012",
+   "input_tokens": 3288,
+   "cached_tokens": 3072,
+   "latency_ms": 313.17339499946684
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0013",
+   "input_tokens": 3319,
+   "cached_tokens": 3072,
+   "latency_ms": 253.87460002093576
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0014",
+   "input_tokens": 3288,
+   "cached_tokens": null,
+   "latency_ms": 723.3279579959344
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0015",
+   "input_tokens": 3277,
+   "cached_tokens": null,
+   "latency_ms": 526.1167069838848
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0016",
+   "input_tokens": 3309,
+   "cached_tokens": null,
+   "latency_ms": 535.4263850022107
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0017",
+   "input_tokens": 3276,
+   "cached_tokens": 3072,
+   "latency_ms": 2412.0537900016643
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0018",
+   "input_tokens": 3297,
+   "cached_tokens": 3072,
+   "latency_ms": 534.1630320181139
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0019",
+   "input_tokens": 3305,
+   "cached_tokens": 3072,
+   "latency_ms": 363.74568298924714
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0020",
+   "input_tokens": 3436,
+   "cached_tokens": null,
+   "latency_ms": 655.5252010002732
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0021",
+   "input_tokens": 3302,
+   "cached_tokens": null,
+   "latency_ms": 796.5388500015251
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "stable",
+   "id": "TKT-0022",
+   "input_tokens": 3323,
+   "cached_tokens": null,
+   "latency_ms": 646.8697120144498
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0002",
+   "input_tokens": 3312,
+   "cached_tokens": null,
+   "latency_ms": 839.7566979983822
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0003",
+   "input_tokens": 3292,
+   "cached_tokens": null,
+   "latency_ms": 839.4062760053203
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0005",
+   "input_tokens": 3451,
+   "cached_tokens": null,
+   "latency_ms": 858.5703590069897
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0006",
+   "input_tokens": 3489,
+   "cached_tokens": null,
+   "latency_ms": 873.8926869991701
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0007",
+   "input_tokens": 3350,
+   "cached_tokens": null,
+   "latency_ms": 484.9644989881199
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0008",
+   "input_tokens": 3301,
+   "cached_tokens": null,
+   "latency_ms": 602.2479719831608
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0009",
+   "input_tokens": 3491,
+   "cached_tokens": null,
+   "latency_ms": 3211.5333219990134
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0010",
+   "input_tokens": 3325,
+   "cached_tokens": null,
+   "latency_ms": 996.0418379923794
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0011",
+   "input_tokens": 3286,
+   "cached_tokens": null,
+   "latency_ms": 454.7869689995423
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0012",
+   "input_tokens": 3295,
+   "cached_tokens": null,
+   "latency_ms": 689.2482450057287
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0013",
+   "input_tokens": 3326,
+   "cached_tokens": null,
+   "latency_ms": 694.5922669838183
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0014",
+   "input_tokens": 3295,
+   "cached_tokens": null,
+   "latency_ms": 516.6069139959291
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0015",
+   "input_tokens": 3284,
+   "cached_tokens": null,
+   "latency_ms": 814.5849780121353
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0016",
+   "input_tokens": 3316,
+   "cached_tokens": null,
+   "latency_ms": 778.5700439999346
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0017",
+   "input_tokens": 3283,
+   "cached_tokens": null,
+   "latency_ms": 753.600718016969
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0018",
+   "input_tokens": 3304,
+   "cached_tokens": null,
+   "latency_ms": 627.3128819884732
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0019",
+   "input_tokens": 3312,
+   "cached_tokens": null,
+   "latency_ms": 595.6458509899676
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0020",
+   "input_tokens": 3443,
+   "cached_tokens": null,
+   "latency_ms": 1085.59046901064
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0021",
+   "input_tokens": 3309,
+   "cached_tokens": null,
+   "latency_ms": 2938.1123350176495
+  },
+  {
+   "provider": "groq gpt-oss-120b",
+   "prefix": "broken",
+   "id": "TKT-0022",
+   "input_tokens": 3330,
+   "cached_tokens": null,
+   "latency_ms": 680.3761149931233
+  }
+ ]
+}

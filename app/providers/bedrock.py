@@ -68,6 +68,18 @@ class BedrockProvider:
         text = json.dumps(tool["input"], ensure_ascii=False) if tool else "".join(b.get("text", "") for b in blocks)
         return self._response(text, resp.get("usage", {}), resp.get("stopReason"), started)
 
+    async def count_tokens(self, request: LLMRequest) -> int:
+        """Bedrock's CountTokens: the same input as Converse, counted by the model's own tokenizer, free of charge.
+        On the emulator the number is only an estimate (docs/BEDROCK.md)."""
+        params = self._params(request)
+        converse = {k: params[k] for k in ("messages", "system", "toolConfig") if k in params}
+        try:
+            resp = await anyio.to_thread.run_sync(
+                lambda: self._client.count_tokens(modelId=self.model, input={"converse": converse}))
+        except Exception as e:
+            raise _map_error(e) from e
+        return resp["inputTokens"]
+
     async def stream(self, request: LLMRequest) -> AsyncIterator[str | LLMResponse]:
         """Yield text pieces, then one LLMResponse with the full text and usage."""
         params, started = self._params(request), time.perf_counter()

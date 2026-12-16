@@ -1,0 +1,290 @@
+{
+ "summary": {
+  "start": {
+   "found": 6,
+   "of": 10
+  },
+  "middle": {
+   "found": 0,
+   "of": 10
+  },
+  "end": {
+   "found": 10,
+   "of": 10
+  },
+  "input_tokens_median": 2690.0
+ },
+ "model": "gemini-3.5-flash-lite",
+ "rows": [
+  {
+   "needle": 0,
+   "position": "start",
+   "order": "TL-753159",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2641,
+   "status": "ok"
+  },
+  {
+   "needle": 0,
+   "position": "middle",
+   "order": "TL-753159",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2641,
+   "status": "ok"
+  },
+  {
+   "needle": 0,
+   "position": "end",
+   "order": "TL-753159",
+   "found": "TL-753159",
+   "ok": true,
+   "input_tokens": 2641,
+   "status": "ok"
+  },
+  {
+   "needle": 1,
+   "position": "start",
+   "order": "TL-238664",
+   "found": "TL-238664",
+   "ok": true,
+   "input_tokens": 2860,
+   "status": "ok"
+  },
+  {
+   "needle": 1,
+   "position": "middle",
+   "order": "TL-238664",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2860,
+   "status": "ok"
+  },
+  {
+   "needle": 1,
+   "position": "end",
+   "order": "TL-238664",
+   "found": "TL-238664",
+   "ok": true,
+   "input_tokens": 2860,
+   "status": "ok"
+  },
+  {
+   "needle": 2,
+   "position": "start",
+   "order": "TL-604097",
+   "found": "TL-604097",
+   "ok": true,
+   "input_tokens": 2945,
+   "status": "ok"
+  },
+  {
+   "needle": 2,
+   "position": "middle",
+   "order": "TL-604097",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2945,
+   "status": "ok"
+  },
+  {
+   "needle": 2,
+   "position": "end",
+   "order": "TL-604097",
+   "found": "TL-604097",
+   "ok": true,
+   "input_tokens": 2945,
+   "status": "ok"
+  },
+  {
+   "needle": 3,
+   "position": "start",
+   "order": "TL-410235",
+   "found": "TL-410235",
+   "ok": true,
+   "input_tokens": 2834,
+   "status": "ok"
+  },
+  {
+   "needle": 3,
+   "position": "middle",
+   "order": "TL-410235",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2834,
+   "status": "ok"
+  },
+  {
+   "needle": 3,
+   "position": "end",
+   "order": "TL-410235",
+   "found": "TL-410235",
+   "ok": true,
+   "input_tokens": 2834,
+   "status": "ok"
+  },
+  {
+   "needle": 4,
+   "position": "start",
+   "order": "TL-782587",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2842,
+   "status": "ok"
+  },
+  {
+   "needle": 4,
+   "position": "middle",
+   "order": "TL-782587",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2842,
+   "status": "ok"
+  },
+  {
+   "needle": 4,
+   "position": "end",
+   "order": "TL-782587",
+   "found": "TL-782587",
+   "ok": true,
+   "input_tokens": 2842,
+   "status": "ok"
+  },
+  {
+   "needle": 5,
+   "position": "start",
+   "order": "TL-218028",
+   "found": "TL-218028",
+   "ok": true,
+   "input_tokens": 2540,
+   "status": "ok"
+  },
+  {
+   "needle": 5,
+   "position": "middle",
+   "order": "TL-218028",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2540,
+   "status": "ok"
+  },
+  {
+   "needle": 5,
+   "position": "end",
+   "order": "TL-218028",
+   "found": "TL-218028",
+   "ok": true,
+   "input_tokens": 2540,
+   "status": "ok"
+  },
+  {
+   "needle": 6,
+   "position": "start",
+   "order": "TL-597343",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2739,
+   "status": "ok"
+  },
+  {
+   "needle": 6,
+   "position": "middle",
+   "order": "TL-597343",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2739,
+   "status": "ok"
+  },
+  {
+   "needle": 6,
+   "position": "end",
+   "order": "TL-597343",
+   "found": "TL-597343",
+   "ok": true,
+   "input_tokens": 2739,
+   "status": "ok"
+  },
+  {
+   "needle": 7,
+   "position": "start",
+   "order": "TL-641542",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2533,
+   "status": "ok"
+  },
+  {
+   "needle": 7,
+   "position": "middle",
+   "order": "TL-641542",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2533,
+   "status": "ok"
+  },
+  {
+   "needle": 7,
+   "position": "end",
+   "order": "TL-641542",
+   "found": "TL-641542",
+   "ok": true,
+   "input_tokens": 2533,
+   "status": "ok"
+  },
+  {
+   "needle": 8,
+   "position": "start",
+   "order": "TL-468154",
+   "found": "TL-468154",
+   "ok": true,
+   "input_tokens": 2608,
+   "status": "ok"
+  },
+  {
+   "needle": 8,
+   "position": "middle",
+   "order": "TL-468154",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2608,
+   "status": "ok"
+  },
+  {
+   "needle": 8,
+   "position": "end",
+   "order": "TL-468154",
+   "found": "TL-468154",
+   "ok": true,
+   "input_tokens": 2608,
+   "status": "ok"
+  },
+  {
+   "needle": 9,
+   "position": "start",
+   "order": "TL-264390",
+   "found": "TL-264390",
+   "ok": true,
+   "input_tokens": 2308,
+   "status": "ok"
+  },
+  {
+   "needle": 9,
+   "position": "middle",
+   "order": "TL-264390",
+   "found": null,
+   "ok": false,
+   "input_tokens": 2308,
+   "status": "ok"
+  },
+  {
+   "needle": 9,
+   "position": "end",
+   "order": "TL-264390",
+   "found": "TL-264390",
+   "ok": true,
+   "input_tokens": 2308,
+   "status": "ok"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "note": "Public AWS Price List API (no login). Only the prices this project uses are copied here; the raw offer files are linked.",
+  "retrieved": "2026-12-16",
+  "region": "eu-central-1 (Frankfurt)",
+  "unit": "USD per 1M tokens",
+  "models": {
+    "amazon.nova-2-lite": {
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/20261211204013/eu-central-1/index.json",
+      "published": "2026-12-11T20:40:13Z",
+      "usage_types": "EUC1-Nova2.0Lite-input-tokens, -output-tokens, -cache-read-input-token-count, -cache-write-input-token-count",
+      "input": 0.429, "output": 3.597, "cache_read": 0.10725, "cache_write": 0.0,
+      "assumption": "Prices without the 'cross-region-global' suffix are taken as the ones for in-region and the eu. geo profile; the price list does not name the geo profile."
+    },
+    "anthropic.claude-haiku-5-5": {
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/20261215191321/eu-central-1/index.json",
+      "published": "2026-12-15T19:13:21Z",
+      "usage_types": "EUC1-MP:EUC1_input_tokens_standard-Units, _output_tokens_standard, _cache_read_tokens_standard, _cache_write_tokens_standard, _cache_write_tokens_1h_standard",
+      "input": 0.11, "output": 0.55, "cache_read": 0.011, "cache_write": 0.1375, "cache_write_1h": 0.22,
+      "long_context_above_100k": {"input": 0.55, "output": 2.75},
+      "assumption": "'Standard' (not 'Global') prices, i.e. the regional / eu. geo profile, as in infra/iam/bedrock-invoke.json."
+    }
+  }
+}

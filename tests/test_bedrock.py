@@ -168,3 +168,11 @@ def test_iam_policy_is_minimal_and_matches_the_configured_model():
         model = profile.split("inference-profile/eu.")[1]
         assert profile in profiles["Resource"] and len(statement["Resource"]) == 6
         assert all(r.endswith(f"::foundation-model/{model}") for r in statement["Resource"])
+
+
+async def test_count_tokens_sends_the_converse_input(stubbed):
+    provider, stub = stubbed
+    stub.add_response("count_tokens", {"inputTokens": 42}, {"modelId": MODEL, "input": {"converse": {
+        "messages": [{"role": "user", "content": [{"text": "hi"}]}], "system": [{"text": "You are a triage bot."}]}}})
+    assert await provider.count_tokens(REQ) == 42
+    assert await BedrockProvider(MODEL, FakeBedrockClient()).count_tokens(REQ) == len("You are a triage bot.hi") // 4

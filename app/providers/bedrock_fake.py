@@ -81,6 +81,17 @@ class FakeBedrockClient:
                                       "outputTokens": resp.usage.output_tokens or 0}
         return text, {**usage, "totalTokens": usage["inputTokens"] + usage["outputTokens"]}, fault
 
+    def count_tokens(self, **params) -> dict:
+        """NOT the real tokenizer: chars / 4. Real Bedrock counts with the model's tokenizer (and the overhead of its
+        template), so the real number differs by model; we measured that chars / 4 misses by 7-21% on other models."""
+        report = ParamValidator().validate(params, _service_model().operation_model("CountTokens").input_shape)
+        if report.has_errors():
+            raise ParamValidationError(report=report.generate_report())
+        c = params["input"]["converse"]
+        text = "".join(b.get("text", "") for b in c.get("system", [])) + "".join(
+            b.get("text", "") for m in c["messages"] for b in m["content"])
+        return {"inputTokens": len(text) // 4}
+
     def converse(self, **params) -> dict:
         text, usage, _ = self._answer("Converse", params)
         content, stop = [{"text": text}], "end_turn"

@@ -10,6 +10,7 @@ import openai
 from app.providers.base import (
     BadRequestError,
     ContextOverflowError,
+    InvalidOutputError,
     LLMRequest,
     LLMResponse,
     ProviderError,
@@ -109,6 +110,8 @@ def _map_error(e: openai.APIError) -> ProviderError:
     if isinstance(e, openai.APIConnectionError):
         return ProviderUnavailableError(str(e))
     if isinstance(e, openai.BadRequestError):
+        if any(m in str(e) for m in ("json_validate_failed", "Failed to generate JSON", "tool_use_failed")):
+            return InvalidOutputError(str(e))
         overflow = any(m in str(e).lower() for m in _CONTEXT_MARKERS)
         return (ContextOverflowError if overflow else BadRequestError)(str(e))
     if isinstance(e, openai.APIStatusError) and e.status_code < 500:

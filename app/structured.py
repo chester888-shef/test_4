@@ -11,7 +11,7 @@ from typing import Any, Generic, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
-from app.providers.base import LLMProvider, LLMRequest, LLMResponse, Message, ProviderError
+from app.providers.base import InvalidOutputError, LLMProvider, LLMRequest, LLMResponse, Message, ProviderError
 
 T = TypeVar("T", bound=BaseModel)
 MAX_ATTEMPTS = 3  # per provider: 1 try + 2 corrections
@@ -79,6 +79,9 @@ async def generate_structured(providers: list[LLMProvider], request: LLMRequest,
         for _ in range(max_attempts):
             try:
                 resp: LLMResponse = await provider.generate(replace(request, messages=messages))
+            except InvalidOutputError as e:  # the provider rejected the model's answer: same as an invalid answer
+                attempts.append(Attempt(provider.name, provider.model, "invalid", str(e)[:300]))
+                continue
             except ProviderError as e:
                 attempts.append(Attempt(provider.name, provider.model, type(e).__name__, str(e)[:300]))
                 break

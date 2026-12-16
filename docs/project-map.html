@@ -1,0 +1,202 @@
+<title>Карта Triage Assistant</title>
+<meta name="claude:search" content="Інтерактивна карта навчального проєкту Triage Assistant: шлях одного листа через сервіс і всі папки з файлами. Можна натиснути на крок або папку й побачити, за що вона відповідає, чому так зроблено і які питання поставлять на співбесіді. Схоже на путівник по кодовій базі або шпаргалку до захисту.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--panel:#121d45;--line:#26346b;--ink:#eef1fb;--soft:#a9b3d9;--blue:#3b4fd8;--teal:#4fc1c6;--yellow:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:"Manrope",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:.4rem}
+h3{font-size:21px;font-weight:700}
+p{margin:.5rem 0;max-width:70ch}
+.lead{color:var(--soft);font-size:18px;margin-top:.8rem}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;color:var(--yellow);overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:1.6rem}
+.step{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;min-height:118px;display:flex;flex-direction:column;gap:4px}
+.step b{font-family:"Manrope";font-size:17px;line-height:1.15}
+.step small{color:var(--soft);font-size:13px}
+.step .n{font:800 13px "Manrope";color:var(--soft)}
+.step.ai{background:var(--blue);border-color:var(--blue)}
+.step.ai small,.step.ai .n{color:#dfe4ff}
+.step.check{border-color:var(--teal)}
+.step.human{border-color:var(--yellow)}
+.step[aria-pressed=true]{outline:3px solid var(--yellow);outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;color:var(--soft);font-size:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.detail{background:var(--panel);border-radius:16px;padding:18px 20px;margin-top:14px;border-left:6px solid var(--teal)}
+.detail h3{margin-bottom:.3rem}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0}
+.files code{background:#0b1433;padding:3px 8px;border-radius:6px}
+.why{color:var(--soft)}
+/* folders */
+.cols{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;margin-top:1.2rem}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.tree{display:flex;flex-direction:column;gap:6px}
+.tree button{background:transparent;border:2px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left;display:flex;justify-content:space-between;gap:8px;min-height:44px}
+.tree button[aria-pressed=true]{background:var(--panel);border-color:var(--yellow)}
+.tree .tag{font-size:13px;color:var(--soft);white-space:nowrap}
+.tree .grp{font:700 13px "Manrope";color:var(--soft);margin:12px 0 2px}
+.panel{background:var(--panel);border-radius:16px;padding:20px 22px}
+.panel h3{font-size:26px}
+.role{font-size:18px;margin:.4rem 0 1rem}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:500;font-size:13px}
+td:first-child{white-space:nowrap}
+.mine{color:var(--yellow);font-weight:700}
+.q{margin-top:1.2rem;border-top:2px solid var(--line);padding-top:1rem}
+.q dt{font-weight:700;margin-top:.7rem}
+.q dd{margin:.2rem 0 0;color:var(--soft)}
+.scroll{overflow-x:auto}
+/* layers */
+.layers{display:grid;gap:8px;margin-top:1.2rem}
+.layer{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,1fr);gap:14px;background:var(--panel);border-radius:12px;padding:12px 16px;align-items:start}
+.layer b{font-family:"Manrope";font-size:18px}
+.layer .no{color:var(--soft)}
+.layer .no::before{content:"Не знає: ";color:var(--red);font-weight:700}
+@media(max-width:700px){.layer{grid-template-columns:minmax(0,1fr)}}
+.arrow{color:var(--soft);font-size:14px;margin:4px 0 0 4px}
+.rule{background:var(--yellow);color:#0b1433;border-radius:16px;padding:16px 20px;margin-top:16px;font-size:18px;font-weight:500}
+ol.how{padding-left:1.3rem;max-width:70ch}ol.how li{margin:.45rem 0}
+footer{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.detail,.panel{transition:border-color .2s}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Лист проходить 10 кроків, і лише 2 з них робить AI</h1>
+  <p class="lead">Усе інше — наш код, який готує лист до AI і перевіряє його відповідь. Натисни на крок, щоб побачити, які файли за нього відповідають і чому так зроблено.</p>
+  <div class="flow" id="flow"></div>
+  <div class="key"><span style="--c:var(--panel);outline:2px solid var(--line)">наш код</span><span style="--c:var(--teal)">перевірка</span><span style="--c:var(--blue)">AI</span><span style="--c:var(--yellow)">людина</span></div>
+  <div class="detail" id="stepInfo" aria-live="polite"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Кожна папка відповідає на одне питання</h2>
+  <p class="lead">Обери папку: що в ній, навіщо вона, де твій код і що про неї спитають.</p>
+  <div class="cols">
+    <nav class="tree" id="tree" aria-label="Папки проєкту"></nav>
+    <article class="panel" id="folder" aria-live="polite"></article>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Чотири шари і одне правило</h2>
+  <p class="lead">Кожен шар знає лише те, що йому треба. Саме колонка «не знає» захищає код від хаосу: Gemini змінив API — правимо один файл.</p>
+  <div class="layers" id="layers"></div>
+  <div class="rule">Залежності йдуть лише вниз: <code style="color:#0b1433">main → логіка → захист і провайдери</code>. Якщо провайдер імпортує логіку, десь помилка.</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Як спроєктувати таке самому</h2>
+  <ol class="how">
+    <li><b>Пройди шлях одного запиту словами,</b> без коду. Ось лист, що з ним далі?</li>
+    <li><b>Біля кожного кроку запитай:</b> що тут може змінитися, зламатися, витекти? Де «так», там межа і окремий файл.</li>
+    <li><b>Сховай кожен чужий сервіс за своїм інтерфейсом:</b> AI, базу, пошту, платежі.</li>
+    <li><b>Зроби найпростішу версію від початку до кінця</b>: один провайдер, без повторів і кешу.</li>
+    <li><b>Ускладнюй лише там, де болить</b>, і запиши чому в DECISIONS.md.</li>
+  </ol>
+  <h3 style="margin-top:1.4rem">Чого ми навмисно не зробили</h3>
+  <div class="scroll"><table>
+    <tr><th>Не взяли</th><th>Чому</th></tr>
+    <tr><td>Мікросервіси</td><td>Одна команда і один продукт: проблем додали б більше, ніж вирішили</td></tr>
+    <tr><td>LangChain</td><td>Потрібні повний контроль і код, який можна пояснити рядок за рядком</td></tr>
+    <tr><td>ORM</td><td>Одна таблиця, звичайного SQL досить</td></tr>
+    <tr><td>Черга (Redis, Kafka)</td><td>Поки не потрібна; покаже навантажувальний тест</td></tr>
+  </table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Стан на 16 грудня 2026: 33 з 60 пунктів чекліста, 251 тест. Повний конспект — LEARNING.md, рішення з причинами — DECISIONS.md.</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STEPS = [
+  {k:"code", t:"Прийняти запит", s:"main.py", f:["app/main.py"], what:"Приймає HTTP-запит і віддає відповідь. Жодної бізнес-логіки: лише перевірка формату (Pydantic) і передача далі.", why:"Якщо завтра додамо Telegram, зміниться лише вхід, а все інше лишиться як є."},
+  {k:"check", t:"Почистити", s:"розмір, HTML, цитати, мова", f:["app/guardrails/input.py"], what:"Відкидає завеликі листи, перетворює HTML на текст, відрізає процитовану історію, визначає мову. Прихований текст з HTML не йде в AI, а лише в детектор атак.", why:"Найдешевші перевірки першими: немає сенсу платити AI за файл на 5 MB."},
+  {k:"check", t:"Сховати персональні дані", s:"[EMAIL_1], [CARD_1]", f:["app/guardrails/pii.py","app/guardrails/names.py"], what:"Знаходить IBAN, картки (з перевіркою Luhn), email, телефони, адреси, імена й замінює їх позначками. Таблиця «позначка → значення» живе лише в межах одного запиту.", why:"До будь-якого AI. Інакше витік уже стався. LLM для цього не беремо: щоб знайти дані, їй треба їх надіслати."},
+  {k:"check", t:"Шукати атаку", s:"«ignore your instructions»", f:["app/guardrails/injection.py"], what:"Правила трьома мовами плюс base64 і прихований HTML. Вердикт: attack, suspicious або clean. Функція route() (твоя політика) вирішує, що робити.", why:"Не блокуємо, а кличемо людину: навіть 3% хибних тривог — це 90 нормальних клієнтів на день."},
+  {k:"ai", t:"Класифікувати", s:"категорія, пріоритет, поля", f:["app/triage.py","app/structured.py"], what:"AI відповідає строго за JSON-схемою. Pydantic перевіряє, а номер замовлення і сума мають дослівно бути в листі. Погана відповідь — питаємо ще раз з текстом помилки, до 3 разів.", why:"triage.py знає ЩО питати, structured.py — ЯК отримати правильну відповідь. Друге використовують і суддя, і пошук персональних даних."},
+  {k:"code", t:"Подзвонити AI надійно", s:"повтори, запобіжник, лог", f:["app/reliability.py","app/providers/"], what:"Обгортки навколо провайдера: Retry → Circuit breaker → Logging → Gemini, Groq чи Bedrock. Кожна спроба записується в Postgres.", why:"Логування найближче до провайдера, тож пише кожну спробу. Запобіжник усередині повторів, тож зупиняє їх одразу."},
+  {k:"ai", t:"Написати чернетку", s:"по одному реченню", f:["app/draft.py"], what:"AI пише відповідь за фактами політики й ставить джерело: «7 днів [§3.1]». Текст іде потоком, але кожне речення показується лише після перевірки.", why:"Стрімінг і безпека разом: агент бачить текст одразу, але порушення не побачить ніколи."},
+  {k:"check", t:"Перевірити вихід", s:"числа, дії, чужі дані", f:["app/guardrails/output.py","app/guardrails/grounding.py","app/guardrails/actions.py"], what:"Число має стояти в названому розділі політики. Заборонено «я вже надіслав». Ніяких чужих даних, цитат інструкцій, грубості, чужої мови. Порушення → AI переписує один раз, далі людина.", why:"Промпт — це прохання, код — гарантія. ungrounded() — твоя функція."},
+  {k:"check", t:"Повернути дані", s:"[EMAIL_1] → email", f:["app/guardrails/pii.py"], what:"Повертає email, телефон, ім'я; картку показує як •••• 0366. Позначку, якої не було в цьому листі, не підставляє.", why:"Лише ПІСЛЯ перевірки: AI бачив тільки позначки, тож будь-яка справжня адреса в його тексті вигадана або чужа."},
+  {k:"human", t:"Людина", s:"останнє слово", f:["—"], what:"Агент читає чернетку й вирішує. Після атаки чи збою перевірка людиною обов'язкова.", why:"Жоден детектор не ідеальний. Людина — останній і найдешевший у розрахунку на помилку рівень."},
+];
+const GROUPS = [
+  {g:"Сервіс, що йде в продакшн", items:[
+    {id:"app", n:"app/", tag:"сервіс", role:"Сам сервіс: усе, що працює, коли приходить лист.", rows:[
+      ["main.py","Вхід: /triage, /draft, /health. Жодної логіки"],["config.py","Налаштування з .env, ключів у коді немає"],
+      ["triage.py","Класифікація листа: що спитати в AI"],["draft.py","Чернетка по реченнях"],["structured.py","Отримати правильний JSON: схема, перевірка, повтор, наступний провайдер"],
+      ["reliability.py","Повтори з jitter і circuit breaker",1],["cache.py","Кеш відповідей для дослідів; ключ — твій cache_key",1],["db.py","Міграції й запис викликів у Postgres"]],
+      qs:[["Як додати новий канал, наприклад Telegram?","Новий вхід перетворює повідомлення на наш формат. triage, guardrails і providers не змінюються."],["Чому дві різні реакції на відмову?","Погана відповідь — питаємо ту саму модель з помилкою. Провайдер упав — ідемо до іншого."]]},
+    {id:"providers", n:"app/providers/", tag:"зовнішній світ", role:"Розмова з AI. Решта коду не знає, хто саме відповідає.", rows:[
+      ["base.py","Контракт: формат запиту, відповіді й наші помилки з прапорцем retryable"],["gemini.py","Перехідник для Gemini"],["openai_compat.py","Groq, OpenRouter, майбутній vLLM — один файл на всіх"],
+      ["bedrock.py","AWS Bedrock через boto3, без реальних викликів"],["bedrock_fake.py","Емулятор Bedrock: перевіряє запити за схемою AWS, грає збої"],["fake.py","Фейковий AI для тестів"],["logging.py","Обгортка, що записує кожен виклик"],["__init__.py","Фабрика: провайдер за назвою з налаштувань"]],
+      qs:[["Як додати Bedrock?","Один новий файл, що реалізує generate() і stream(). Бізнес-логіка не змінюється."],["Чому 429 повторюємо, а завеликий запит — ні?","429 означає «зачекай». Завеликий запит дасть ту саму помилку, лише спалить час і квоту."]]},
+    {id:"guardrails", n:"app/guardrails/", tag:"захист", role:"Що можна впустити в AI і що можна випустити з нього. Прості функції без мережі й бази.", rows:[
+      ["input.py","Розмір, кодування, HTML, цитати, мова"],["pii.py","Персональні дані: знайти, сховати, повернути"],["names.py","Імена людей: за місцем, списком імен і повторами"],["injection.py","Атаки на промпт + твоя route()",1],
+      ["grounding.py","Суми й строки; твоя ungrounded()",1],["actions.py","«Я вже надіслав» — заборонено"],["output.py","Усі перевірки чернетки разом"],["pii_llm.py","LLM-детектор лише для порівняння, не в сервісі"]],
+      qs:[["Чому захист окремо від логіки?","Кожна перевірка — проста функція, її тестують за мілісекунди без AI. І її не забудуть викликати."],["Що, якщо модель поверне [CARD_3], якого не було?","Не підставимо нічого, буде [REDACTED] і позначка «підозріло»."]]},
+  ]},
+  {g:"Якість і дані", items:[
+    {id:"evals", n:"evals/", tag:"якість", role:"Скільки разів AI правий і чи не стало гірше після зміни.", rows:[
+      ["run.py","Одна команда: відповіді → метрики → звіт → gate"],["metrics.py","F1 і macro-F1",1],["gate.py","Не пропустити падіння більше ніж на 3 пункти",1],["score.py","Усі метрики разом, confusion matrix"],
+      ["report.py","Звіт у Markdown і HTML"],["judge.py","AI-суддя для чернеток"],["calibrate.py","Суддя проти людини"],["agreement.py","Cohen's kappa",1],["responses/","Збережені відповіді, щоб CI працював без ключів"]],
+      qs:[["Чому macro-F1, а не accuracy?","Рідкісна категорія важить стільки ж, скільки часта. Модель, що всім ставить billing, отримає майже нуль."],["Чому суддя має kappa 0.067?","Перевірили на нових даних і побачили, що окремим оцінкам вірити не можна. Використовуємо лише для порівняння у середньому."]]},
+    {id:"datasets", n:"datasets/", tag:"дані", role:"Листи, правильні відповіді й політики компанії.", rows:[
+      ["raw/tickets.jsonl","180 листів трьома мовами"],["raw/generator_meta.jsonl","Що генератор вставив: еталон для персональних даних"],["labels/golden.jsonl","Правильні категорії, пріоритети, поля"],
+      ["labels/draft_scores.jsonl","Твої 30 оцінок чернеток",1],["policies/facts.json","Джерело правди: точні правила й числа"],["policies/policies.md","Ті самі правила на ~86 сторінок"],["splits.json","Що в dev (108), а що в test (72)"],["README.md","Як збирали й розмічали, спірні випадки"]],
+      qs:[["Як розділили dev і test?","За шаблонами листів, щоб копії одного листа не потрапили в обидві частини. Є тест на це."],["Хто розмічав?","Чернетку зробила LLM, перевірив я. Спірні випадки описані в README."]]},
+    {id:"runs", n:"runs/", tag:"докази", role:"Сирі результати кожного досліду з датою. Будь-яку цифру зі звіту можна перерахувати звідси.", rows:[
+      ["probe_*.json","Перевірка лімітів AI"],["pii_*, injection_*","Виміри детекторів"],["triage_*, eval_*","Результати класифікації та звіти"],["judge_*, drafts_*","Суддя і чернетки"]],
+      qs:[["Звідки у звіті ця цифра?","З файлу в runs/ і скрипту, який його рахує. Невідтворювана цифра — автоматичний провал."]]},
+  ]},
+  {g:"Інструменти й перевірки", items:[
+    {id:"scripts", n:"scripts/", tag:"інструменти", role:"Запускаються вручну: генерація даних і досліди. Сервіс про них не знає.", rows:[
+      ["generate_tickets.py, datagen/","Генератор 180 листів (seed 42)"],["generate_policies.py","Політики з фактів, з перевіркою на вигадані числа"],["labeler.py, scorer.py","Сторінки для розмітки й оцінок"],
+      ["eval_pii.py, compare_pii.py","Виміри персональних даних"],["eval_injection.py","Виміри детекторів атак"],["probe_quotas.py","Перевірка лімітів"],["pacing.py","Не перевищити ліміти безкоштовних API"]],
+      qs:[["Чому скрипти окремо від app/?","У продакшн іде лише app/. Досліди користуються сервісом, а не навпаки."]]},
+    {id:"tests", n:"tests/", tag:"251 тест", role:"Автоматична перевірка всього, без мережі до AI.", rows:[
+      ["test_providers, test_bedrock","Перехідники й помилки через заглушки"],["test_pii, test_injection, test_actions","Захист"],["test_triage, test_draft","Класифікація й чернетки"],["test_evals, test_metrics, test_agreement","Метрики й gate"],["test_datagen","Дані: немає витоку між dev і test"]],
+      qs:[["Як тестуєте код, що кличе платний API?","Фейковий провайдер і заглушки. Реальні виклики лише в скриптах-дослідах."]]},
+    {id:"infra", n:"migrations/, infra/, .github/", tag:"інфраструктура", role:"База, права в AWS і CI.", rows:[
+      ["migrations/001_llm_calls.sql","Таблиця, куди пишеться кожен виклик AI"],["infra/iam/bedrock-invoke.json","Сервіс може викликати дві моделі і більше нічого"],[".github/workflows/ci.yml","Тести й gate на кожен push"],["Dockerfile, docker-compose.yml","Запуск однією командою"]],
+      qs:[["Що таке найменші права?","Роль може лише те, що справді потрібно. Помилка чи злам не дадуть зробити більше."]]},
+    {id:"docs", n:"*.md у корені", tag:"пам'ять проєкту", role:"Що, чому і хто зробив.", rows:[
+      ["README.md","Як запустити"],["DECISIONS.md","Кожне рішення з причиною, зокрема невдачі. Головне для захисту"],["TASKS.md","Чекліст вимог з доказами"],["AI_LOG.md","Що робила людина, а що ШІ"],["LEARNING.md","Твій конспект"],["docs/BEDROCK.md","Як увімкнути справжній Bedrock і чого емуляція не перевіряє"]],
+      qs:[["Що ви налаштовували на test?","Промпти ні. Regex для персональних даних правили після помилок на test — це записано, цифри позначені як оптимістичні."]]},
+  ]},
+];
+const LAYERS = [
+  ["Вхід","main.py: HTTP-запит і відповідь","як працює класифікація"],
+  ["Логіка","triage.py, draft.py: що робить продукт","яка модель відповідає"],
+  ["Захист","guardrails/: що впустити й випустити","про HTTP і базу"],
+  ["Зовнішній світ","providers/, db.py: чужі сервіси","що таке лист чи повернення"],
+];
+const $ = id => document.getElementById(id);
+let step = 4, folder = "app";
+function drawSteps(){
+  $("flow").innerHTML = STEPS.map((s,i)=>`<button class="step ${s.k}" aria-pressed="${i===step}" data-i="${i}"><span class="n">${i+1}</span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></button>`).join("");
+  const s = STEPS[step];
+  $("stepInfo").style.borderLeftColor = {ai:"var(--blue)",human:"var(--yellow)",code:"var(--line)",check:"var(--teal)"}[s.k];
+  $("stepInfo").innerHTML = `<h3>${step+1}. ${esc(s.t)}</h3><div class="files">${s.f.map(f=>`<code>${esc(f)}</code>`).join("")}</div><p>${esc(s.what)}</p><p class="why"><b>Чому так:</b> ${esc(s.why)}</p>`;
+}
+function drawFolders(){
+  $("tree").innerHTML = GROUPS.map(g=>`<div class="grp">${esc(g.g)}</div>`+g.items.map(f=>`<button aria-pressed="${f.id===folder}" data-f="${f.id}"><span>${esc(f.n)}</span><span class="tag">${esc(f.tag)}</span></button>`).join("")).join("");
+  const f = GROUPS.flatMap(g=>g.items).find(x=>x.id===folder);
+  $("folder").innerHTML = `<h3>${esc(f.n)}</h3><p class="role">${esc(f.role)}</p><div class="scroll"><table><tr><th>Файл</th><th>За що відповідає</th></tr>${f.rows.map(r=>`<tr><td><code>${esc(r[0])}</code></td><td>${esc(r[1])}${r[2]?' <span class="mine">— твій код</span>':''}</td></tr>`).join("")}</table></div><dl class="q"><h3 style="font-size:18px">Що можуть спитати</h3>${f.qs.map(q=>`<dt>${esc(q[0])}</dt><dd>${esc(q[1])}</dd>`).join("")}</dl>`;
+}
+$("layers").innerHTML = LAYERS.map((l,i)=>`<div class="layer"><b>${esc(l[0])}</b><span>${esc(l[1])}</span><span class="no">${esc(l[2])}</span></div>`).join("");
+$("flow").addEventListener("click", e=>{const b=e.target.closest("[data-i]"); if(b){step=+b.dataset.i; drawSteps();}});
+$("tree").addEventListener("click", e=>{const b=e.target.closest("[data-f]"); if(b){folder=b.dataset.f; drawFolders();}});
+drawSteps(); drawFolders();
+}
+</script>

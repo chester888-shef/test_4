@@ -122,7 +122,9 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
                     yield {"type": "delta", "text": show(text[sent:])}
                 yield {"type": "done", "text": show(text).strip(), "sources": sources_of(text),
                        "human_review": tri.action["human_review"], "versions": versions,
-                       "llm": {"provider": final.provider, "model": final.model}}
+                       "llm": {"provider": final.provider, "model": final.model},
+                       "usage": {"input": final.usage.input_tokens, "output": final.usage.output_tokens,
+                                 "cached": final.usage.cached_tokens}}
                 return
             if shown:
                 yield {"type": "restart", "reason": problems}

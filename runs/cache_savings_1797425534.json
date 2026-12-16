@@ -1,0 +1,42 @@
+{
+ "calculated_at_unix": 1797425534,
+ "measured": {
+  "input_tokens_mean": 3642.4375,
+  "output_tokens_mean": 109.25,
+  "stable_prefix_tokens": 3437,
+  "drafts": 16,
+  "source": "draft-v3"
+ },
+ "assumptions": {
+  "tickets_per_day": 3000,
+  "working_hours": 10,
+  "cache_ttl_min": 5,
+  "cache_writes_per_day": 120,
+  "tokenizer": "Gemini tokens used as a proxy for Nova and Claude"
+ },
+ "prices": "pricing/bedrock_eu-central-1.json",
+ "result": {
+  "amazon.nova-2-lite": {
+   "per_1000_drafts_usd": {
+    "without_cache": 1.9555779375,
+    "with_cache": 0.8353044975
+   },
+   "per_month_usd_3000_a_day": {
+    "without_cache": 176.002014375,
+    "with_cache": 75.177404775
+   },
+   "saving_pct": 57.286054343206146
+  },
+  "anthropic.claude-haiku-5-5": {
+   "per_1000_drafts_usd": {
+    "without_cache": 0.460755625,
+    "with_cache": 0.137977785
+   },
+   "per_month_usd_3000_a_day": {
+    "without_cache": 41.46800625,
+    "with_cache": 12.418000649999998
+   },
+   "saving_pct": 70.0540205016488
+  }
+ }
+}

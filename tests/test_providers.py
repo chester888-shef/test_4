@@ -10,6 +10,7 @@ import pytest
 
 from app.providers.base import (
     BadRequestError,
+    InvalidOutputError,
     ContextOverflowError,
     LLMRequest,
     Message,
@@ -66,6 +67,7 @@ async def test_openai_compat_missing_cached_tokens_is_none_not_zero():
         (503, {"error": {"message": "overloaded"}}, {}, ProviderUnavailableError),
         (400, {"error": {"message": "Please reduce the length: context_length_exceeded"}}, {}, ContextOverflowError),
         (400, {"error": {"message": "invalid model"}}, {}, BadRequestError),
+        (400, {"error": {"message": "Failed to generate JSON", "code": "json_validate_failed"}}, {}, InvalidOutputError),
     ],
 )
 async def test_openai_compat_error_mapping(status, body, headers, expected):
@@ -114,3 +116,10 @@ async def test_logging_provider_records_success_and_error():
     assert [r.status for r in sink.records] == ["ok", "error"]
     assert sink.records[0].operation == "test" and sink.records[0].request_id == "q1"
     assert sink.records[1].error_type == "RateLimitError"
+
+
+def test_gpt_oss_counter_adds_the_measured_template_overhead():
+    from app.tokens import GPT_OSS_FIXED, HARMONY_PER_MESSAGE, chars_div_4, gpt_oss_tokens
+    req = LLMRequest(messages=[Message("user", "hello")], system="be brief")
+    assert gpt_oss_tokens(req) == GPT_OSS_FIXED + 2 * HARMONY_PER_MESSAGE + 2 + 1  # "be brief" = 2, "hello" = 1
+    assert chars_div_4(req) == (8 + 5) // 4

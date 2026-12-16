@@ -4,7 +4,7 @@
 
 ## 0. Інфраструктура
 - [x] `docker compose up` піднімає сервіс + PostgreSQL. **AC:** `/health` = 200 на чистій машині. *(перевірено 2026-12-14: /health 200, міграція 001 застосована)*
-- [ ] Ключі лише в `.env` (у `.gitignore`), є `.env.example`. **AC:** `git grep` не знаходить ключів.
+- [x] *(перевірено 2026-12-16: ключів із `.env` немає ні у файлах, ні в історії git; `.env` не відстежується)* Ключі лише в `.env` (у `.gitignore`), є `.env.example`. **AC:** `git grep` не знаходить ключів.
 - [x] ≥2 безкоштовні провайдери за єдиним інтерфейсом. **AC:** той самий виклик працює з обома через `PROVIDER=`. *(адаптери + unit-тести; реальні виклики: Groq і Gemini у пробі квот, Gemini — генерація політик)*
 - [x] Ліміти безкоштовних тарифів задокументовані з датою. *(D-005, `runs/probe_*.json`, 2026-12-14)*
 
@@ -21,7 +21,7 @@
 - [x] PII: email, телефон, IBAN, картка (Luhn), адреса — `app/guardrails/pii.py` (regex-v4, також імена), test: micro P 0.951 / R 1.000, витоків 0 (D-014).
 - [x] PII: ≥2 підходи порівняні — precision/recall + latency. *(dev: правила, LLM, обидва разом; `scripts/compare_pii.py`, D-023)*
 - [x] Reversible redaction: плейсхолдери відновлюються в чернетці там, де це дозволено. **AC:** тест (`tests/test_pii.py`).
-- [~] Injection: ≥2 підходи; виміри на adversarial **і** на чистих (FPR). *(dev: правила, gpt-oss-20b і каскад виміряні; лишився фінальний прогін на test; D-012)*
+- [x] Injection: ≥2 підходи; виміри на adversarial **і** на чистих (FPR). *(правила, gpt-oss-20b, каскад; dev і test; D-012)*
 - [x] Валідація: мова, розмір, кодування, обрізання HTML і цитат. *(`app/guardrails/input.py`, `tests/test_input.py`; мова 180/180 — правила писались з видимим датасетом, D-010)*
 - [x] Політика реакції на атаку обґрунтована в `DECISIONS.md`. *(D-011, `route()` + тести)*
 
@@ -30,23 +30,23 @@
 - [x] Accuracy, macro-F1, confusion matrix; exact match, field-level F1. *(`evals/metrics.py`, `evals/score.py`, `tests/test_evals.py`)*
 - [x] *(`evals/judge.py`, judge-v3, gpt-oss-120b)* LLM-as-judge (інша модель, ніж генератор) з рубрикою: політики, повнота, тон, вигадані обіцянки, мова.
 - [x] *(3 ітерації рубрики, dev і test; узгодженість низька, висновок у D-025)* Калібрування: 30 ручних оцінок vs judge (kappa/кореляція), ітерації рубрики.
-- [ ] Position bias і verbosity bias виміряні.
+- [x] *(D-030)* Position bias і verbosity bias виміряні.
 - [x] *(`app/guardrails/grounding.py`, `tests/test_grounding.py`; D-021)* Детермінований grounding check (суми/знижки/строки ∉ політики).
 - [x] *(`app/guardrails/output.py`, `tests/test_draft.py`)* Output guardrails: PII інших клієнтів, системний промпт, токсичність + дія при провалі.
 - [x] Eval однією командою → HTML/Markdown-звіт. *(`python -m evals.run`; D-019)*
 - [x] *(`evals/gate.py` написав користувач; `tests/test_evals.py::test_gate_simulated_regression_fails_the_run`; workflow на GitHub ще не запускали)* Regression gate: CI падає при падінні macro-F1 > 3 пп від baseline. **AC:** тест, що симулює падіння.
 
 ## D. Контекстне вікно (20 б.)
-- [ ] Точний підрахунок токенів для кожної моделі, звірений з `usage`; похибка «символи/4».
-- [ ] Bedrock `CountTokens` на моку + опис відмінностей від реального.
-- [ ] Token budget за секціями, конфігурований під модель; перевірено на 8k; враховано TPM.
-- [ ] Стратегія 1: ковзне вікно N.
-- [ ] Стратегія 2: дедуплікація цитат + rolling summary.
-- [ ] Стратегія 3: embedding retrieval (історія + політики).
-- [ ] Порівняння: якість, токени, latency, вартість; приклад провалу для кожної.
-- [ ] Prompt caching: ≥20 запитів, стабільний vs зламаний префікс (або чесне «не повертає»).
-- [ ] Bedrock `cachePoint` + розрахунок економії за публічними цінами.
-- [ ] Lost-in-the-middle: початок / середина / кінець.
+- [x] *(`app/tokens.py`, `scripts/token_check.py`; D-027)* Точний підрахунок токенів для кожної моделі, звірений з `usage`; похибка «символи/4».
+- [x] *(`BedrockProvider.count_tokens`, емулятор, тест)* Bedrock `CountTokens` на моку + опис відмінностей від реального.
+- [x] *(D-028)* Token budget за секціями, конфігурований під модель; перевірено на 8k; враховано TPM.
+- [x] *(D-028)* Стратегія 1: ковзне вікно N.
+- [x] *(D-028)* Стратегія 2: дедуплікація цитат + rolling summary.
+- [x] *(D-028)* Стратегія 3: embedding retrieval (історія + політики).
+- [x] *(D-028)* Порівняння: якість, токени, latency, вартість; приклад провалу для кожної.
+- [x] *(D-029)* Prompt caching: ≥20 запитів, стабільний vs зламаний префікс (або чесне «не повертає»).
+- [x] *(D-029)* Bedrock `cachePoint` + розрахунок економії за публічними цінами.
+- [x] *(D-029)* Lost-in-the-middle: початок / середина / кінець.
 - [x] База політик ~80 сторінок. *(42 секції, ~43k слів ≈ 86 стор.; `tests/test_policies.py` перевіряє, що чисел поза facts.json немає)*
 
 ## E. Bedrock, self-hosted, роутинг (15 б.)
