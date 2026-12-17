@@ -30,7 +30,6 @@ from evals.score import FIELDS, LABELS, score
 from scripts.pacing import Paced, QuotaExhausted
 
 DATA, RUNS, HERE = Path("datasets"), Path("runs"), Path("evals")
-# The evaluated models are fixed here, not in .env: a result must not depend on someone's local settings.
 MODELS = {"gemini": ("gemini_model", "gemini-3.5-flash-lite", 4.2), "groq": ("groq_model", "openai/gpt-oss-20b", 2.1)}
 
 
@@ -85,7 +84,6 @@ async def predict(split: str, provider) -> list[dict]:
             raise Incomplete(f"{t['id']} ({i}/{len(tickets)}): {type(e).__name__} {e}") from e
         last = r.attempts[-1]
         if r.status == "fallback" and last.outcome != "invalid":
-            # the provider failed, the model said nothing: scoring it would measure our setup, not the model
             raise Incomplete(f"{t['id']} ({i}/{len(tickets)}): {last.outcome}: {last.detail}")
         rows.append({"id": t["id"], "kind": kinds[t["id"]], "gold": {k: gold[t["id"]][k] for k in (*LABELS, "fields")},
                      "pred": asdict(r)})

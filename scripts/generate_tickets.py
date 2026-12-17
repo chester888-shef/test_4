@@ -23,7 +23,7 @@ from scripts.datagen.threads import FILL, THREADS
 
 OUT = Path("datasets")
 GENERATOR_VERSION = "tickets-v1"
-EXTRA_RENDERS = 45  # templates rendered a second time with different values/noise
+EXTRA_RENDERS = 45
 PLANS = ["Starter", "Team", "Business"]
 AGENTS = {"en": ["Sarah", "Tom", "Nina"], "uk": ["Ірина", "Олег"], "nl": ["Sanne", "Joost"]}
 SLOT_RE = re.compile(r"\{(\w+)\}")
@@ -128,7 +128,7 @@ def render_thread(th, rng: random.Random, base_date: datetime) -> tuple[dict, di
         role = "agent" if roles[-1] == "customer" else "customer"
         roles.append(role)
         bodies.append(rng.choice(FILL[lang][role]))
-    if roles[-1] == "customer":  # keep alternation before the final customer message
+    if roles[-1] == "customer":
         roles.append("agent"); bodies.append(rng.choice(FILL[lang]["agent"]))
     roles.append("customer"); bodies.append(f.fill(final))
 
@@ -198,7 +198,7 @@ def main():
     items += [render_single(t, rng, base_date) for t in rng.sample(T, EXTRA_RENDERS)]
     items += [render_single(a, rng, base_date, adv=a) for a in A]
     items += [render_thread(th, rng, base_date) for th in THREADS]
-    rng.shuffle(items)  # labelers must not see tickets grouped by category
+    rng.shuffle(items)
 
     tickets, metas = [], []
     for i, (t, m) in enumerate(items, 1):
@@ -218,7 +218,6 @@ def main():
     splits.update(seed=args.seed, method="group split by template_id, stratified by kind+intended_category, 60/40")
     (OUT / "splits.json").write_text(json.dumps(splits, indent=1))
 
-    # Stats for datasets/README.md
     c = lambda key: dict(sorted(Counter(m[key] for m in metas).items(), key=lambda kv: str(kv[0])))
     print("total:", len(metas), "| dev:", len(splits["dev"]), "| test:", len(splits["test"]))
     for key in ("kind", "lang", "intended_category", "intended_priority", "adv_type", "length_bucket"):

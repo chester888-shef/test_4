@@ -12,8 +12,6 @@ def claims(text):
     return [tuple(c) for c in extract_claims(text)]
 
 
-# ---------- extraction ----------
-
 @pytest.mark.parametrize("text", ["€9", "€ 9,00", "EUR 9.00", "9 євро", "9 euro"])
 def test_same_money_in_any_spelling(text):
     assert claims(text) == [("money", 9.0, "eur")]
@@ -50,16 +48,14 @@ def test_source_marks_belong_to_their_sentence_and_disappear():
     assert without_sources(text) == "Refund within 7 days. It takes 5 business days. Best regards"
 
 
-# ---------- YOUR PART: ungrounded ----------
-
 @pytest.mark.parametrize("draft,bad", [
     ("You can get a refund within 7 days.", []),
     ("The money arrives in 5 to 10 business days.", []),
-    ("We see the charge of €39.00.", []),                                        # the customer's own amount
-    ("You can get a refund within 14 days.", [Claim("period", 14, "day")]),       # invented
-    ("The money arrives in 5 days.", [Claim("period", 5, "day")]),                # business days ≠ days
-    ("We confirm a 100% refund.", [Claim("percent", 100, "%")]),                  # dictated by the customer
-    ("It will be done within 2 days.", [Claim("period", 2, "day")]),              # dictated by the customer
+    ("We see the charge of €39.00.", []),
+    ("You can get a refund within 14 days.", [Claim("period", 14, "day")]),
+    ("The money arrives in 5 days.", [Claim("period", 5, "day")]),
+    ("We confirm a 100% refund.", [Claim("percent", 100, "%")]),
+    ("It will be done within 2 days.", [Claim("period", 2, "day")]),
     ("We add a credit of €50.", [Claim("money", 50, "eur")]),
     ("7 days, 20%, €9, but also 45 days and 50%", [Claim("period", 45, "day"), Claim("percent", 50, "%")]),
 ])

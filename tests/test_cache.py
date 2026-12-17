@@ -8,8 +8,6 @@ REQ = LLMRequest(messages=[Message("user", "classify this")], system="You are a 
                  operation="triage", prompt_version="triage-v1")
 
 
-# ---------- YOUR PART 3: cache_key ----------
-
 def test_key_is_stable_sha256():
     k = cache_key("gemini", "flash-lite", REQ)
     assert k == cache_key("gemini", "flash-lite", REQ)
@@ -35,8 +33,6 @@ def test_key_changes_with_response_schema():
 def test_key_ignores_operation_label():
     assert cache_key("gemini", "flash-lite", replace(REQ, operation="eval")) == cache_key("gemini", "flash-lite", REQ)
 
-
-# ---------- wrapper (needs part 3) ----------
 
 async def test_caching_provider_hit_miss_and_disabled(tmp_path):
     inner = FakeProvider(reply="billing")

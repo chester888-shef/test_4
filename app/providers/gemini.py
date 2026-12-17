@@ -54,7 +54,7 @@ class GeminiProvider:
             resp = await self._client.aio.models.generate_content(model=self.model, **self._params(request))
         except errors.APIError as e:
             raise _map_error(e) from e
-        except httpx.TimeoutException as e:  # the SDK lets transport errors through as httpx exceptions
+        except httpx.TimeoutException as e:
             raise ProviderTimeoutError(str(e) or type(e).__name__) from e
         except httpx.TransportError as e:
             raise ProviderUnavailableError(str(e) or type(e).__name__) from e
@@ -82,7 +82,6 @@ class GeminiProvider:
 
     def _response(self, text: str, resp, finish: str | None, started: float) -> LLMResponse:
         um = resp.usage_metadata
-        # thinking tokens are reported separately but are generated (and billed) as output
         out, thoughts = getattr(um, "candidates_token_count", None), getattr(um, "thoughts_token_count", None)
         return LLMResponse(
             text=text,
@@ -114,6 +113,6 @@ def _map_error(e: errors.APIError) -> ProviderError:
         return ProviderUnavailableError(msg)
     if code == 400 and "token" in msg.lower() and ("exceed" in msg.lower() or "limit" in msg.lower()):
         return ContextOverflowError(msg)
-    if code in (400, 404):  # 404 = unknown/retired model: retrying will not help
+    if code in (400, 404):
         return BadRequestError(msg)
     return ProviderError(msg)

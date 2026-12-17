@@ -15,7 +15,5 @@ def test_cache_makes_only_drafts_cheaper():
 
 
 def test_break_even_counts_more_servers_for_more_tickets():
-    # one server: $300 a month for 1000 tickets a day = $0.01 a ticket. The API costs less per ticket: never
     assert first_cheaper(300, 1000, 0.009, 0) is None
-    # the API costs $0.02 a ticket = $600 a month at 1000 a day: two servers are paid off at once
     assert first_cheaper(300, 1000, 0.02, 0) == 1000

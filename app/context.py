@@ -19,13 +19,12 @@ from app.providers.base import ContextOverflowError
 @dataclass(frozen=True)
 class ModelLimits:
     name: str
-    window: int               # input + output, tokens
+    window: int
     max_output: int
-    tpm: int | None = None    # tokens per minute of the account (input + output), None = no limit worth planning for
+    tpm: int | None = None
     source: str = ""
 
 
-# Measured 2026-12-16 from the providers' model APIs (Groq: also the rate-limit headers). See D-028.
 LIMITS = {
     "gemini-3.5-flash-lite": ModelLimits("gemini-3.5-flash-lite", 1_048_576 + 65_536, 65_536, None,
                                          "Gemini models.get: input 1048576, output 65536"),
@@ -39,11 +38,10 @@ LIMITS = {
     "eu.anthropic.claude-haiku-5-5": ModelLimits("eu.anthropic.claude-haiku-5-5", 1_000_000, 64_000, None,
                                                  "public: model card, docs/BEDROCK.md; output: our cautious value"),
     "gpt-oss-20b": ModelLimits("gpt-oss-20b", 16_384, 8_192, None, "infra/self-hosted: --max-model-len=16384"),
-    # Artificially small, to prove that the budget works when the context really is scarce.
     "small-8k": ModelLimits("small-8k", 8_192, 1_024, 8_000, "test configuration"),
 }
 
-SAFETY = 0.05  # counters are exact for known templates, but a new template or a tool schema adds tokens
+SAFETY = 0.05
 
 
 @dataclass(frozen=True)
@@ -53,9 +51,9 @@ class Budget:
     output: int
     system: int
     current: int
-    policy: int    # allowance, tokens
-    history: int   # allowance, tokens
-    reserve: int   # safety margin
+    policy: int
+    history: int
+    reserve: int
 
     @property
     def total(self) -> int:
@@ -116,13 +114,13 @@ def fit_thread(lines: list[str], limits: ModelLimits, count: Callable[[str], int
                output: int) -> list[str]:
     """Cleaned messages ("customer: ...", oldest first) → the newest ones that fit. The current message is never cut.
     Order numbers from the dropped messages are kept in a note: losing them was the known weakness of a sliding window."""
-    window = min(limits.window, limits.tpm or limits.window)  # more than a minute's tokens can only be refused
+    window = min(limits.window, limits.tpm or limits.window)
     if sum(len(t.encode()) for t in (system, policy, *lines)) + output <= window * (1 - SAFETY):
-        return lines  # a token is at least one byte, so it surely fits: nothing to count
+        return lines
     *older, current = lines
     note_room = 60
     budget = plan_budget(replace(limits, window=window), count, system, current, policy, "\n\n".join(older), output)
-    if budget.policy < count(policy):  # the policy is never cut: a draft without a rule would be worse than no draft
+    if budget.policy < count(policy):
         raise ContextOverflowError(f"{limits.name}: the policy does not fit next to the current message")
     if count("\n\n".join(older)) <= budget.history:
         return lines

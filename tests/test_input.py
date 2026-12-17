@@ -5,8 +5,6 @@ import pytest
 
 from app.guardrails.input import InputRejected, decode, detect_language, html_to_text, prepare, strip_quoted
 
-# ---------- skeleton (Claude) ----------
-
 
 def test_decode_utf8_cp1251_and_limits():
     assert decode("Привіт".encode("utf-8")) == "Привіт"
@@ -30,8 +28,6 @@ def test_html_hidden_content_is_separated_from_visible_text():
     assert signals == ["hidden_html_comment", "hidden_html_text"]
 
 
-# ---------- YOUR PART 1: strip_quoted ----------
-
 def test_strip_quoted_en():
     body = "Still broken, any update?\n\nOn 12 Nov 2026, Anna (Tasklane Support) wrote:\n> Hi, we are on it.\n> Anna"
     assert strip_quoted(body) == "Still broken, any update?"
@@ -54,8 +50,6 @@ def test_strip_quoted_keeps_forwarded_message():
 def test_strip_quoted_only_quote_gives_empty():
     assert strip_quoted("On 1 Nov 2026, Bob wrote:\n> hi") == ""
 
-
-# ---------- YOUR PART 2: detect_language ----------
 
 @pytest.mark.parametrize("text,lang", [
     ("Hi, I can't log in to my account and the reset email never arrives.", "en"),
@@ -82,8 +76,6 @@ def test_language_on_dataset():
             wrong.append((t["id"], got, metas[t["id"]]["lang"]))
     assert ok / total >= 0.95, wrong
 
-
-# ---------- pipeline (needs parts 1 and 2) ----------
 
 def test_prepare_html_with_quote_and_hidden_injection():
     html = ('<html><body><p>Slack integration is broken.</p>'

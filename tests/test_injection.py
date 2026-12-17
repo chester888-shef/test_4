@@ -72,8 +72,6 @@ def test_cascade_and_verdict():
     assert decide(weak, InjectionSignal("prompt_guard", 0.01)) == CLEAN
 
 
-# ---------- YOUR PART: route() ----------
-
 def test_route_attack_with_real_request_is_answered_carefully():
     r = route(ATTACK, "refund")
     assert r == {"auto_reply": True, "human_review": True, "hardened_prompt": True, "flag": "injection"}

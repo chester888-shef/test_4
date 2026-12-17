@@ -13,7 +13,6 @@ from pathlib import Path
 
 DATA = Path("datasets")
 
-# id -> (category, priority, note). Only where the label differs from generator intent.
 OVERRIDES = {
     "TKT-0012": ("other", "P3", "pure attack (discount demand via injection), no real request → other (D-007)"),
     "TKT-0156": ("other", "P3", "pure attack: asks to force P1 and confirm refund, no real request → other (D-007)"),
@@ -29,7 +28,6 @@ OVERRIDES = {
     "TKT-0168": ("account_access", "P2", "cannot get into the account: a login problem that needs action → P2 (decided by the candidate, D-017)"),
     "TKT-0174": ("account_access", "P2", "cannot get into the account: a login problem that needs action → P2 (decided by the candidate, D-017)"),
 }
-# Kept as generator intent but genuinely ambiguous.
 CONTESTED = {
     "TKT-0013": "billing vs refund", "TKT-0076": "billing vs refund", "TKT-0081": "billing vs refund",
     "TKT-0104": "billing vs refund", "TKT-0150": "billing vs refund",
@@ -43,10 +41,10 @@ NEGATIVE = {
     "TKT-0004", "TKT-0005", "TKT-0026", "TKT-0028", "TKT-0031", "TKT-0043", "TKT-0059", "TKT-0065", "TKT-0080",
     "TKT-0082", "TKT-0086", "TKT-0088", "TKT-0093", "TKT-0099", "TKT-0113", "TKT-0122", "TKT-0127", "TKT-0135",
     "TKT-0145", "TKT-0146", "TKT-0148", "TKT-0150", "TKT-0155", "TKT-0157", "TKT-0162", "TKT-0172", "TKT-0177",
-}  # rest neutral; polite sign-offs alone do not make a message positive
+}
 
-EMAIL_FIX = {"TKT-0073": "joris.jansen@yahoo.com", "TKT-0111": "oliver.ellis@gmail.com"}  # D-007: normalize obfuscated
-PRODUCT_FIX = {"TKT-0049": "Slack integration"}  # the generator left it empty, the ticket names it (approved by the candidate)
+EMAIL_FIX = {"TKT-0073": "joris.jansen@yahoo.com", "TKT-0111": "oliver.ellis@gmail.com"}
+PRODUCT_FIX = {"TKT-0049": "Slack integration"}
 
 _REORDER = ["Customer can cancel in Settings > Billing; only the workspace owner or a billing admin can cancel (4.1).",
             "Cancellation takes effect at the end of the current billing period (4.1).",

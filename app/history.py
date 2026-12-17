@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Msg:
-    role: str   # customer | agent
+    role: str
     text: str
 
 
@@ -19,13 +19,13 @@ def render(messages: list[Msg]) -> str:
 def sliding_window(messages: list[Msg], allowance: int, count: Callable[[str], int]) -> list[Msg]:
     kept = []
     used = 0
-    for m in reversed(messages):           
+    for m in reversed(messages):
         cost = count(f"{m.role}: {m.text}")
-        if used + cost > allowance:                             
-            break                           
+        if used + cost > allowance:
+            break
         kept.append(m)
         used += cost
-    kept.reverse()                         
+    kept.reverse()
     return kept
 
 
@@ -57,7 +57,7 @@ async def rolling_summary(messages: list[Msg], allowance: int, count: Callable[[
         return render(messages), {"summary_calls": 0, "kept": len(messages), "summarized": 0}
     recent = sliding_window(messages, allowance // 2, count)
     older = messages[:len(messages) - len(recent)]
-    words = max(30, int(allowance / 2 / 1.6))  # ~1.6 tokens per English word, measured on our policy text
+    words = max(30, int(allowance / 2 / 1.6))
     summary, calls = "", 0
     for i in range(0, len(older), batch):
         summary = await summarize(summary, render(older[i:i + batch]), words)
@@ -65,8 +65,6 @@ async def rolling_summary(messages: list[Msg], allowance: int, count: Callable[[
     text = f"Summary of the earlier conversation: {summary}\n\n{render(recent)}"
     return text, {"summary_calls": calls, "kept": len(recent), "summarized": len(older)}
 
-
-# ---------- strategy 3: retrieval of the relevant pieces (history + policy) ----------
 
 def cosine(a: list[float], b: list[float]) -> float:
     dot = sum(x * y for x, y in zip(a, b))
@@ -76,8 +74,8 @@ def cosine(a: list[float], b: list[float]) -> float:
 
 @dataclass(frozen=True)
 class Chunk:
-    source: str   # history | policy
-    order: int    # position in the thread, or in the handbook
+    source: str
+    order: int
     title: str
     text: str
 

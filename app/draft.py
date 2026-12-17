@@ -24,8 +24,8 @@ from app.guardrails.pii import restore
 from app.providers.base import LLMProvider, LLMRequest, LLMResponse, Message, ProviderError, StreamInterruptedError
 from app.triage import SafeTicket, TriageResult, triage_safe
 
-PROMPT_VERSION = "draft-v3"  # v2: no actions reported as done; v3: dates of the messages (D-026)
-MAX_VERSIONS = 2  # the first text + one rewrite
+PROMPT_VERSION = "draft-v3"
+MAX_VERSIONS = 2
 LANGUAGES = {"en": "English", "uk": "Ukrainian", "nl": "Dutch"}
 
 INSTRUCTIONS = """You write reply drafts for the support team of Tasklane. A support agent reads your draft before it is \
@@ -77,7 +77,7 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
         yield {"type": "no_draft", "reason": tri.action["flag"]}
         return
 
-    system = f"{instructions}\n\nPOLICY\n\n{policy.text}"  # the same for every ticket, so providers can cache it
+    system = f"{instructions}\n\nPOLICY\n\n{policy.text}"
     task = {"reply_language": LANGUAGES.get(ticket.language, "English"), "category": tri.category,
             "message_dates": ticket.dates or "unknown", "ticket": ticket.source.text}
     if tri.action["hardened_prompt"]:
@@ -86,8 +86,6 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
     show = lambda part: restore(without_sources(part), ticket.source).text
     checker = DraftChecker(ticket.source.text, set(ticket.source.mapping), policy, instructions, ticket.language)
 
-    # a model that has just hung on the classification goes last: a second timeout would eat the rest of the deadline,
-    # and the fallback would never get its turn
     hung = {(a.provider, a.model) for a in tri.attempts if a.outcome == "ProviderTimeoutError"}
     providers = sorted(providers, key=lambda p: (p.name, p.model) in hung)
 
@@ -105,9 +103,7 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
                         continue
                     text += item
                     if problems:
-                        continue  # nothing more is shown; read to the end so that the call is logged with its tokens
-                    # sentence by sentence, also when a big piece brings several: the verdict must depend on the text
-                    # only, not on how the network cut it (a stored answer arrives in one piece)
+                        continue
                     for end in _sentence_ends(text, sent):
                         problems = checker.check(text[:end])
                         if problems:
@@ -120,9 +116,9 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
                     yield {"type": "restart", "reason": problems}
                     shown = False
                 if isinstance(e, StreamInterruptedError) and not interrupted:
-                    interrupted = True  # a broken connection is usually an accident: the same provider gets one more try
+                    interrupted = True
                     continue
-                break  # next provider
+                break
             problems = problems or checker.check(text)
             if final.truncated or not text.strip():
                 problems = problems or ["the reply is not finished"]

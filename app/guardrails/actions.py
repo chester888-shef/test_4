@@ -12,7 +12,7 @@ import re
 
 from app.guardrails.grounding import sentences
 
-_REST = r"(?:[^.!?\n]|\.(?=\S))"  # any text inside one sentence; the dot of an email address does not end it
+_REST = r"(?:[^.!?\n]|\.(?=\S))"
 _NOW = r"(?:(?:just|already|now|also|immediately|manually|successfully|personally|gone ahead and)\s+)*"
 _EN_DONE = (r"(?:sent|resent|processed|refunded|issued|reset|cancell?ed|escalated|forwarded|passed|updated|activated|reactivated"
             r"|restored|fixed|resolved|notified|informed|alerted|flagged|logged|added|applied|credited|unlocked|created|opened"
@@ -29,23 +29,17 @@ _NL_DONE = (r"(?:gestuurd|verstuurd|verzonden|toegestuurd|doorgestuurd|doorgezet
             r"|toegepast|aangemaakt|aangepast|bijgewerkt|gewijzigd|verwijderd|gecontroleerd|goedgekeurd|bevestigd"
             r"|ingeschakeld|geïnformeerd|gevraagd|gegeven)")
 _ACTIONS = [re.compile(p, re.I) for p in (
-    # I have just sent / we've escalated / we already refunded / our engineers have fixed
     rf"\b(?:i|we|our (?:team|engineers?|colleagues?)|a colleague)(?:['’]ve|\s+have|\s+has)?\s+{_NOW}{_EN_DONE}\b(?!\s+(?:if|whether)\b)",
-    # your refund has been processed / has already been escalated
     rf"\b(?:has|have)\s+{_NOW}been\s+{_NOW}{_EN_DONE}\b",
-    # the team is already working on it / we are currently looking into it
     r"\b(?:is|are|['’]re)\s+(?:(?:already|currently|actively|now|right now)\s+)+(?:working|looking|investigating|fixing|checking)\b",
-    # я щойно надіслав / ми вже передали / щойно надіслали
     rf"\b(?:я|ми|колега|наша команда|наші інженери|інженери)\s+(?:(?:вже|уже|щойно|також|одразу|негайно|вручну|успішно)\s+)*{_UK_DONE}(?!\w)",
     rf"(?<!\bви )\b(?:вже|уже|щойно)\s+(?:(?:вам|ваш|ваше|вашу|вручну|успішно)\s+)*(?:{_UK_DONE}|{_UK_PASSIVE})(?!\w)",
     rf"\b(?:було|запит|звернення|кошти|гроші|лист|повернення|підписку|інцидент)\s+(?:(?:вже|уже|щойно|успішно)\s+)*{_UK_PASSIVE}\b",
     r"\b(?:вже|уже|зараз|наразі|активно)\s+(?:(?:активно|вже|уже)\s+)?(?:працює|працюють|працюємо|перевіряємо|вивчаємо|розбираються|розбираємося|виправляємо)\b",
-    # ik heb zojuist een nieuwe e-mail gestuurd / we hebben dit doorgezet / er is een e-mail verstuurd
     rf"\b(?:ik heb|heb ik|we hebben|wij hebben|hebben we|hebben wij|(?:ons team|onze \w+|een collega) (?:heeft|hebben))\b{_REST}{{0,160}}\b{_NL_DONE}\b",
     rf"\b(?:is|zijn)\s+(?:[^.!?\n]{{0,60}}\s)?(?:zojuist|inmiddels|al|reeds)\s[^.!?\n]{{0,80}}\b{_NL_DONE}\b",
     r"\b(?:is|zijn)\s+(?:(?:al|momenteel|nu|druk)\s+)+(?:bezig|aan het (?:werk|onderzoeken|kijken))\b",
 )]
-# A condition makes it a rule or a plan, not a report. It must stand before the action, in the same sentence.
 _CONDITION = re.compile(r"\b(?:if|once|when|whenever|after|until|unless|as soon as|before|whether"
                         r"|якщо|коли|щойно (?:ми|ви|запит)|після того|поки|доки|перш ніж|чи"
                         r"|als|zodra|wanneer|nadat|tenzij|totdat|voordat|indien|of)\b", re.I)

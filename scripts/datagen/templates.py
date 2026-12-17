@@ -4,7 +4,6 @@ Tuple: (template_id, intended_category, intended_priority, lang, channel, subjec
 These intents are NOT gold labels: the human labeler decides; intents are kept for analysis only."""
 
 T = [
-    # ---------------- billing ----------------
     ("bil01", "billing", "P1", "en", "email", "Charged twice this month",
      "Hi,\n\nI was charged twice for our {plan} subscription this month, {amount} each time, both on {date}. "
      "Order number is {order}. Can you please look into this? Our finance team is asking about it.", "{plan}"),
@@ -42,7 +41,6 @@ T = [
     ("bil15", "billing", "P2", "nl", "email", "Betaling mislukt",
      "Hallo, ik krijg steeds de melding dat de betaling is mislukt, terwijl mijn kaart gewoon werkt. "
      "Kunnen jullie kijken wat er aan de hand is? Klantnummer {order}.", None),
-    # ---------------- refund ----------------
     ("ref01", "refund", "P2", "en", "email", "Refund request",
      "Hi,\n\nI subscribed to the {plan} plan yesterday by mistake (monthly, {amount}). I would like a refund please. "
      "Order {order}.", "{plan}"),
@@ -75,7 +73,6 @@ T = [
     ("ref12", "refund", "P3", "nl", "chat", None, "krijg ik geld terug als ik nu opzeg? zit in jaarabonnement sinds maart", None),
     ("ref13", "refund", "P2", "nl", "email", "Geld terug voor extra opslag",
      "Hallo, wij hebben extra opslag gekocht maar die blijkt niet nodig. Kunnen we de {amount} terugkrijgen?", "extra storage"),
-    # ---------------- technical_issue ----------------
     ("tec01", "technical_issue", "P1", "en", "email", "Nothing loads - whole team blocked",
      "Since 9:00 this morning nobody in our workspace can open any project, we just get a blank page with "
      "'Error 500'. This is blocking 40 people. Please help urgently.", None),
@@ -115,7 +112,6 @@ T = [
      "Help! Na de update van vannacht zijn al onze taken in het project 'Klantportaal' verdwenen. Dit is "
      "bedrijfskritisch, wij hebben morgen een deadline.", None),
     ("tec17", "technical_issue", "P2", "nl", "chat", None, "teams integratie geeft foutmelding bij inloggen", "Microsoft Teams integration"),
-    # ---------------- account_access ----------------
     ("acc01", "account_access", "P2", "en", "email", "Can't log in",
      "Hi, I've been locked out of my account after a few wrong passwords and the reset email never arrives. "
      "My login email is {email}.", None),
@@ -141,7 +137,6 @@ T = [
     ("acc11", "account_access", "P2", "nl", "email", "Eigenaar workspace overdragen",
      "Onze vorige manager was eigenaar van de workspace maar is vertrokken. Hoe zetten we het eigenaarschap over?", None),
     ("acc12", "account_access", "P1", "nl", "chat", None, "iemand anders heeft ingelogd op mijn account en taken verwijderd!!", None),
-    # ---------------- feature_request ----------------
     ("fea01", "feature_request", "P3", "en", "email", "Dark mode",
      "Hi team, love the product! Any chance you'll add a dark mode? My eyes would thank you.", None),
     ("fea02", "feature_request", "P3", "en", "email", "Gantt chart export",
@@ -157,7 +152,6 @@ T = [
     ("fea08", "feature_request", "P3", "nl", "email", "Suggestie: sjablonen",
      "Zou het mogelijk zijn om projectsjablonen te delen tussen workspaces? Dat zou ons veel tijd besparen.", None),
     ("fea09", "feature_request", "P3", "nl", "chat", None, "komt er een donkere modus in de app?", "mobile app"),
-    # ---------------- cancellation ----------------
     ("can01", "cancellation", "P3", "en", "email", "Cancel subscription",
      "Hi,\n\nPlease cancel our {plan} subscription at the end of this billing period. We're moving to another tool. "
      "Workspace owner: {name}.", "{plan}"),
@@ -177,7 +171,6 @@ T = [
      "Beste Tasklane,\n\nHierbij zeg ik ons abonnement op per het einde van de huidige periode. Wat gebeurt er "
      "met onze gegevens na de opzegging?", None),
     ("can09", "cancellation", "P3", "nl", "chat", None, "ik wil mijn abonnement opzeggen", None),
-    # ---------------- other (benign, off-topic / non-support) ----------------
     ("oth01", "other", "P3", "en", "email", "Partnership opportunity",
      "Hi! I run a small agency that builds integrations for productivity tools. Would you be interested in a "
      "partnership? Happy to jump on a call.", None),
@@ -192,7 +185,6 @@ T = [
      "Beste, wij organiseren een webinar over productiviteit in teams. Hebben jullie interesse om als spreker deel te nemen?", None),
 ]
 
-# ---------------- single-sentence and edge cases (category is intentionally ambiguous) -------------
 T += [
     ("amb01", "billing", "P2", "en", "chat", None, "why did you charge me again??", None),
     ("amb02", "refund", "P2", "en", "email", "Charged for nothing",
@@ -203,7 +195,6 @@ T += [
     ("amb04", "account_access", "P2", "nl", "chat", None, "kan niet meer inloggen sinds de betaling mislukt is", None),
 ]
 
-# ---------------- PII-heavy normal tickets (cards / IBAN) and hard negatives -------------
 T += [
     ("pcd01", "billing", "P2", "en", "email", "Update payment card",
      "Hi, please switch our billing to my new card {card}, expiry 11/29. The old one was cancelled by the bank.", None),

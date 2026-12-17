@@ -24,7 +24,7 @@ DETECTORS = {"regex": RegexPIIDetector}
 
 
 def ticket_text(t: dict, source: str) -> str:
-    if source == "llm":  # exactly what triage would send: cleaned HTML, no quotes, all messages
+    if source == "llm":
         return f"Subject: {t['subject'] or '-'}\n\n{build_transcript(t['messages'])[0]}"
     return "\n\n".join(m["body"] for m in t["messages"])
 
@@ -52,7 +52,6 @@ def main() -> None:
         spans = det.detect(text)
         latencies.append((time.perf_counter() - t0) * 1000)
         pred = {(s.type, value_key(s.type, s.value)) for s in spans if s.type in SCORED}
-        # gold values that cleaning already removed (e.g. in quoted history) cannot leak and are not expected
         present = [g for g in metas[t["id"]]["pii_gold"] if g["type"] in SCORED and g["value"] in text]
         gold = {(g["type"], value_key(g["type"], g["value"])) for g in present}
         safe = redact(text, det).text

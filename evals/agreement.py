@@ -6,19 +6,19 @@ from collections.abc import Callable
 def cohen_kappa(a: list[int], b: list[int]) -> float:
     n = len(a)
     same = 0
-    for x, y in zip(a, b):       
+    for x, y in zip(a, b):
         if x == y:
             same += 1
     po = same / n
 
     pe = 0
-    for m in set(a + b):         
-        pe += (a.count(m) / n) * (b.count(m) / n)  
+    for m in set(a + b):
+        pe += (a.count(m) / n) * (b.count(m) / n)
 
-    if pe == 1:                  
+    if pe == 1:
         return 1.0
     kappa = (po - pe) / (1 - pe)
-    return kappa              
+    return kappa
 
 
 def weighted_kappa(a: list[int], b: list[int]) -> float:

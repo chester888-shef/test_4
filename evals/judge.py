@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict
 from app.providers.base import LLMProvider, LLMRequest, Message
 from app.structured import generate_structured
 
-PROMPT_VERSION = "judge-v3"  # history of versions and their agreement with the human: D-025
+PROMPT_VERSION = "judge-v3"
 CRITERIA = ("policy", "complete", "promises", "tone")
 
 SYSTEM = """You grade reply drafts written for the support team of Tasklane. You get the customer ticket, the company \
@@ -71,6 +71,6 @@ def rules_for(key_points: list[str], sources: list[str], facts: dict[str, dict])
 async def judge(provider: LLMProvider, ticket: str, rules: str, key_points: list[str], draft: str) -> tuple[Verdict, list]:
     task = {"ticket": ticket, "company_rules": rules, "key_points": key_points, "draft": draft}
     result = await generate_structured([provider], LLMRequest(
-        messages=[Message("user", json.dumps(task, ensure_ascii=False))], system=SYSTEM, max_tokens=2500,  # 1500 cut off long reasoning
+        messages=[Message("user", json.dumps(task, ensure_ascii=False))], system=SYSTEM, max_tokens=2500,
         operation="judge", prompt_version=PROMPT_VERSION), Verdict)
     return result.value, result.attempts

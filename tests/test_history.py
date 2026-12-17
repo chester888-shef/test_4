@@ -1,6 +1,6 @@
 from app.history import Msg, render, sliding_window
 
-ten = lambda text: 10  # every message costs 10 tokens
+ten = lambda text: 10
 M = [Msg("customer", f"m{i}") for i in range(1, 5)]
 
 
@@ -19,7 +19,7 @@ def test_sliding_nothing_fits():
 def test_sliding_stops_at_the_first_message_that_does_not_fit():
     cost = {"customer: new": 10, "customer: long": 50, "customer: old": 5}.get
     msgs = [Msg("customer", "old"), Msg("customer", "long"), Msg("customer", "new")]
-    assert sliding_window(msgs, 20, cost) == [Msg("customer", "new")]  # "old" would fit, but would leave a hole
+    assert sliding_window(msgs, 20, cost) == [Msg("customer", "new")]
 
 
 def test_sliding_counts_the_role_too():
@@ -31,8 +31,6 @@ def test_sliding_counts_the_role_too():
 def test_render():
     assert render(M[:2]) == "customer: m1\n\ncustomer: m2"
 
-
-# ---------- strategies 2 and 3 (need your sliding_window for the summary case) ----------
 
 import pytest  # noqa: E402
 
@@ -60,10 +58,10 @@ async def test_summary_rolls_over_batches_and_keeps_the_newest_raw():
     async def summarize(prev, text, n):
         calls.append((prev, text))
         return f"S{len(calls)}"
-    msgs = [Msg("customer", f"w{i} " * 5) for i in range(10)]   # 6 words each with the role
+    msgs = [Msg("customer", f"w{i} " * 5) for i in range(10)]
     text, info = await rolling_summary(msgs, 24, words, summarize, lambda t: t, batch=3)
     assert info["kept"] == 2 and info["summarized"] == 8 and info["summary_calls"] == 3
-    assert [c[0] for c in calls] == ["", "S1", "S2"]             # each step starts from the previous summary
+    assert [c[0] for c in calls] == ["", "S1", "S2"]
     assert text.startswith("Summary of the earlier conversation: S3") and "w9" in text and "w7" not in text
 
 
@@ -76,6 +74,6 @@ def test_handbook_chunks_carry_their_section_title():
 def test_pick_takes_the_most_similar_that_fit_in_natural_order():
     chunks = [Chunk("policy", i, f"t{i}", "x " * 3) for i in range(4)]
     vectors = [[1, 0], [0, 1], [0.9, 0.1], [0.5, 0.5]]
-    chosen = pick([1, 0], chunks, vectors, allowance=9, count=words)  # each chunk costs 4 words
+    chosen = pick([1, 0], chunks, vectors, allowance=9, count=words)
     assert [c.order for c in chosen] == [0, 2]
     assert cosine([1, 0], [1, 0]) == pytest.approx(1)

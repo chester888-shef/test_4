@@ -33,8 +33,8 @@ class CallRecord:
     run_id: str | None = None
     request_id: str | None = None
     cache_write_tokens: int | None = None
-    cost_usd: float | None = None  # calculated from public prices; None = no price for this model
-    validation_status: str | None = None  # valid | invalid; None = the call failed or nothing was checked
+    cost_usd: float | None = None
+    validation_status: str | None = None
     call_id: str = field(default_factory=lambda: uuid.uuid4().hex)
 
 
@@ -68,7 +68,7 @@ class JsonlSink:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     async def set_validation(self, call_id: str, status: str) -> None:
-        with self.path.open("a", encoding="utf-8") as f:  # append-only: the reader joins the lines by call_id
+        with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"call_id": call_id, "validation_status": status}) + "\n")
 
 
@@ -84,7 +84,7 @@ class LoggingProvider:
         started = time.perf_counter()
         try:
             resp = await self.inner.generate(request)
-        except (ProviderError, asyncio.CancelledError) as e:  # cancelled = our deadline or the client left
+        except (ProviderError, asyncio.CancelledError) as e:
             await self._write_error(request, e, started)
             raise
         return await self._write_ok(request, resp)
@@ -96,7 +96,7 @@ class LoggingProvider:
                 if isinstance(item, LLMResponse):
                     item = await self._write_ok(request, item)
                 yield item
-        except (ProviderError, GeneratorExit, asyncio.CancelledError) as e:  # GeneratorExit = the reader left; the tokens were still spent
+        except (ProviderError, GeneratorExit, asyncio.CancelledError) as e:
             await self._write_error(request, e, started)
             raise
 

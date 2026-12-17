@@ -43,12 +43,12 @@ JUDGE_MODEL = "openai/gpt-oss-120b"
 @dataclass(frozen=True)
 class Config:
     name: str
-    provider: str  # gemini | groq
+    provider: str
     model: str
     triage_prompt: tuple[str, str] = (TRIAGE_VERSION, SYSTEM)
     draft_prompt: tuple[str, str] = (DRAFT_VERSION, INSTRUCTIONS)
     extra_body: tuple = ()
-    triage_from: str | None = None  # drafts use the labels of another configuration: only the draft prompt differs then
+    triage_from: str | None = None
 
 
 CONFIGS = [
@@ -106,7 +106,7 @@ async def classify(c: Config, provider, tickets, gold, kinds) -> list[dict]:
     for t in tickets:
         r = await triage_safe(make_safe(t["subject"], t["messages"]), [provider], system=system, version=version)
         last = r.attempts[-1]
-        if r.status == "fallback" and last.outcome != "invalid":  # the provider failed: this says nothing of the model
+        if r.status == "fallback" and last.outcome != "invalid":
             raise RuntimeError(f"{c.name} {t['id']}: {last.outcome} {last.detail}")
         rows.append({"id": t["id"], "kind": kinds[t["id"]], "pred": asdict(r), "result": r,
                      "gold": {k: gold[t["id"]][k] for k in ("category", "priority", "sentiment", "language", "fields")}})

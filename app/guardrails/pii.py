@@ -31,8 +31,6 @@ class PIIDetector(Protocol):
     def detect(self, text: str) -> list[PIISpan]: ...
 
 
-# ---------- validators ----------
-
 def luhn_ok(digits: str) -> bool:
     if not digits.isdigit() or not 13 <= len(digits) <= 19:
         return False
@@ -69,32 +67,24 @@ def normalize_email(s: str) -> str:
     return s
 
 
-# ---------- regex detector ----------
-
 _IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]){11,30}\b")
 _CARD = re.compile(r"(?<![\w.-])\d(?:[ .-]?\d){12,18}(?![\w-])")
-# "4532 0151 and then 1283 0366": two digit groups joined by 1-3 filler words; Luhn still has to hold
 _CARD_SPLIT = re.compile(
     r"(?<![\w.-])\d(?:[ .-]?\d){3,14}(?:[ ,]+(?:and|then|followed|by|plus|en|dan|daarna|і|та|потім|далі|а)){1,3}[ ,]+"
     r"\d(?:[ .-]?\d){3,14}(?![\w-])", re.IGNORECASE)
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-# "(at)" / "[at]" is a strong signal; plain " at " is common English, so it needs " dot " or a real TLD.
 _EMAIL_OBF_STRONG = re.compile(
     r"[\w.+-]+[ \t]*(?:\(at\)|\[at\])[ \t]*[\w-]+(?:\.[a-z]{2,}|[ \t]*(?:\(dot\)|\[dot\])[ \t]*[a-z]{2,})+",
     re.IGNORECASE)
 _TLD = r"(?:com|net|org|io|me|nl|ua|uk|de|be|fr|eu|co)"
 _EMAIL_OBF_WEAK = re.compile(
     rf"[\w.+-]+[ \t]+at[ \t]+[\w-]+(?:[ \t]+dot[ \t]+[a-z]{{2,}}|(?:\.[\w-]+)*\.{_TLD}\b)", re.IGNORECASE)
-# a phone never continues a digit group (e.g. the tail of "6798 0793 5978 2071" is not a phone)
 _PHONE = re.compile(r"(?<![\w+])(?<!\d[ .\-])(?:\+\d{1,3}|\(0\d{1,4}\)|0)[\d \t().\-]{6,}\d")
 _ADDRESS = [
-    # UK: "54 Mill Lane, Leeds LS1 5DL"
     re.compile(r"\b\d{1,4} [A-Z][a-z]+ (?:Road|Lane|Street|Grove|Avenue|Close|Way|Drive|Place|Square)"
                r"(?:, [A-Z][a-z]+)?(?: [A-Z]{1,2}\d{1,2}[A-Z]? \d[A-Z]{2})?"),
-    # NL: "Stationsweg 14, 9711 LM Groningen"
     re.compile(r"\b[A-Z][a-z]+(?:straat|weg|laan|gracht|plein|kade|singel|dijk) \d{1,4}[a-z]?"
                r"(?:, \d{4} ?[A-Z]{2} [A-Z][a-z]+)?"),
-    # UA: "вул. Садова, 99, кв. 25, Львів, 79000"
     re.compile(r"(?:вул\.|вулиця|просп\.|проспект|пров\.|бульв\.) [А-ЯІЇЄҐ][а-яіїєґ'’ -]+, \d{1,4}[а-я]?"
                r"(?:, кв\. \d{1,4})?(?:, [А-ЯІЇЄҐ][а-яіїєґ'’-]+)?(?:, \d{5})?"),
 ]
@@ -104,7 +94,7 @@ class RegexPIIDetector:
     """Rule-based detector for iban, card, email, phone, address and person names (names.py)."""
 
     name = "regex"
-    version = "regex-v5"  # history and which runs/ file belongs to which version: D-009
+    version = "regex-v5"
 
     def detect(self, text: str) -> list[PIISpan]:
         spans: list[PIISpan] = []
@@ -117,7 +107,6 @@ class RegexPIIDetector:
                 spans.append(PIISpan(t, s, e, text[s:e]))
 
         for m in _IBAN.finditer(text):
-            # the greedy match may swallow a following token: shrink from the right until mod-97 holds
             raw = m.group()
             for cut in range(len(raw), 14, -1):
                 cand = raw[:cut].rstrip()
@@ -141,12 +130,10 @@ class RegexPIIDetector:
         for rx in _ADDRESS:
             for m in rx.finditer(text):
                 add("address", m.start(), m.end())
-        for s, e in find_names(text):  # last: a name inside an email or an address is already covered
+        for s, e in find_names(text):
             add("name", s, e)
         return sorted(spans, key=lambda x: x.start)
 
-
-# ---------- redaction / restore ----------
 
 PLACEHOLDER_RE = re.compile(r"\[(IBAN|CARD|EMAIL|PHONE|ADDRESS|NAME)_(\d+)\]")
 
@@ -180,7 +167,7 @@ class RestorePolicy:
 @dataclass
 class Restored:
     text: str
-    unknown_placeholders: list[str]  # placeholders the model produced that this request never issued
+    unknown_placeholders: list[str]
 
     @property
     def flagged(self) -> bool:

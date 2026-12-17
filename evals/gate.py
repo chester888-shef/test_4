@@ -1,6 +1,6 @@
 """Regression gate: stops a change that makes the model noticeably worse."""
 
-MAX_DROP = 0.03  # 3 percentage points of macro-F1 (required by the assignment)
+MAX_DROP = 0.03
 
 
 def gate(baseline: float, current: float, max_drop: float = MAX_DROP) -> bool:

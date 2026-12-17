@@ -17,17 +17,17 @@ class LLMRequest:
     max_tokens: int = 1024
     operation: str = "unspecified"
     prompt_version: str | None = None
-    response_schema: dict | None = None  # JSON Schema the reply must follow; None = free text
-    request_id: str | None = None  # ties together all calls made for one ticket (logs only)
-    cache_prefix: bool = False  # ask the provider to cache the system prompt (price/latency only, not the answer)
+    response_schema: dict | None = None
+    request_id: str | None = None
+    cache_prefix: bool = False
 
 
 @dataclass(frozen=True)
 class Usage:
-    input_tokens: int | None  # ALL input tokens, cached ones included (adapters normalise to this)
+    input_tokens: int | None
     output_tokens: int | None
-    cached_tokens: int | None = None  # None = provider did not report it (not the same as 0)
-    cache_write_tokens: int | None = None  # tokens stored in the prompt cache by this call (Bedrock bills them)
+    cached_tokens: int | None = None
+    cache_write_tokens: int | None = None
 
 
 @dataclass(frozen=True)
@@ -38,8 +38,7 @@ class LLMResponse:
     model: str
     latency_ms: float
     raw: dict = field(default_factory=dict, repr=False)
-    truncated: bool = False  # cut off (max_tokens, content filter): the model did not finish the answer
-    # set by the call log: tells it later whether our checks accepted this answer ("valid" | "invalid")
+    truncated: bool = False
     report_validation: Callable[[str], Awaitable[None]] | None = field(default=None, repr=False, compare=False)
 
     async def validated(self, ok: bool) -> None:
@@ -57,7 +56,6 @@ class LLMProvider(Protocol):
         """Text pieces, then exactly one LLMResponse with the full text. A broken stream raises
         StreamInterruptedError; it never ends quietly with a shorter text."""
         ...
-
 
 
 class ProviderError(Exception):

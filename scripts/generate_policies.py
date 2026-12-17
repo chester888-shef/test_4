@@ -19,11 +19,11 @@ from app.providers import build_provider
 from app.providers.base import LLMRequest, Message, ProviderError, RateLimitError
 from app.providers.logging import JsonlSink, LoggingProvider
 
-PROMPT_VERSION = "policy-gen-v3"  # v3 adds the no-worked-examples rule (only 7.2 was generated with v3)
+PROMPT_VERSION = "policy-gen-v3"
 ROOT = Path("datasets/policies")
 OUT_DIR = ROOT / "sections"
 NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
-MIN_INTERVAL_S = 4.5  # Gemini flash-lite free tier: 15 RPM
+MIN_INTERVAL_S = 4.5
 SMALL_INDEXES = {str(i) for i in range(1, 11)}
 
 SYSTEM = (
@@ -75,7 +75,7 @@ def check(text: str, section: dict, allowed: set[str]) -> str | None:
 async def generate_section(provider, product, section, allowed, last_call) -> tuple[str | None, list[str]]:
     feedback, attempts_log = None, []
     for attempt in range(1, 4):
-        for backoff in range(5):  # transport-level retries (429/503)
+        for backoff in range(5):
             wait = MIN_INTERVAL_S - (time.monotonic() - last_call[0])
             if wait > 0:
                 await asyncio.sleep(wait)
@@ -122,7 +122,6 @@ async def main():
         if text:
             path.write_text(text + "\n", encoding="utf-8")
 
-    # Assemble handbook in facts order.
     parts = [f"# {data['product']} Support Policy Handbook\n\n_Synthetic policies for a fictional product. "
              f"Generated from facts.json ({PROMPT_VERSION})._\n"]
     for s in data["sections"]:

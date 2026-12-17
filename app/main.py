@@ -41,8 +41,8 @@ def build_routes(settings: Settings, sink: CallSink) -> Routes:
     keys = {"gemini": settings.gemini_api_key, "groq": settings.groq_api_key}
     if settings.default_provider in keys:
         default = [(n, None) for n in sorted((n for n, k in keys.items() if k), key=lambda n: n != settings.default_provider)]
-    else:  # emulations: no silent real calls. bedrock, self-hosted: real tickets must never slip to a free API, which
-        default = [(settings.default_provider, None)]  # may keep them; a fallback there is named in the route on purpose
+    else:
+        default = [(settings.default_provider, None)]
     built: dict[tuple, LLMProvider] = {}
 
     def route(configured: str) -> list[LLMProvider]:
@@ -77,7 +77,7 @@ async def health():
     try:
         async with app.state.pool.connection() as conn:
             await conn.execute("SELECT 1")
-    except Exception as e:  # health must report, not crash
+    except Exception as e:
         return JSONResponse({"status": "degraded", "db": type(e).__name__}, status_code=503)
     return {"status": "ok", "db": "ok"}
 
@@ -93,7 +93,7 @@ async def no_provider(request, e: NoProvider):
 
 
 def routes() -> Routes:
-    if not app.state.routes.triage or not app.state.routes.draft:  # never switch to the emulation silently
+    if not app.state.routes.triage or not app.state.routes.draft:
         raise NoProvider
     return app.state.routes
 
@@ -111,7 +111,7 @@ async def too_slow(request, e: TimeoutError):
 class MessageIn(BaseModel):
     role: Literal["customer", "agent"] = "customer"
     body: str
-    sent_at: datetime | None = None  # lets the draft see whether a period of the policy is over
+    sent_at: datetime | None = None
     content_type: Literal["text/plain", "text/html"] = "text/plain"
 
 
@@ -158,7 +158,7 @@ async def post_draft(ticket: TicketIn):
     available = routes()
     policy = load_policy(get_settings().policy_facts_path)
     safe = safe_ticket(ticket, available.draft[0], INSTRUCTIONS, policy.text, 800)
-    await app.state.gate.enter()  # GatedStream gives the place back
+    await app.state.gate.enter()
 
     async def events():
         ends = time.monotonic() + app.state.deadline_s

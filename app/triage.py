@@ -48,7 +48,6 @@ class Fields(BaseModel):
     product: Product | None
     amount: str | None
 
-    # Rules a JSON Schema cannot express: an extracted value must really be in the ticket.
     @field_validator("order_id")
     @classmethod
     def _order_format(cls, v: str | None) -> str | None:
@@ -78,7 +77,7 @@ class TriageOutput(BaseModel):
 
 @dataclass
 class TriageResult:
-    status: str  # ok | fallback (no valid LLM answer, a human must triage)
+    status: str
     category: str
     priority: str
     sentiment: str
@@ -136,7 +135,7 @@ def clean_messages(messages: list[dict]) -> tuple[list[str], str, list[str]]:
         except InputRejected:
             if m is messages[-1]:
                 raise
-            continue  # an empty old message must not block the ticket
+            continue
         lines.append(f"{m['role']}: {clean.text}")
         if m["role"] == "customer":
             language = clean.language
@@ -157,7 +156,7 @@ class SafeTicket:
     source: Redaction
     language: str
     verdict: str
-    dates: dict[str, str] = field(default_factory=dict)  # first_message, last_message: YYYY-MM-DD, if known
+    dates: dict[str, str] = field(default_factory=dict)
 
 
 def make_safe(subject: str | None, messages: list[dict],
@@ -186,7 +185,6 @@ async def triage_safe(ticket: SafeTicket, providers: list[LLMProvider], request_
     try:
         result = await generate_structured(providers, request, TriageOutput, context={"source": source.text})
     except StructuredOutputError as e:
-        # No answer is not "other, low priority": hand the ticket to a human and say so.
         action = {"auto_reply": False, "human_review": True, "hardened_prompt": True, "flag": "triage_failed"}
         return TriageResult("fallback", "other", "P2", "neutral", language,
                             dict.fromkeys(Fields.model_fields), verdict, action, e.attempts)

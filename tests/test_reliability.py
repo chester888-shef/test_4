@@ -36,8 +36,6 @@ class Clock:
         return self.now
 
 
-# ---------- retry ----------
-
 async def test_backoff_grows_has_jitter_and_a_cap():
     p, sleeps = Scripted(*[ProviderUnavailableError("x")] * 9), Sleeps()
     with pytest.raises(ProviderUnavailableError):
@@ -62,8 +60,6 @@ async def test_our_own_mistake_is_not_retried():
         await RetryingProvider(p, sleep=Sleeps()).generate(REQ)
     assert p.calls == 1
 
-
-# ---------- YOUR PART: the state machine ----------
 
 def test_breaker_opens_after_threshold_failures_in_a_row():
     b = CircuitBreaker(threshold=3, clock=Clock())
@@ -91,7 +87,7 @@ def test_breaker_lets_one_trial_call_through_after_the_pause():
     assert not b.allow()
     clock.now += 1
     assert b.allow() and b.state == HALF_OPEN
-    assert not b.allow()  # the second caller waits for the result of the trial
+    assert not b.allow()
 
 
 def test_breaker_trial_success_closes():
@@ -116,8 +112,6 @@ def test_breaker_trial_failure_opens_again_for_a_full_pause():
     clock.now += 29
     assert not b.allow()
 
-
-# ---------- breaker connected to a provider (needs your part) ----------
 
 async def test_breaker_stops_calls_to_a_dead_provider():
     p = Scripted(*[ProviderUnavailableError("down")] * 100)

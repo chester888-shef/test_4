@@ -16,7 +16,7 @@ class Paced:
     def __init__(self, inner, min_interval_s: float = 0.3):
         self.inner, self.name, self.model, self._last = inner, inner.name, inner.model, 0.0
         self.min_interval_s = min_interval_s
-        self.waited_s = 0.0  # our own waiting for rate limits; never part of the latency of a call
+        self.waited_s = 0.0
 
     async def _sleep(self, seconds: float) -> None:
         self.waited_s += max(0.0, seconds)

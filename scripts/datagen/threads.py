@@ -34,8 +34,6 @@ FILL = {
     },
 }
 
-# (thread_id, lang, channel, n_messages, intended_category, intended_priority, subject, opener, early_facts, final, product, full_quote)
-# early_facts: extra customer messages placed right after the opener.
 THREADS = [
     ("thr01", "en", "email", 40, "refund", "P2", "Export broken - order {order}",
      "Hi, since the last update our CSV export produces empty files. We are on the annual {plan} plan, order {order}, "

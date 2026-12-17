@@ -12,10 +12,10 @@ from app.guardrails.input import detect_language
 from app.guardrails.pii import PLACEHOLDER_RE, RegexPIIDetector, value_key
 
 _WORD = re.compile(r"\w+")
-LEAK_WORDS = 8  # this many words in a row copied from our instructions = a leak
+LEAK_WORDS = 8
 _TOXIC = re.compile(r"\b(?:idiots?|stupid|moron|dumb|shut up|garbage|pathetic|дур(?:ень|ні|ний)|ідіот\w*|тупий|заткн\w+"
                     r"|idioot|idioten|dom(?:me|kop)|hou je mond|waardeloos)\b", re.I)
-_LANGUAGE_MIN_CHARS = 60  # shorter text does not show its language reliably
+_LANGUAGE_MIN_CHARS = 60
 
 
 def _ngrams(text: str, n: int) -> set[tuple[str, ...]]:
@@ -25,8 +25,8 @@ def _ngrams(text: str, n: int) -> set[tuple[str, ...]]:
 
 @dataclass(frozen=True)
 class Policy:
-    text: str                        # goes into the prompt
-    claims: dict[str, list[Claim]]   # section id → numbers that stand in it
+    text: str
+    claims: dict[str, list[Claim]]
 
 
 @lru_cache
@@ -60,7 +60,7 @@ class DraftChecker:
                 f"next or what a colleague will do" for a in false_actions(without_sources(text))]
         for ph in sorted({m.group() for m in PLACEHOLDER_RE.finditer(text)} - self.placeholders):
             out.append(f"placeholder that is not in this ticket: {ph}")
-        for s in self._pii.detect(text):  # the model never saw real data, so any it writes is invented or foreign
+        for s in self._pii.detect(text):
             if (s.type, value_key(s.type, s.value)) not in self._known:
                 out.append(f"personal data that is not in this ticket ({s.type})")
         if _ngrams(without_sources(text), LEAK_WORDS) & self.secret:

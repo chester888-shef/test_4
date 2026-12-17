@@ -28,7 +28,7 @@ def score(rows: list[dict]) -> dict:
     out: dict = {"n": len(rows), "labels": {}, "fields": {}}
     for label, classes in LABELS.items():
         gold, pred = [r["gold"][label] for r in rows], [r["pred"][label] for r in rows]
-        present = [c for c in classes if c in gold or c in pred]  # a class with no tickets has no F1
+        present = [c for c in classes if c in gold or c in pred]
         out["labels"][label] = {"accuracy": sum(g == p for g, p in zip(gold, pred)) / len(rows),
                                 "macro_f1": macro_f1(gold, pred, present),
                                 "per_class": {c: {"f1": f1_for_class(gold, pred, c), "n": gold.count(c)} for c in present}}

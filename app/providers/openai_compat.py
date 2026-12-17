@@ -36,13 +36,10 @@ class OpenAICompatProvider:
         extra_body: dict | None = None,
         reasoning_tokens: int = 0,
     ):
-        # some models think before they answer, and the server counts these hidden tokens against max_tokens; without
-        # extra room the visible answer is cut off (7 of 14 test drafts of gpt-oss-20b, D-031)
         self.reasoning_tokens = reasoning_tokens
-        self.extra_body = extra_body  # options of one server or model, e.g. {"reasoning_effort": "none"}
+        self.extra_body = extra_body
         self.name = name
         self.model = model
-        # max_retries=0: retries belong to our reliability layer, not hidden inside the SDK.
         self._client = openai.AsyncOpenAI(
             api_key=api_key,
             base_url=base_url,

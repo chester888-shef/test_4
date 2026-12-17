@@ -15,7 +15,6 @@ def test_one_class_perfect():
 
 
 def test_one_class_precision_and_recall_differ():
-    # 10 real refunds; the model says refund 8 times, 6 of them right → P 0.75, R 0.60
     gold = ["refund"] * 10 + ["billing"] * 90
     pred = ["refund"] * 6 + ["billing"] * 4 + ["refund"] * 2 + ["billing"] * 88
     assert f1_for_class(gold, pred, "refund") == pytest.approx(2 / 3)
@@ -26,12 +25,10 @@ def test_one_class_nothing_caught_is_zero_not_a_crash():
 
 
 def test_macro_is_the_plain_average():
-    # refund 0.5, billing 0.0, other 1.0
     assert macro_f1(GOLD, PRED, ["refund", "billing", "other"]) == pytest.approx(0.5)
 
 
 def test_macro_exposes_the_always_billing_model():
-    # the quiz question: 42 of 180 tickets are billing, the model answers billing every time
     gold = (["billing"] * 42 + ["refund"] * 34 + ["technical_issue"] * 34 + ["account_access"] * 22
             + ["cancellation"] * 19 + ["other"] * 18 + ["feature_request"] * 11)
     pred = ["billing"] * 180

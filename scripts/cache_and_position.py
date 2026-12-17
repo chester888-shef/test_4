@@ -42,7 +42,7 @@ async def prompt_cache(n: int = 20) -> None:
     sample = [t for t in tickets() if len(t["messages"]) == 1][:n]
     providers = {"gemini": Paced(build_provider("gemini", settings), 4.2),
                  "groq gpt-oss-120b": Paced(build_provider("judge", settings), 2.1)}
-    limiter = TokenRateLimiter(8000)  # Groq free tier: 8000 tokens per minute
+    limiter = TokenRateLimiter(8000)
     rows = []
     for name, provider in providers.items():
         for prefix in ("stable", "broken"):

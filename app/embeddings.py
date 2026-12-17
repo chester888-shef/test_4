@@ -10,7 +10,7 @@ from google import genai
 from google.genai import types
 
 MODEL, DIM = "gemini-embedding-001", 768
-BATCH, LIMIT_PER_MINUTE = 90, 95  # texts per call; the free tier allows 100 texts per minute
+BATCH, LIMIT_PER_MINUTE = 90, 95
 
 
 class Embedder:

@@ -52,7 +52,7 @@ async def test_valid_reply_pii_hidden_from_llm_and_restored_in_result():
     ("not json", "Invalid JSON"),
     (reply(category="money"), "category"),
     (reply(order_id="123456"), "must look like TL-123456"),
-    (reply(order_id="TL-999999"), "is not in the ticket"),  # valid JSON and format, but hallucinated
+    (reply(order_id="TL-999999"), "is not in the ticket"),
 ])
 async def test_invalid_reply_is_retried_with_the_error(bad, hint):
     p = Scripted(bad, reply(order_id="TL-123456"))
@@ -63,11 +63,11 @@ async def test_invalid_reply_is_retried_with_the_error(bad, hint):
 
 
 @pytest.mark.parametrize("answer,expected", [
-    ("†364.80", "€364.80"),        # seen in a real run: corrupted currency sign
+    ("†364.80", "€364.80"),
     ("364.80 єрва", "€364.80"),
-    ("€999.00", None),              # invented number
-    ("†12", None),                  # the number exists in the ticket, but not as money
-    ("€64.80", None),               # part of a bigger number
+    ("€999.00", None),
+    ("†12", None),
+    ("€64.80", None),
 ])
 def test_amount_is_taken_from_the_ticket_never_invented(answer, expected):
     assert amount_in_source(answer, "Invoice of €364.80 for 12 users") == expected

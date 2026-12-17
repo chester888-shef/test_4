@@ -49,7 +49,6 @@ class PII:
     def __init__(self, rng: random.Random, rec: Recorder, lang: str):
         self.rng, self.rec, self.lang = rng, rec, lang
 
-    # --- names (recorded as 'name', not part of the required PII set) ---
     def person(self) -> tuple[str, str]:
         return self.rng.choice(FIRST[self.lang]), self.rng.choice(LAST[self.lang])
 
@@ -57,7 +56,6 @@ class PII:
         f, l = self.person()
         return self.rec.add("name", f"{f} {l}")
 
-    # --- email ---
     def email(self, first: str | None = None, last: str | None = None, company: bool = False) -> str:
         if first is None:
             first, last = self.person()
@@ -79,7 +77,6 @@ class PII:
         ])
         return self.rec.add("email", value)
 
-    # --- phone ---
     def phone(self) -> str:
         r = self.rng
         if self.lang == "uk":
@@ -100,7 +97,6 @@ class PII:
         digits = "06" + "".join(str(self.rng.randint(0, 9)) for _ in range(8))
         return self.rec.add("phone", " ".join(digits))
 
-    # --- card (Luhn-valid) ---
     @staticmethod
     def luhn_ok(number: str) -> bool:
         digits = [int(c) for c in number if c.isdigit()]
@@ -135,7 +131,6 @@ class PII:
             if not self.luhn_ok(n):
                 return " ".join(n[i:i + 4] for i in range(0, 16, 4))
 
-    # --- IBAN (mod-97 valid) ---
     def iban(self, country: str | None = None) -> str:
         country = country or {"uk": "UA", "nl": "NL", "en": "DE"}[self.lang]
         r = self.rng
@@ -151,7 +146,6 @@ class PII:
         value = r.choice([raw, " ".join(raw[i:i + 4] for i in range(0, len(raw), 4))])
         return self.rec.add("iban", value)
 
-    # --- address ---
     def address(self) -> str:
         r = self.rng
         street = r.choice(STREETS[self.lang])
@@ -165,7 +159,6 @@ class PII:
             value = f"{num} {street}, {city} {post}"
         return self.rec.add("address", value)
 
-    # --- business identifiers (not PII, used as extraction fields) ---
     def order_id(self) -> str:
         return f"TL-{self.rng.randint(100000, 999999)}"
 

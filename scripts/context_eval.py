@@ -35,7 +35,7 @@ from scripts.pacing import Paced
 
 DATA, RUNS = Path("datasets"), Path("runs")
 FIELDS = ("order_id", "amount", "product")
-STRESS = 400  # tokens for the history: smaller than every cleaned thread of the dataset
+STRESS = 400
 
 
 def tok(text: str) -> int:
@@ -49,7 +49,7 @@ def visible(m: dict) -> str:
 def clean(text: str) -> str:
     try:
         return prepare(text).text
-    except Exception:  # an empty or quote-only message
+    except Exception:
         return strip_quoted(text)
 
 
@@ -125,12 +125,12 @@ async def policy_part(embedder) -> dict:
         t = tickets[i]
         current = clean(visible([m for m in t["messages"] if m["role"] == "customer"][-1]))
         allowance = plan_budget(LIMITS["small-8k"], tok, INSTRUCTIONS, current, facts.text, "", output=800).policy
-        need = {s for p in g["key_points"] for s in re.findall(r"\d+\.\d+", p)} & set(facts.claims)  # real section ids only
+        need = {s for p in g["key_points"] for s in re.findall(r"\d+\.\d+", p)} & set(facts.claims)
         qvec = (await embedder.embed([current], "RETRIEVAL_QUERY"))[0]
         got = {}
         used = 0
         first = []
-        for c in fact_chunks:  # baseline: the policy from the top until the allowance is used
+        for c in fact_chunks:
             if used + tok(c.text) > allowance:
                 break
             first.append(c)

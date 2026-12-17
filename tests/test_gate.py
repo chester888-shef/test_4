@@ -41,7 +41,7 @@ async def test_waiting_has_an_end_and_the_place_is_not_lost():
 def test_overload_is_a_503_with_retry_after_and_the_stream_frees_its_place():
     with TestClient(app) as client:
         app.state.routes = Routes([FakeProvider()], [FakeProvider()])
-        for _ in range(3):  # more requests than places: each one must give its place back
+        for _ in range(3):
             app.state.gate.max_active = 1
             assert client.post("/draft", json=TICKET).status_code == 200
         assert app.state.gate.active == 0
@@ -66,7 +66,7 @@ def test_routes_small_model_for_triage_stronger_for_drafts():
     r = build_routes(s, MemorySink())
     assert [p.model for p in r.triage] == ["openai/gpt-oss-20b", "gemini-3.5-flash-lite"]
     assert [p.model for p in r.draft] == ["gemini-3.1-flash-lite", "openai/gpt-oss-20b"]
-    assert r.triage[0] is r.draft[1]  # one model, one circuit breaker
+    assert r.triage[0] is r.draft[1]
 
 
 def test_route_without_a_key_is_skipped_and_a_wrong_one_is_an_error():
@@ -112,4 +112,4 @@ def test_hanging_model_still_leaves_time_for_a_draft_from_the_fallback():
         app.state.routes, app.state.deadline_s = Routes(route, route), s.request_deadline_s * scale
         for _ in range(6):
             assert "event: done" in client.post("/draft", json=TICKET).text
-    assert len(hanging.calls) == 5  # one per ticket, then the circuit breaker stops asking
+    assert len(hanging.calls) == 5

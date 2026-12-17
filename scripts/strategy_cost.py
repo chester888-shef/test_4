@@ -17,5 +17,5 @@ for setting in dict.fromkeys(r["setting"] for r in history["rows"]):
     for strategy in dict.fromkeys(r["strategy"] for r in history["rows"] if r["setting"] == setting):
         rows = [r for r in history["rows"] if (r["setting"], r["strategy"]) == (setting, strategy)]
         usd = mean(r["input_tokens"] * p["input"] + r["output_tokens"] * p["output"] for r in rows) / 1e6
-        extra = summary / len(rows) if strategy.startswith("2") and setting != "8k" else 0  # on 8k nothing needed a summary
+        extra = summary / len(rows) if strategy.startswith("2") and setting != "8k" else 0
         print(f"{setting:7} {strategy:26} classification {usd * 1000:.2f}  summaries {extra * 1000:.2f}  total {(usd + extra) * 1000:.2f}")

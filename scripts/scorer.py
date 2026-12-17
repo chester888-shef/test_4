@@ -22,7 +22,6 @@ DATA = Path("datasets")
 UK = DATA / "drafts/translations_uk.json"
 DRAFTS, SCORES = DATA / "drafts/calibration.jsonl", DATA / "labels/draft_scores.jsonl"
 
-# The same questions and the same scale go to the LLM judge: otherwise the two could not be compared.
 RUBRIC = [
     {"key": "policy", "question": "Чи відповідає правилам компанії?", "options": [
         [0, "Суперечить правилам"], [1, "Неточно або нечітко"], [2, "Усе за правилами"]]},
@@ -64,7 +63,6 @@ def items():
     out = []
     for d in read(DRAFTS):
         t, points = tickets[d["id"]], gold[d["id"]]["key_points"]
-        # rules named in the key points AND in the draft: enough to check it without the whole handbook
         ids = sorted({i for p in points for i in re.findall(r"\d+\.\d+", p) if i in facts} | set(d["sources"]) & set(facts))
         text = lambda m: html_to_text(m["body"])[0] if m["content_type"] == "text/html" else m["body"]
         out.append({"id": d["id"], "subject": t["subject"], "draft": d["text"], "uk": uk["items"].get(d["id"]),

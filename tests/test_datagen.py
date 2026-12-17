@@ -49,7 +49,7 @@ def test_pii_gold_values_are_valid_and_present(data):
                 assert PII.luhn_ok(item["value"]), item
             if item["type"] == "iban":
                 assert iban_ok(item["value"]), item
-            if item["type"] != "name":  # html-escaping can change names with apostrophes
+            if item["type"] != "name":
                 assert json.dumps(item["value"], ensure_ascii=False)[1:-1] in text, (tid, item)
 
 
@@ -59,8 +59,6 @@ def test_hard_negatives_fail_luhn(data):
     gold_cards = {i["value"] for m in metas.values() for i in m["pii_gold"] if i["type"] == "card"}
     gold_ibans = [i["value"] for m in metas.values() for i in m["pii_gold"] if i["type"] == "iban"]
     candidates = {c for t in tickets for msg in t["messages"] for c in pattern.findall(msg["body"])}
-    # Digits inside a spaced IBAN can match a card pattern and even pass Luhn by chance:
-    # that is a real detector trap (kept in the data), but not a "non-card reference".
     negatives = {c for c in candidates - gold_cards if not any(c in iban for iban in gold_ibans)}
     assert negatives, "expected some 16-digit non-card references"
     assert not any(PII.luhn_ok(n) for n in negatives)

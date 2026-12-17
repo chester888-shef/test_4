@@ -11,7 +11,7 @@ from starlette.responses import StreamingResponse
 class Overloaded(Exception):
     def __init__(self, reason: str):
         super().__init__(reason)
-        self.reason = reason  # queue_full | waited_too_long
+        self.reason = reason
 
 
 class Gate:
@@ -19,7 +19,7 @@ class Gate:
         self.max_active, self.max_waiting, self.max_wait_s = max_active, max_waiting, max_wait_s
         self._free = asyncio.Semaphore(max_active)
         self.active = self.waiting = 0
-        self.peak_active = self.peak_waiting = 0  # for the load test and monitoring
+        self.peak_active = self.peak_waiting = 0
 
     async def enter(self) -> None:
         if self._free.locked():

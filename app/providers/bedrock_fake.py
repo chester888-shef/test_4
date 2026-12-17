@@ -62,7 +62,7 @@ class FakeBedrockClient:
 
         system = "\n".join(b["text"] for b in params.get("system", []) if "text" in b) or None
         messages = [Message(m["role"], "".join(b.get("text", "") for b in m["content"])) for m in params["messages"]]
-        tokens = (len(system or "") + sum(len(m.content) for m in messages)) // 4  # rough: the fake has no tokenizer
+        tokens = (len(system or "") + sum(len(m.content) for m in messages)) // 4
         if tokens > self.context_limit:
             raise _error("ValidationException", "Input is too long for requested model.", operation)
 
@@ -73,7 +73,6 @@ class FakeBedrockClient:
             usage = {"inputTokens": tokens, "outputTokens": len(text) // 4}
         else:
             cfg = params["inferenceConfig"]
-            # we are in a worker thread of BedrockProvider: run the async backend on the main event loop
             resp = anyio.from_thread.run(self.backend.generate, LLMRequest(
                 messages=messages, system=system, temperature=cfg.get("temperature", 1.0), max_tokens=cfg["maxTokens"],
                 response_schema=schema, operation="bedrock_fake"))
@@ -101,7 +100,7 @@ class FakeBedrockClient:
                                         "input": json.loads(text)}}]
                 stop = "tool_use"
             except json.JSONDecodeError:
-                pass  # the backend answered with prose: pass it on, the validation layer must deal with it
+                pass
         return {"output": {"message": {"role": "assistant", "content": content}}, "stopReason": stop, "usage": usage,
                 "metrics": {"latencyMs": 0}}
 

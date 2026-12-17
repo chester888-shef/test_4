@@ -123,7 +123,7 @@ async def test_logging_provider_records_success_and_error():
 def test_gpt_oss_counter_adds_the_measured_template_overhead():
     from app.tokens import GPT_OSS_FIXED, HARMONY_PER_MESSAGE, chars_div_4, gpt_oss_tokens
     req = LLMRequest(messages=[Message("user", "hello")], system="be brief")
-    assert gpt_oss_tokens(req) == GPT_OSS_FIXED + 2 * HARMONY_PER_MESSAGE + 2 + 1  # "be brief" = 2, "hello" = 1
+    assert gpt_oss_tokens(req) == GPT_OSS_FIXED + 2 * HARMONY_PER_MESSAGE + 2 + 1
     assert chars_div_4(req) == (8 + 5) // 4
 
 

@@ -20,7 +20,7 @@ from app.triage import PROMPT_VERSION, triage
 from scripts.pacing import Paced, QuotaExhausted
 
 DATA, RUNS = Path("datasets"), Path("runs")
-INTERVAL_S = {"gemini": 4.2, "groq": 2.1}  # 15 and 30 requests per minute
+INTERVAL_S = {"gemini": 4.2, "groq": 2.1}
 LABELS = ("category", "priority", "sentiment", "language")
 
 
@@ -49,7 +49,6 @@ async def main() -> None:
             stopped = f"ticket {i}/{len(tickets)}: {e}"
             break
         if r.status == "fallback" and r.attempts[-1].outcome != "invalid":
-            # the provider failed, the model said nothing: scoring this would measure our configuration, not quality
             raise SystemExit(f"{t['id']}: {r.attempts[-1].outcome} from {provider.model}: {r.attempts[-1].detail}")
         g = gold[t["id"]]
         rows.append({"id": t["id"], "gold": {k: g[k] for k in (*LABELS, "fields")}, "pred": asdict(r)})

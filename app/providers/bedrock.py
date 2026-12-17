@@ -41,16 +41,13 @@ class BedrockProvider:
             "inferenceConfig": {"maxTokens": request.max_tokens, "temperature": request.temperature},
         }
         if "anthropic.claude" in self.model:
-            # Recent Claude models think by default, and thinking is incompatible with a forced tool call and with a
-            # changed temperature (the API answers 400). So: thinking off, temperature left at the model's default.
-            # Works for models where thinking can be disabled (Haiku 5.5), see docs/BEDROCK.md.
             params["additionalModelRequestFields"] = {"thinking": {"type": "disabled"}}
             del params["inferenceConfig"]["temperature"]
         if request.system:
             params["system"] = [{"text": request.system}]
-            if request.cache_prefix:  # the prefix up to here is cached, if the model's minimum length is met
+            if request.cache_prefix:
                 params["system"].append({"cachePoint": {"type": "default"}})
-        if request.response_schema:  # structured output = one tool the model is forced to call
+        if request.response_schema:
             params["toolConfig"] = {
                 "tools": [{"toolSpec": {"name": TOOL, "description": "Return the result.",
                                         "inputSchema": {"json": request.response_schema}}}],
@@ -92,10 +89,10 @@ class BedrockProvider:
         while True:
             try:
                 event = await anyio.to_thread.run_sync(lambda: next(events, _END))
-            except ClientError as e:  # Bedrock reported an error inside the stream (throttling, model error, ...)
+            except ClientError as e:
                 error = _map_error(e)
                 raise StreamInterruptedError(str(error), text) if text and error.retryable else error from e
-            except Exception as e:    # the connection itself broke
+            except Exception as e:
                 raise StreamInterruptedError(f"{type(e).__name__}: {e}", text) from e
             if event is _END:
                 break
@@ -108,13 +105,13 @@ class BedrockProvider:
                 stop = event["messageStop"]["stopReason"]
             elif "metadata" in event:
                 usage = event["metadata"]["usage"]
-        if stop is None:  # the stream ended quietly, but the model never said it was done
+        if stop is None:
             raise StreamInterruptedError("stream ended without messageStop", text)
         yield self._response(text, usage, stop, started)
 
     def _response(self, text: str, u: dict, stop: str | None, started: float) -> LLMResponse:
         read, write = u.get("cacheReadInputTokens"), u.get("cacheWriteInputTokens")
-        fresh = u.get("inputTokens")  # Bedrock counts cached tokens separately; we report the total
+        fresh = u.get("inputTokens")
         return LLMResponse(
             text=text, provider=self.name, model=self.model, latency_ms=(time.perf_counter() - started) * 1000,
             usage=Usage(None if fresh is None else fresh + (read or 0) + (write or 0), u.get("outputTokens"), read, write),
@@ -124,7 +121,6 @@ class BedrockProvider:
 def _map_error(e: Exception) -> ProviderError:
     msg = str(e)
     if isinstance(e, ClientError):
-        # the same error is "ThrottlingException" in a reply and "throttlingException" inside a stream
         code = e.response.get("Error", {}).get("Code", "").lower()
         if code in ("throttlingexception", "toomanyrequestsexception"):
             return RateLimitError(msg)
@@ -135,11 +131,11 @@ def _map_error(e: Exception) -> ProviderError:
             return ProviderUnavailableError(msg)
         if code == "validationexception" and any(m in msg.lower() for m in _CONTEXT_MARKERS):
             return ContextOverflowError(msg)
-        return BadRequestError(msg)  # validation, access denied, unknown model: a retry cannot help
+        return BadRequestError(msg)
     if isinstance(e, (ReadTimeoutError, ConnectTimeoutError)):
         return ProviderTimeoutError(msg)
     if isinstance(e, (ParamValidationError, NoCredentialsError)):
         return BadRequestError(msg)
     if isinstance(e, (HTTPClientError, BotoCoreError, urllib3.exceptions.HTTPError)):
         return ProviderUnavailableError(msg)
-    raise e  # a bug in our own code must stay visible
+    raise e

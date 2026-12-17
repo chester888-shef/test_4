@@ -24,7 +24,7 @@ from app.structured import json_schema_of
 from app.tokens import chars_div_4, gemini_tokens, gpt_oss_tokens
 from app.triage import PROMPT_VERSION, SYSTEM, TriageOutput, make_safe
 from evals.run import load
-from scripts.pacing import QuotaExhausted  # noqa: F401  (same pacing rules as other experiments)
+from scripts.pacing import QuotaExhausted  # noqa: F401
 
 
 def triage_request(t: dict) -> LLMRequest:

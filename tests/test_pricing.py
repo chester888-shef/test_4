@@ -20,7 +20,7 @@ def test_model_ids_find_their_price_and_unknown_ones_do_not():
     assert price_of("eu.amazon.nova-2-lite-v1:0")["input"] == 0.429
     assert price_of("gemini-3.5-flash-lite")["output"] == 2.5
     assert price_of("openai/gpt-oss-20b") is None and cost_usd("openai/gpt-oss-20b", Usage(10, 10)) is None
-    assert cost_usd("gemini-3.5-flash-lite", Usage(None, 5)) is None  # unknown tokens are not zero tokens
+    assert cost_usd("gemini-3.5-flash-lite", Usage(None, 5)) is None
 
 
 class Answer(BaseModel):

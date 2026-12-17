@@ -15,7 +15,6 @@ import time
 from pathlib import Path
 
 GB = 1e9
-# Parameters: config.json and the safetensors metadata on Hugging Face, read 2026-12-17.
 MODELS = {
     "gpt-oss-20b": {
         "source": "https://huggingface.co/openai/gpt-oss-20b (6cee5e81)",
@@ -28,15 +27,14 @@ MODELS = {
                        "FP8 (as published)": (3_082_220_272 * 2 + 24_699_207_680) / GB,
                        "4-bit (estimate)": (3_082_220_272 * 2 + 24_699_207_680 * 4.5 / 8) / GB},
         "kv_heads": 4, "head_dim": 256, "full_layers": 16, "window_layers": 0, "window": 0,
-        "state_bytes": 48 * 48 * 128 * 128 * 4},  # 48 linear layers * 48 heads * 128 x 128, float32
+        "state_bytes": 48 * 48 * 128 * 128 * 4},
 }
 GPUS = {"L4": 24, "A10G": 24, "L40S": 48, "H100": 80, "RTX PRO 6000": 96}
-UTILISATION, RUNTIME_GB = 0.90, 2.0  # --gpu-memory-utilization; activations, CUDA graphs: our allowance, not measured
+UTILISATION, RUNTIME_GB = 0.90, 2.0
 
 PEAK = {"tickets_per_day": 3000, "share_in_peak_hour": 0.20, "burst_in_peak_hour": 3.0,
         "why": "3000 letters in 10 working hours = 300 an hour; in the busiest hour twice that (20% of the day); "
                "inside that hour a burst of 3x the mean (after an outage everybody writes at once)"}
-# Public benchmarks, NOT measured by us.
 BENCH = {
     "gpt-oss-20b, H100": {"rps": 9.02, "at_concurrency": 32, "latency_s": 3.03, "in": 2000, "out": 200,
         "source": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/benchmark-openai-gpt-oss-20b.htm, RAG scenario 1, read 2026-12-17"},

@@ -24,7 +24,7 @@ async def pool():
 
 async def test_migrations_idempotent_and_sink_writes(pool):
     await apply_migrations(pool)
-    assert await apply_migrations(pool) == []  # second run applies nothing
+    assert await apply_migrations(pool) == []
 
     rec = CallRecord(operation="test", provider="fake", model="fake-1", latency_ms=1.5, status="ok",
                      input_tokens=10, output_tokens=2, cached_tokens=None, run_id="pytest-db")

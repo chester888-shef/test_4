@@ -56,7 +56,7 @@ def ticket_cost(p: dict, triage: tuple, draft: tuple, cached: bool) -> dict:
     read = write = 0.0
     if cached:
         drafts = a["tickets_per_day"] * draft[2]
-        written = min(1.0, a["cache"]["hours_of_work"] * 60 / a["cache"]["ttl_min"] / drafts)  # share of drafts that write
+        written = min(1.0, a["cache"]["hours_of_work"] * 60 / a["cache"]["ttl_min"] / drafts)
         prefix = a["cache"]["prefix_tokens"] * draft[2]
         read, write = prefix * (1 - written), prefix * written
     t, d = call_cost(p, *triage[:2]), call_cost(p, *draft[:2], read, write)

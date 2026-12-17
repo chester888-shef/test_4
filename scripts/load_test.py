@@ -27,7 +27,7 @@ from app.reliability import BreakerProvider, CircuitBreaker, RetryingProvider
 from evals.score import pct
 
 PORT = 8011
-MODEL_S, SIGMA, CAPACITY = 1.0, 0.35, 32   # one call: median 1 s; the "server" runs 32 calls at once
+MODEL_S, SIGMA, CAPACITY = 1.0, 0.35, 32
 CLIENT_TIMEOUT_S = 70
 DRAFT = ("Hello, thank you for writing to us. A colleague will look at your case and reply to you here. "
          "Please tell us which browser you use and when you first saw the problem. Tasklane Support")
@@ -130,7 +130,6 @@ def to_markdown(rows: list[dict], raw: str) -> str:
 
 
 async def main() -> None:
-    # client and server share one process: 1252 connections need two files each, the usual limit of 1024 would lie to us
     resource.setrlimit(resource.RLIMIT_NOFILE, (65_536, max(65_536, resource.getrlimit(resource.RLIMIT_NOFILE)[1])))
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=PORT, log_level="warning"))
     serving = asyncio.create_task(server.serve())

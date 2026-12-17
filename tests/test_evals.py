@@ -30,8 +30,6 @@ def worse(rows, n):
     return bad
 
 
-# ---------- scoring ----------
-
 def test_field_scores_wrong_value_counts_twice_and_empty_is_not_a_hit():
     s = field_scores([("TL-1", "TL-1"), ("TL-2", "TL-9"), (None, "TL-3"), ("TL-4", None), (None, None)])
     assert (s["tp"], s["fp"], s["fn"]) == (1, 2, 2)
@@ -56,14 +54,12 @@ def test_first_run_has_no_baseline_and_writes_reports(tmp_path):
     assert "<table>" in (tmp_path / "eval_dev_gemini_1.html").read_text()
 
 
-# ---------- YOUR PART: gate ----------
-
 @pytest.mark.parametrize("baseline,current,ok", [
     (0.975, 0.980, True),
     (0.975, 0.975, True),
     (0.975, 0.960, True),
     (0.975, 0.900, False),
-    (0.900, 0.870, True),    # exactly 3 points: allowed, and a floating-point trap
+    (0.900, 0.870, True),
     (0.900, 0.869, False),
 ])
 def test_gate_rule(baseline, current, ok):
@@ -73,7 +69,7 @@ def test_gate_rule(baseline, current, ok):
 def test_gate_simulated_regression_fails_the_run(tmp_path):
     """Acceptance test of the assignment: macro-F1 falls by more than 3 points → the command exits with 1."""
     b = tmp_path / "b.json"
-    assert finish(GOOD, META, True, tmp_path, b) == 0              # accept the good result as the baseline
-    assert finish(worse(GOOD, 3), META, False, tmp_path, b) == 1   # 3 of 5 refunds are now wrong
+    assert finish(GOOD, META, True, tmp_path, b) == 0
+    assert finish(worse(GOOD, 3), META, False, tmp_path, b) == 1
     assert "FAILED" in (tmp_path / "eval_dev_gemini_1.md").read_text()
-    assert json.loads(b.read_text())["dev/m"]["macro_f1"] == 1.0   # a failed run never moves the baseline
+    assert json.loads(b.read_text())["dev/m"]["macro_f1"] == 1.0

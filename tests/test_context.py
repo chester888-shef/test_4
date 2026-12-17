@@ -3,8 +3,8 @@ import pytest
 from app.context import LIMITS, Budget, ModelLimits, TokenRateLimiter, fit_thread, limits_for, plan_budget
 from app.providers.base import ContextOverflowError
 
-words = lambda text: len(text.split())  # a counter that is easy to check by eye
-LIM = ModelLimits("tiny", window=100, max_output=30)  # reserve = 5
+words = lambda text: len(text.split())
+LIM = ModelLimits("tiny", window=100, max_output=30)
 
 
 def test_fixed_parts_first_then_the_rest_is_shared():
@@ -45,15 +45,13 @@ async def test_token_rate_limiter_waits_instead_of_getting_a_429():
         now[0] += s
 
     lim = TokenRateLimiter(6000, clock=lambda: now[0], sleep=sleep)
-    assert await lim.acquire(4000) == 0           # 2000 left in this minute
-    assert await lim.acquire(4000) == pytest.approx(20)  # 2000 more needed: 6000/min → 20 s
+    assert await lim.acquire(4000) == 0
+    assert await lim.acquire(4000) == pytest.approx(20)
     now[0] += 60
-    assert await lim.acquire(6000) == 0           # a full minute later the bucket is full again
+    assert await lim.acquire(6000) == 0
     with pytest.raises(ContextOverflowError):
-        await lim.acquire(7000)                   # can never fit into one minute
+        await lim.acquire(7000)
 
-
-# ---------- the budget in the service ----------
 
 THREAD = ["customer: My order is TL-424960."] + [f"agent: reply {i} " + "word " * 100 for i in range(40)] + ["customer: Any news?"]
 small = ModelLimits("small", 2_000, 500)

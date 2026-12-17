@@ -50,7 +50,7 @@ async def main() -> None:
                 pass
             if last["type"] == "done":
                 row |= {"config": PROMPT_VERSION, "text": last["text"], "sources": last["sources"], "versions": last["versions"]}
-            else:  # the service refused to draft: the human still needs something to score
+            else:
                 row["service_refused"] = last["reason"]
         if "text" not in row:
             system = NO_POLICY.format(language=LANGUAGES.get(safe.language, "English"))

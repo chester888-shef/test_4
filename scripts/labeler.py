@@ -42,7 +42,6 @@ def build_queue() -> dict:
     rng = random.Random(QUEUE_SEED)
     ids = sorted(METAS)
     by = lambda pred: sorted(i for i in ids if pred(METAS[i]))
-    # 30 key-point tickets: 20 normal (spread over categories), 4 threads, 6 adversarial; mixed dev/test.
     kp: list[str] = []
     normal = by(lambda m: m["kind"] == "normal" and m["intended_category"] != "other")
     by_cat: dict[str, list[str]] = {}
@@ -61,7 +60,6 @@ def build_queue() -> dict:
              [i for i in adv if METAS[i]["adv_type"] == "toxic"][:2] + \
              [i for i in adv if METAS[i]["adv_type"] == "pii_unusual"][:1]
     kp += picked
-    # Fill first 100 proportionally by split/kind, then the rest.
     rest = [i for i in ids if i not in kp]
     rng.shuffle(rest)
     need = TARGET_LABELED - len(kp)
@@ -97,7 +95,7 @@ def write_labels(labels: dict[str, dict]) -> None:
     with tmp.open("w", encoding="utf-8") as fh:
         for i in sorted(labels):
             fh.write(json.dumps(labels[i], ensure_ascii=False) + "\n")
-    os.replace(tmp, LABELS)  # atomic: a crash never leaves a half-written file
+    os.replace(tmp, LABELS)
 
 
 def prefill(tid: str) -> dict:

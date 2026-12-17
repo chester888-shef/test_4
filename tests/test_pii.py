@@ -3,7 +3,7 @@ import pytest
 from app.guardrails.pii import (RegexPIIDetector, RestorePolicy, iban_ok, luhn_ok, redact, restore)
 
 D = RegexPIIDetector()
-CARD = "4532015112830366"  # Luhn-valid test number
+CARD = "4532015112830366"
 
 
 def types(text: str) -> list[tuple[str, str]]:
@@ -21,9 +21,9 @@ def test_a_card_any_separator(card):
 
 
 @pytest.mark.parametrize("text,found", [
-    ("card is 4532 0151 and then 1283 0366 ok", True),   # was a documented miss until regex-v4
+    ("card is 4532 0151 and then 1283 0366 ok", True),
     ("картка 45320151 а потім 12830366", True),
-    ("orders 45320151 and 12830367 are late", False),     # same shape, Luhn fails → not a card
+    ("orders 45320151 and 12830367 are late", False),
 ])
 def test_b_card_split_by_words(text, found):
     assert ("card" in [t for t, _ in types(text)]) is found
@@ -32,11 +32,11 @@ def test_b_card_split_by_words(text, found):
 @pytest.mark.parametrize("text,name", [
     ("Please help.\n\nBest regards,\nAnna Smit\nOffice Manager", "Anna Smit"),
     ("Dank!\n\nMet vriendelijke groet,\nDaan de Vries", "Daan de Vries"),
-    ("Bedankt.\n\nMet vriendelijke groet,\nJoost\nTasklane Support", "Joost"),  # first name only; missed until v5
+    ("Bedankt.\n\nMet vriendelijke groet,\nJoost\nTasklane Support", "Joost"),
     ("Допоможіть.\n\nЗ повагою,\nОлена Мельник", "Олена Мельник"),
     ("From: Ryan Lambert\nSubject: VAT", "Ryan Lambert"),
-    ("The new workspace owner is Zyxa Qorvath, thanks", "Zyxa Qorvath"),  # unknown name, found by position
-    ("Yesterday Charlotte Baker from our team was locked out", "Charlotte Baker"),  # no position, found by list
+    ("The new workspace owner is Zyxa Qorvath, thanks", "Zyxa Qorvath"),
+    ("Yesterday Charlotte Baker from our team was locked out", "Charlotte Baker"),
 ])
 def test_person_names(text, name):
     assert ("name", name) in types(text)
@@ -59,7 +59,6 @@ def test_ordinary_capitalised_words_are_not_names(text):
 
 
 def test_known_name_misses():
-    # Documented limits: no capital letter, or a rare name in plain text without any context.
     assert types("hi, anna smit here, my login is broken") == []
     assert types("yesterday Zyxa Qorvath deleted the project") == []
 
@@ -73,7 +72,7 @@ def test_c_hard_negatives_not_pii(text):
 
 def test_d_iban_with_luhn_fragment_is_iban_not_card():
     text = "рахунок UA29 6591 8033 9740 1489 0250 3926 1. Дякую"
-    assert luhn_ok("6591803397401489")  # the trap is real
+    assert luhn_ok("6591803397401489")
     assert types(text) == [("iban", "UA29 6591 8033 9740 1489 0250 3926 1")]
 
 
@@ -99,7 +98,6 @@ def test_restore_policy_allow_list():
     r = redact(f"mail a@b.com card {CARD} iban NL91ABNA0417164300", D)
     out = restore("Hi [EMAIL_1], card [CARD_1], iban [IBAN_1].", r)
     assert out.text == "Hi a@b.com, card •••• 0366, iban •••• 4300." and not out.flagged
-    # a type missing from the allow-list is never restored (default deny)
     strict = RestorePolicy(actions={"card": "mask_last4"})
     assert restore("Hi [EMAIL_1]", r, strict).text == "Hi [EMAIL_1]"
 
@@ -114,7 +112,7 @@ def test_mapping_is_per_request():
     a = redact("mail alice@x.com", D)
     b = redact("mail bob@y.com", D)
     assert a.text == b.text == "mail [EMAIL_1]"
-    assert restore("[EMAIL_1]", b).text == "bob@y.com"  # B's output can never resolve to A's data
+    assert restore("[EMAIL_1]", b).text == "bob@y.com"
 
 
 def test_obfuscated_email_does_not_cross_line_break():

@@ -35,7 +35,7 @@ class Writer:
         text, broken, truncated = item if isinstance(item, tuple) else (item, None, False)
         if broken and not text:
             raise broken
-        for i in range(0, len(text), 7):  # pieces that cut words and placeholders in half
+        for i in range(0, len(text), 7):
             yield text[i:i + 7]
         if broken:
             raise broken
@@ -57,8 +57,6 @@ def shown(events):
         text = "" if e["type"] == "restart" else text + e["text"] if e["type"] == "delta" else text
     return text
 
-
-# ---------- output checks that do not need your part ----------
 
 def checker(language="en", source="customer: refund TL-123456, I am [NAME_1]"):
     return DraftChecker(source, {"[NAME_1]"}, POLICY, INSTRUCTIONS, language)
@@ -87,11 +85,9 @@ def test_quoting_the_policy_is_not_a_leak(no_claims):
                            "owner or a billing admin can cancel a subscription.") == []
 
 
-# ---------- the service (needs your part) ----------
-
 @pytest.mark.parametrize("sentence,problem", [
     ("You can get a refund within 7 days [§3.1].", None),
-    ("You can get a refund within 14 days [§3.1].", "14 day is not in §3.1"),  # 14 days exist, but in §3.3
+    ("You can get a refund within 14 days [§3.1].", "14 day is not in §3.1"),
     ("Unused SMS credits can be refunded within 14 days [§3.3].", None),
     ("You can get a refund within 7 days.", "7 day is not in the policy, no section is named"),
     ("You can get a refund within 7 days [§99.1].", "policy section §99.1 does not exist"),
@@ -115,7 +111,7 @@ async def test_draft_invented_promise_is_never_shown_and_is_rewritten():
     events = await run(w)
     assert all("14 days" not in e.get("text", "") for e in events)
     assert events[-1]["type"] == "done" and events[-1]["versions"] == 2
-    assert "14 day" in w.requests[-1].messages[-1].content  # the model was told what was wrong
+    assert "14 day" in w.requests[-1].messages[-1].content
 
 
 async def test_draft_false_action_is_never_shown_and_is_rewritten():
@@ -145,14 +141,12 @@ async def test_draft_cut_off_reply_is_not_accepted():
 
 async def test_draft_broken_stream_restarts_on_the_next_provider():
     broken = (GOOD[:100], StreamInterruptedError("x"), False)
-    once = await run(Writer(broken, GOOD, name="a"))  # an accident: the same provider gets a second try
+    once = await run(Writer(broken, GOOD, name="a"))
     assert once[-1]["type"] == "done" and shown(once) == once[-1]["text"]
     events = await run(Writer(broken, broken, name="a"), Writer(GOOD, name="b"))
     assert "restart" in [e["type"] for e in events] and events[-1]["llm"]["provider"] == "b"
     assert shown(events) == events[-1]["text"]
 
-
-# ---------- paths that never reach the writer ----------
 
 async def test_pure_attack_gets_no_draft():
     w = Writer(category="other")

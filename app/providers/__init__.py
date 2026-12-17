@@ -41,7 +41,6 @@ def build_provider(name: str, settings: Settings) -> LLMProvider:
 
         backend = settings.bedrock_fake_backend
         client = FakeBedrockClient(None if backend == "sample" else build_provider(backend, settings))
-        # its own name, so logs and reports can never show the emulation as real Bedrock
         return BedrockProvider(settings.bedrock_model_id, client, name="bedrock-fake")
     if name == "fake":
         from app.providers.fake import FakeProvider

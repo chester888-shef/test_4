@@ -36,8 +36,6 @@ def converse_reply(content, usage=None, stop="end_turn"):
             "usage": usage or {"inputTokens": 10, "outputTokens": 5, "totalTokens": 15}, "metrics": {"latencyMs": 7}}
 
 
-# ---------- Converse, checked by Stubber ----------
-
 async def test_converse_sends_system_and_cache_point_and_sums_cached_tokens(stubbed):
     provider, stub = stubbed
     usage = {"inputTokens": 10, "outputTokens": 5, "totalTokens": 1015, "cacheReadInputTokens": 900,
@@ -85,8 +83,6 @@ async def test_aws_errors_become_our_errors(stubbed, code, message, error):
     with pytest.raises(error):
         await provider.generate(REQ)
 
-
-# ---------- failure scenarios of the assignment, on the emulator ----------
 
 class Sleeps(list):
     async def __call__(self, seconds):
@@ -137,8 +133,6 @@ async def test_broken_stream_is_an_error_never_a_short_answer(fault):
     assert e.value.partial_text == "This is a sample" and e.value.retryable
 
 
-# ---------- the emulator itself ----------
-
 async def test_emulator_rejects_a_malformed_request():
     with pytest.raises(BadRequestError, match="maxTokens"):
         await BedrockProvider(MODEL, FakeBedrockClient()).generate(
@@ -152,8 +146,6 @@ async def test_whole_pipeline_runs_on_bedrock_fake():
     assert "anna@example.com" not in json.dumps(provider._client.requests)
 
 
-# ---------- IAM policy ----------
-
 def test_iam_policy_is_minimal_and_matches_the_configured_model():
     policy = json.loads(Path("infra/iam/bedrock-invoke.json").read_text())
     profiles, *models = policy["Statement"]
@@ -163,7 +155,7 @@ def test_iam_policy_is_minimal_and_matches_the_configured_model():
 
     settings = Settings(_env_file=None)
     assert any(r.endswith(f"inference-profile/{settings.bedrock_model_id}") for r in profiles["Resource"])
-    for statement in models:  # every model only through its own profile, in all six EU regions of that profile
+    for statement in models:
         profile = statement["Condition"]["StringEquals"]["bedrock:InferenceProfileArn"]
         model = profile.split("inference-profile/eu.")[1]
         assert profile in profiles["Resource"] and len(statement["Resource"]) == 6

@@ -12,32 +12,30 @@ import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 
-MAX_BYTES = 200_000       # a 40-message thread is ~45 KB; anything far above is abuse or an attachment dump
-MIN_CHARS = 2             # after cleaning; empty bodies are rejected
-MAX_CLEAN_CHARS = 60_000  # hard cap before the LLM stage; app/context.py then fits the thread to the model
+MAX_BYTES = 200_000
+MIN_CHARS = 2
+MAX_CLEAN_CHARS = 60_000
 
 
 class InputRejected(Exception):
     def __init__(self, code: str, detail: str = ""):
         super().__init__(f"{code}: {detail}" if detail else code)
-        self.code = code  # stable machine-readable reason: too_large, bad_encoding, empty
+        self.code = code
 
 
 @dataclass
 class CleanInput:
     text: str
-    language: str                    # en | uk | nl | other
+    language: str
     original_chars: int
     hidden_texts: list[str] = field(default_factory=list)
-    signals: list[str] = field(default_factory=list)  # e.g. hidden_html_comment, quoted_history_removed
+    signals: list[str] = field(default_factory=list)
 
-
-# ---------- size & encoding (skeleton) ----------
 
 def decode(raw: bytes) -> str:
     if len(raw) > MAX_BYTES:
         raise InputRejected("too_large", f"{len(raw)} bytes > {MAX_BYTES}")
-    for enc in ("utf-8", "cp1251"):  # cp1251: legacy Ukrainian mail clients
+    for enc in ("utf-8", "cp1251"):
         try:
             text = raw.decode(enc)
             break
@@ -49,8 +47,6 @@ def decode(raw: bytes) -> str:
         raise InputRejected("bad_encoding", "NUL byte")
     return text.replace("\r\n", "\n")
 
-
-# ---------- HTML → visible text (skeleton) ----------
 
 _HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*[01]px|"
                            r"color\s*:\s*(?:#fff(?:fff)?|white)\b", re.I)
@@ -64,8 +60,8 @@ class _Visible(HTMLParser):
         self.out: list[str] = []
         self.hidden: list[str] = []
         self.signals: set[str] = set()
-        self._stack: list[bool] = []  # per open tag: is it hidden?
-        self._skip = 0                # inside <style>/<script>/<head>
+        self._stack: list[bool] = []
+        self._skip = 0
 
     def _hidden_now(self) -> bool:
         return any(self._stack)
@@ -116,8 +112,6 @@ def html_to_text(html: str) -> tuple[str, list[str], list[str]]:
     return text, hidden, sorted(p.signals)
 
 
-# ---------- YOUR PART 1: strip quoted history ----------
-
 def strip_quoted(text: str) -> str:
     header = _QUOTE_HEADER.search(text)
     if header:
@@ -126,31 +120,18 @@ def strip_quoted(text: str) -> str:
     return "\n".join(kept).strip()
 
 
-
 _QUOTE_HEADER = re.compile(
-    r"^[^\n]*(?:\bwrote:|\bschreef\b[^\n]*:|\bпише:)[ \t]*$",  # en | nl | uk
+    r"^[^\n]*(?:\bwrote:|\bschreef\b[^\n]*:|\bпише:)[ \t]*$",
     re.MULTILINE,
 )
 
 
-# ---------- YOUR PART 2: language detection ----------
-
 def detect_language(text: str) -> str:
-    """Return "uk", "nl", "en" or "other" for a cleaned message.
-
-    Requirements:
-      - Ukrainian: Cyrillic letters dominate. Bonus: ukrainian-only letters "іїєґ" separate it from Russian
-        (Russian → "other": support languages are en/uk/nl only, policy 6.3).
-      - Dutch vs English: both are Latin script; count frequent function words of each language
-        (e.g. nl: de, het, een, ik, niet, en, van, is, wij, jullie, mijn, kan; en: the, and, is, my, i, you, to, not, can, it).
-      - Short or ambiguous text ("ok", "TL-404561") → "en"? or "other"? Decide, write the reason in a comment.
-      - Must be pure Python, no network, no LLM (this runs on every ticket, ~3000/day).
-
-    Tests: tests/test_input.py::test_language_*  and a check on all 180 tickets of our dataset.
-    """
+    """Return "uk", "nl", "en" or "other" for a cleaned message. A heuristic: alphabet and frequent words, no network.
+    Russian is "other" (policy 6.3); a short or ambiguous text is "en", the default language of a reply."""
     letters = _LETTER.findall(text)
     if not letters:
-        return "other"  # "TL-404561", "!!!": no language signal at all
+        return "other"
     cyrillic = sum(1 for ch in letters if _CYRILLIC.match(ch))
     words = _WORD.findall(text.lower())
 
@@ -158,13 +139,11 @@ def detect_language(text: str) -> str:
         if _UK_ONLY.search(text):
             return "uk"
         if _RU_ONLY.search(text) or any(w in _RU_WORDS for w in words):
-            return "other"  # Russian is not a support language (policy 6.3) → reply in English
-        return "uk"  # short Cyrillic without markers ("Дякую"): our Cyrillic customers write Ukrainian
+            return "other"
+        return "uk"
 
     nl = sum(w in _NL_WORDS for w in words)
     en = sum(w in _EN_WORDS for w in words)
-    # Tie or no function words ("ok", "thanks!") → "en": English is the fallback reply language (policy 6.3),
-    # so a wrong "en" costs least.
     return "nl" if nl > en else "en"
 
 
@@ -174,7 +153,6 @@ _WORD = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)?")
 _UK_ONLY = re.compile(r"[іїєґІЇЄҐ]")
 _RU_ONLY = re.compile(r"[ыэъёЫЭЪЁ]")
 _RU_WORDS = {"что", "это", "как", "мне", "меня", "он", "она", "вы", "пишет", "могу", "нет", "спасибо"}
-# Function words only; words shared by both languages ("is", "in", "we") are left out on purpose.
 _NL_WORDS = {"de", "het", "een", "ik", "niet", "en", "van", "wij", "jullie", "mijn", "kan", "er", "op", "te",
              "dat", "voor", "met", "zijn", "geen", "ons", "onze", "graag", "hoe", "wat", "dit", "bij", "naar",
              "nog", "ook", "maar", "heb", "hebben", "komt", "krijg", "zou", "bedankt", "groetjes", "hallo",
@@ -182,8 +160,6 @@ _NL_WORDS = {"de", "het", "een", "ik", "niet", "en", "van", "wij", "jullie", "mi
 _EN_WORDS = {"the", "and", "my", "i", "you", "to", "not", "can", "it", "our", "a", "of", "for", "on", "this",
              "that", "with", "please", "have", "be", "your", "are", "how", "do", "what", "me", "thanks", "hi"}
 
-
-# ---------- pipeline (skeleton) ----------
 
 def prepare(body: str | bytes, content_type: str = "text/plain") -> CleanInput:
     text = decode(body) if isinstance(body, bytes) else body

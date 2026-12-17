@@ -35,35 +35,24 @@ class RetryingProvider:
                     yield item
                 return
             except ProviderError as e:
-                if started:  # the caller already has a part of this answer: only it can decide to start over
+                if started:
                     raise
                 await self._wait_or_raise(e, attempt)
 
     async def _wait_or_raise(self, e: ProviderError, attempt: int) -> None:
         wait = self._rng.uniform(0, min(self.cap_s, self.base_s * 2 ** attempt))
         told = getattr(e, "retry_after_s", None) or 0.0
-        # "come back in 14 minutes" is useless for a waiting customer: give up, let the fallback work
-        # a timeout already took llm_timeout_s; two more would eat the whole deadline before the fallback gets a chance
         if not e.retryable or isinstance(e, ProviderTimeoutError) or attempt == self.max_tries - 1 or told > self.cap_s:
             raise e
         await self._sleep(told + wait)
 
 
 class CircuitBreaker:
-    """Like the fuse in an apartment: after too many failures it cuts the line, and later carefully tries again.
+    """Stops calls to a provider that is down.
 
-    States:
-        CLOSED     normal work, calls go through
-        OPEN       the provider is considered down, calls are refused at once
-        HALF_OPEN  the pause is over, exactly ONE trial call is on its way; everybody else is still refused
-
-    Attributes you work with (already created in __init__):
-        self.state      CLOSED | OPEN | HALF_OPEN
-        self.failures   failures in a row
-        self.opened_at  self.clock() at the moment the breaker opened
-        self.threshold  how many failures in a row open it
-        self.pause_s    how long it stays open before a trial
-        self.clock()    current time in seconds (tests pass a fake clock, so no real waiting)
+    CLOSED     normal work, calls go through
+    OPEN       `threshold` failures in a row: calls are refused at once for `pause_s` seconds
+    HALF_OPEN  the pause is over: one trial call goes through, its result closes or reopens the circuit
     """
 
     def __init__(self, threshold: int = 5, pause_s: float = 30.0, clock: Callable[[], float] = time.monotonic):
@@ -72,19 +61,18 @@ class CircuitBreaker:
 
     def allow(self) -> bool:
         if self.state == CLOSED:
-            return True 
+            return True
         tm = self.clock() - self.opened_at
         if self.state == OPEN and self.pause_s <= tm:
             self.state = HALF_OPEN
             return True
-        return False     
-
+        return False
 
 
     def on_success(self) -> None:
         self.state = CLOSED
         self.failures = 0
-        
+
 
     def on_failure(self) -> None:
         self.failures += 1
@@ -107,10 +95,10 @@ class BreakerProvider:
         except ProviderError as e:
             self.breaker.on_failure() if e.retryable else self.breaker.on_success()
             raise
-        except GeneratorExit:  # the reader stopped listening: the provider itself was fine
+        except GeneratorExit:
             self.breaker.on_success()
             raise
-        except BaseException:  # cancelled or a bug: an unfinished trial call must not block the breaker for ever
+        except BaseException:
             if self.breaker.state == HALF_OPEN:
                 self.breaker.on_failure()
             raise

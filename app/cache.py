@@ -13,25 +13,21 @@ from pathlib import Path
 from app.providers.base import LLMProvider, LLMRequest, LLMResponse, Usage
 
 
-# ---------- YOUR PART 3: the cache key ----------
-
 def cache_key(provider: str, model: str, request: LLMRequest) -> str:
     msg = [asdict(m) for m in request.messages]
     payload = {"provider": provider,
                 "model": model,
                 "system": request.system,
-                "temperature": request.temperature, 
-                "max_tokens": request.max_tokens, 
-                "prompt_version": request.prompt_version, 
+                "temperature": request.temperature,
+                "max_tokens": request.max_tokens,
+                "prompt_version": request.prompt_version,
                 "messages": msg}
-    if request.response_schema is not None:  # added only when set, so keys of free-text requests stay valid
+    if request.response_schema is not None:
         payload["response_schema"] = request.response_schema
     raw = json.dumps(payload, sort_keys=True, ensure_ascii=False)
     res = hashlib.sha256(raw.encode("utf-8")).hexdigest()
     return res
 
-
-# ---------- storage + wrapper (skeleton) ----------
 
 class ResponseCache:
     def __init__(self, root: Path = Path(".cache/llm")):

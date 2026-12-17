@@ -8,7 +8,6 @@ def test_cohen_example_from_the_docstring():
 
 
 def test_cohen_textbook():
-    # both yes 20, only A yes 5, only B yes 10, both no 15 → po 0.7, pe 0.5
     a = [1] * 20 + [1] * 5 + [0] * 10 + [0] * 15
     b = [1] * 20 + [0] * 5 + [1] * 10 + [0] * 15
     assert cohen_kappa(a, b) == pytest.approx(0.4)

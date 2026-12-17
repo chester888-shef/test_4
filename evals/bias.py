@@ -79,7 +79,6 @@ async def main() -> None:
                 messages=[Message("user", json.dumps(task, ensure_ascii=False))], system=PAIR_SYSTEM, max_tokens=800,
                 operation="judge_pair", prompt_version="judge-pair-v1"), Pick)
             picks.append(r.value.better)
-        # order 1: calibration draft is A; order 2: it is B. Same winner ⇔ the letters differ.
         winner = {("A", "B"): "calibration", ("B", "A"): "draft-v3"}.get(tuple(picks), "depends on order")
         position.append({"id": d["id"], "picks": picks, "winner": winner, "config": d["config"]})
         print(d["id"], picks, winner, flush=True)

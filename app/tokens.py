@@ -13,9 +13,9 @@ import tiktoken
 
 from app.providers.base import LLMRequest
 
-HARMONY_PER_MESSAGE = 4  # role markers of the gpt-oss chat template
-GPT_OSS_FIXED = 66  # hidden system preamble of the template: billed - counted was exactly 66 on all 50 requests (D-027)
-GEMINI_FIXED = 1  # billed - count_tokens was exactly 1 on all 108 requests (D-027)
+HARMONY_PER_MESSAGE = 4
+GPT_OSS_FIXED = 66
+GEMINI_FIXED = 1
 
 
 def chars_div_4(request: LLMRequest) -> int:
@@ -43,5 +43,5 @@ def local_tokens(text: str) -> int:
     reserve in app/context.py covers the difference. Without the tokenizer file: half the bytes, on the safe side."""
     try:
         return len(_harmony().encode(text, disallowed_special=()))
-    except Exception:  # tiktoken downloads its file once; a closed network must not stop the service
+    except Exception:
         return len(text.encode()) // 2

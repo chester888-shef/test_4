@@ -14,14 +14,14 @@ from pydantic import BaseModel, ValidationError
 from app.providers.base import InvalidOutputError, LLMProvider, LLMRequest, LLMResponse, Message, ProviderError
 
 T = TypeVar("T", bound=BaseModel)
-MAX_ATTEMPTS = 3  # per provider: 1 try + 2 corrections
+MAX_ATTEMPTS = 3
 
 
 @dataclass
 class Attempt:
     provider: str
     model: str
-    outcome: str  # valid | invalid | <ProviderError class name>
+    outcome: str
     detail: str = ""
     input_tokens: int | None = None
     output_tokens: int | None = None
@@ -55,7 +55,6 @@ def json_schema_of(model: type[BaseModel]) -> dict:
             return node
         if "$ref" in node:
             return walk(defs[node["$ref"].rsplit("/", 1)[1]])
-        # "properties" maps FIELD NAMES to schemas: a field called "title" must survive
         out = {k: ({name: walk(sub) for name, sub in v.items()} if k == "properties" else walk(v))
                for k, v in node.items() if k not in ("title", "default", "description")}
         if out.get("type") == "object":
@@ -75,11 +74,11 @@ async def generate_structured(providers: list[LLMProvider], request: LLMRequest,
     attempts: list[Attempt] = []
     request = replace(request, response_schema=json_schema_of(model))
     for provider in providers:
-        messages = list(request.messages)  # a new provider starts clean, without another model's mistakes
+        messages = list(request.messages)
         for _ in range(max_attempts):
             try:
                 resp: LLMResponse = await provider.generate(replace(request, messages=messages))
-            except InvalidOutputError as e:  # the provider rejected the model's answer: same as an invalid answer
+            except InvalidOutputError as e:
                 attempts.append(Attempt(provider.name, provider.model, "invalid", str(e)[:300]))
                 continue
             except ProviderError as e:

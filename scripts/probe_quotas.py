@@ -18,7 +18,6 @@ from app.config import get_settings
 from app.providers import build_provider
 from app.providers.base import LLMRequest, Message, ProviderError
 
-# ~2-3k tokens of stable prefix: implicit caching usually needs >= 1024 tokens.
 STABLE_PREFIX = ("Refund policy clause: refunds are possible within 14 days of purchase "
                  "for annual plans and 7 days for monthly plans. ") * 120
 
@@ -76,7 +75,6 @@ async def probe(name: str, settings) -> dict:
     out["hello"] = await call(provider, LLMRequest(
         messages=[Message("user", "Reply with exactly: ok")], max_tokens=200, operation="probe"))
 
-    # Caching probe: same long prefix twice, then a broken prefix.
     def req(prefix: str, q: str) -> LLMRequest:
         return LLMRequest(messages=[Message("user", prefix + "\n\nQuestion: " + q)],
                           max_tokens=200, operation="probe")

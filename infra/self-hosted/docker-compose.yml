@@ -7,7 +7,7 @@
 #   SELF_HOSTED_BASE_URL=http://vllm:8000/v1       SELF_HOSTED_API_KEY=<the same key>
 services:
   vllm:
-    image: vllm/vllm-openai:v0.35.0   # an exact version that passed the evaluation, never "latest"
+    image: vllm/vllm-openai:v0.35.0   # an exact version, never "latest"; evaluate it before launch
     command:
       - --model=/models/gpt-oss-20b
       - --served-model-name=gpt-oss-20b

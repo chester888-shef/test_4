@@ -17,9 +17,9 @@ from typing import NamedTuple
 
 
 class Claim(NamedTuple):
-    kind: str      # money | percent | period
+    kind: str
     value: float
-    unit: str      # eur, usd, ... | % | minute, hour, business hour, day, business day, week, month, year
+    unit: str
 
 
 _NUM = r"\d+(?:[.,  ]\d{3})*(?:[.,]\d+)?"
@@ -36,7 +36,7 @@ _WORDS = {w: n for n, ws in {
     9: "nine дев'ять дев’ять negen", 10: "ten десять десяти tien", 12: "twelve дванадцять twaalf",
     14: "fourteen чотирнадцять чотирнадцяти veertien", 30: "thirty тридцять тридцяти dertig",
 }.items() for w in ws.split()}
-_UNITS = [  # order matters: "business day" before "day"
+_UNITS = [
     ("business day", r"(?:business|working)[ -]days?|робоч\w+ (?:дн\w+|день)|werkdag(?:en)?"),
     ("business hour", r"(?:business|working)[ -]hours?|робоч\w+ годин\w*|werku(?:ur|ren)"),
     ("minute", r"minutes?|хвилин\w*|minuten|minuut"), ("hour", r"hours?|годин\w*|uren|uur"),
@@ -74,7 +74,7 @@ def parse_number(s: str) -> float:
     if s in _WORDS:
         return float(_WORDS[s])
     s = re.sub(r"[  ]", "", s)
-    if re.search(r"[.,]\d{3}$", s) and not re.search(r"[.,]\d{1,2}$", s):  # 1.234 / 1,234 = thousands
+    if re.search(r"[.,]\d{3}$", s) and not re.search(r"[.,]\d{1,2}$", s):
         return float(re.sub(r"[.,]", "", s))
     whole, dec = re.fullmatch(r"(.*?)(?:[.,](\d{1,2}))?", s).groups()
     return float(re.sub(r"[.,]", "", whole) + "." + (dec or "0"))
@@ -100,9 +100,9 @@ def extract_claims(text: str) -> list[Claim]:
 def ungrounded(draft: list[Claim], policy: list[Claim], ticket: list[Claim]) -> list[Claim]:
     bad = []
     for c in draft:
-        if c in policy: 
+        if c in policy:
             continue
-        if c.kind == "money" and c in ticket:  
+        if c.kind == "money" and c in ticket:
             continue
         bad.append(c)
     return bad

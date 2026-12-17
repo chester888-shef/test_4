@@ -15,4 +15,4 @@ def test_handbook_is_complete_and_grounded():
         text = (ROOT / "sections" / f"{s['id']}.md").read_text(encoding="utf-8")
         assert not body_numbers(text) - allowed, (s["id"], body_numbers(text) - allowed)
         assert numbers(" ".join(s["facts"])) <= body_numbers(text), s["id"]
-    assert len((ROOT / "policies.md").read_text(encoding="utf-8").split()) >= 40000  # ~80 pages
+    assert len((ROOT / "policies.md").read_text(encoding="utf-8").split()) >= 40000

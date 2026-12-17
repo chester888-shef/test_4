@@ -19,18 +19,18 @@ class FakeProvider:
         latency_s: float = 0.0,
         rate_limit_prob: float = 0.0,
         seed: int | None = None,
-        latency_sigma: float = 0.0,    # spread of a log-normal latency; latency_s is then the median
-        capacity: int | None = None,   # so many calls run at once, the others wait inside, like on one GPU
+        latency_sigma: float = 0.0,
+        capacity: int | None = None,
         timeout_s: float | None = None,
     ):
         self.name, self.model, self.reply = name, model, reply
         self.latency_s, self.latency_sigma, self.timeout_s = latency_s, latency_sigma, timeout_s
         self.rate_limit_prob = rate_limit_prob
-        self.down = False  # True = every call fails at once with 503
-        self.hanging = False  # True = the server accepts the call and never answers
+        self.down = False
+        self.hanging = False
         self._rng = random.Random(seed)
         self._places = asyncio.Semaphore(capacity) if capacity else None
-        self.reply_draft: str | None = None  # another text for requests without a schema
+        self.reply_draft: str | None = None
         self.calls: list[LLMRequest] = []
 
     async def _work(self) -> None:
@@ -55,7 +55,7 @@ class FakeProvider:
         except TimeoutError as e:
             raise ProviderTimeoutError("fake timeout") from e
         text = self.reply if request.response_schema or not self.reply_draft else self.reply_draft
-        if request.response_schema and self.reply == "ok":  # "ok" would never pass a schema
+        if request.response_schema and self.reply == "ok":
             text = json.dumps(sample_from_schema(request.response_schema))
         prompt_chars = sum(len(m.content) for m in request.messages) + len(request.system or "")
         return LLMResponse(

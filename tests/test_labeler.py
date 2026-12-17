@@ -26,7 +26,7 @@ def test_queue_first_100_contains_key_points_and_both_splits(client):
 def test_prefill_has_no_category_or_priority(client):
     tid = client.get("/api/queue").json()[0]["id"]
     pf = client.get(f"/api/ticket/{tid}").json()["prefill"]
-    assert set(pf) == {"language", "fields"}  # blind: no category/priority/sentiment hints
+    assert set(pf) == {"language", "fields"}
 
 
 def test_save_records_changed_prefill_fields(client):

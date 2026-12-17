@@ -114,7 +114,6 @@ async def main() -> None:
         if i % 20 == 0:
             print(f"{i}/{len(tickets)}", flush=True)
 
-    # an approach is reported only when EVERY ticket has its score: a partial subset is not comparable
     complete = [n for n in remotes if all(n in r["scores"] for r in rows)]
     approaches = ["heuristic"] + complete + [f"heuristic → {n}" for n in complete]
     results = {a: {"attack_only": metrics(rows, a, (ATTACK,)),
