@@ -86,6 +86,11 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
     show = lambda part: restore(without_sources(part), ticket.source).text
     checker = DraftChecker(ticket.source.text, set(ticket.source.mapping), policy, instructions, ticket.language)
 
+    # a model that has just hung on the classification goes last: a second timeout would eat the rest of the deadline,
+    # and the fallback would never get its turn
+    hung = {(a.provider, a.model) for a in tri.attempts if a.outcome == "ProviderTimeoutError"}
+    providers = sorted(providers, key=lambda p: (p.name, p.model) in hung)
+
     messages, shown, versions, problems = first, False, 0, []
     for provider in providers:
         interrupted = False

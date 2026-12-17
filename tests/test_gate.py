@@ -10,6 +10,7 @@ from app.main import Routes, app, build_routes
 from app.providers import parse_route
 from app.providers.fake import FakeProvider
 from app.providers.logging import MemorySink
+from app.reliability import reliable
 
 TICKET = {"subject": "Hi", "messages": [{"role": "customer", "body": "The board does not load since this morning, please help."}]}
 
@@ -96,3 +97,19 @@ def test_long_thread_is_cut_before_the_call(monkeypatch):
         sent = json.loads(model.calls[0].messages[0].content)["ticket"]
         assert "TL-424960" in sent and "Message 59" in sent and "Message 3." not in sent
         assert client.post("/triage", json={"messages": [{"body": "Слово за словом. " * 3000}]}).status_code == 413
+
+
+def test_hanging_model_still_leaves_time_for_a_draft_from_the_fallback():
+    """Same proportions as in production: one timeout is half of the deadline (30 s and 60 s), /draft makes two calls."""
+    s = Settings(_env_file=None)
+    scale = 0.5 / s.llm_timeout_s
+    hanging, spare = FakeProvider("first", timeout_s=0.5), FakeProvider("spare")
+    hanging.hanging = True
+    spare.reply_draft = ("Hello, thank you for writing to us. A colleague will look at your case and reply to you here "
+                         "soon. Tasklane Support")
+    with TestClient(app) as client:
+        route = [reliable(hanging), reliable(spare)]
+        app.state.routes, app.state.deadline_s = Routes(route, route), s.request_deadline_s * scale
+        for _ in range(6):
+            assert "event: done" in client.post("/draft", json=TICKET).text
+    assert len(hanging.calls) == 5  # one per ticket, then the circuit breaker stops asking

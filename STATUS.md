@@ -5,7 +5,7 @@
 ## Готово
 - Сервіс `/triage` і `/draft`, захист входу й виходу, роутинг, резерв, запобіжник, черга.
 - Оцінка: 5 конфігурацій на test, regression gate, суддя (не відкалібрований, D-025).
-- Документи: `docs/REPORT.md`, `docs/SELF_HOSTED.md`, `docs/BEDROCK.md`, D-001…D-035.
+- Документи: `docs/REPORT.md`, `docs/SELF_HOSTED.md`, `docs/BEDROCK.md`, D-001…D-036.
 
 ## Лишилось
 - Тренування відповідей до захисту.
@@ -17,6 +17,6 @@
 - Будь-що на справжньому Bedrock або GPU.
 
 ## Остання перевірка (2026-12-17)
-- pytest: 303 passed. Regression gate: PASSED, dev macro-F1 0.975.
+- pytest: 304 passed. Regression gate: PASSED, dev macro-F1 0.975.
 - `python -m evals.compare --offline` дає ті самі цифри, що й прогін із мережею.
 - Образ перезібрано, `.env` у ньому немає.
