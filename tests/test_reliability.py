@@ -4,7 +4,7 @@ import random
 import pytest
 
 from app.providers.base import (BadRequestError, CircuitOpenError, LLMRequest, LLMResponse, Message,
-                                ProviderUnavailableError, RateLimitError, Usage)
+                                ProviderTimeoutError, ProviderUnavailableError, RateLimitError, Usage)
 from app.reliability import CLOSED, HALF_OPEN, OPEN, BreakerProvider, CircuitBreaker, RetryingProvider
 
 REQ = LLMRequest(messages=[Message("user", "hi")])
@@ -148,3 +148,10 @@ async def test_breaker_cancelled_trial_does_not_block_for_ever():
         await BreakerProvider(Scripted(asyncio.CancelledError()), b).generate(REQ)
     clock.now += 30
     assert b.allow()
+
+
+async def test_timeout_is_not_repeated_so_that_the_fallback_gets_its_turn():
+    p = Scripted(ProviderTimeoutError("30 s"), "late")
+    with pytest.raises(ProviderTimeoutError):
+        await RetryingProvider(p, sleep=Sleeps()).generate(REQ)
+    assert p.calls == 1

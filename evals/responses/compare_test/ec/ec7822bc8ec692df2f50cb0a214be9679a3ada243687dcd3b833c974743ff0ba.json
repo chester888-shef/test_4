@@ -1,0 +1,1 @@
+{"text": "", "usage": {"input_tokens": 3419, "output_tokens": 800, "cached_tokens": null, "cache_write_tokens": null}, "provider": "groq", "model": "openai/gpt-oss-20b", "latency_ms": 1340.5758109875023, "truncated": true}

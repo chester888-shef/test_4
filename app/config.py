@@ -27,6 +27,22 @@ class Settings(BaseSettings):
     default_provider: str = "gemini"  # gemini | groq | bedrock | bedrock-fake | fake
     llm_timeout_s: float = 30.0
 
+    # Routing: "provider:model,provider:model", the first one is used, the next ones are the fallback.
+    # Empty = default_provider for everything. Example: TRIAGE_ROUTE=groq:openai/gpt-oss-20b,gemini:gemini-3.5-flash-lite
+    triage_route: str = ""
+    draft_route: str = ""
+
+    # A self-hosted vLLM / SGLang server (docs/SELF_HOSTED.md); route name: self-hosted:<served model name>
+    self_hosted_base_url: str = "http://vllm:8000/v1"
+    self_hosted_api_key: str = "not-set"
+    self_hosted_model: str = "gpt-oss-20b"
+
+    # Backpressure (app/gate.py) and the longest time one request may take in total, retries and fallback included
+    max_active: int = 32
+    max_waiting: int = 64
+    max_wait_s: float = 5.0
+    request_deadline_s: float = 60.0
+
     policy_facts_path: str = "datasets/policies/facts.json"
 
 

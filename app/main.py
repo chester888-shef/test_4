@@ -1,36 +1,56 @@
+import asyncio
 import json
+import time
+import uuid
 from contextlib import asynccontextmanager
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime
 from typing import Literal
 
 from fastapi import FastAPI
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
 from app.db import PostgresSink, apply_migrations
 from app.draft import draft
+from app.gate import Gate, GatedStream, Overloaded
 from app.guardrails.input import InputRejected
 from app.guardrails.output import load_policy
-from app.providers import build_provider
+from app.providers import build_step, parse_route
 from app.providers.base import LLMProvider
 from app.providers.logging import CallSink, LoggingProvider
 from app.reliability import reliable
-from app.triage import make_safe, triage
+from app.triage import make_safe, triage_safe
 
 
-def build_providers(settings: Settings, sink: CallSink) -> list[LLMProvider]:
-    """Default provider first, the others as fallback. A provider without a key is left out."""
-    if settings.default_provider in ("fake", "bedrock-fake"):  # emulations stay alone: no silent real calls
-        names = [settings.default_provider]
-    else:
-        keys = {"gemini": settings.gemini_api_key, "groq": settings.groq_api_key}
-        names = sorted((n for n, k in keys.items() if k), key=lambda n: n != settings.default_provider)
-        if settings.default_provider == "bedrock":
-            names = ["bedrock", *names]
-    return [reliable(LoggingProvider(build_provider(n, settings), sink)) for n in names]
+@dataclass
+class Routes:
+    """Who answers what: the first provider of a list is used, the next ones are the fallback."""
+    triage: list[LLMProvider]
+    draft: list[LLMProvider]
+
+
+def build_routes(settings: Settings, sink: CallSink) -> Routes:
+    """Small model → triage, stronger model → drafts, if the routes are configured; otherwise default_provider first and
+    the other free APIs as fallback. A provider without a key is left out. One model has ONE circuit breaker for both
+    routes: when it is down, it is down for everybody."""
+    keys = {"gemini": settings.gemini_api_key, "groq": settings.groq_api_key}
+    if settings.default_provider in keys:
+        default = [(n, None) for n in sorted((n for n, k in keys.items() if k), key=lambda n: n != settings.default_provider)]
+    else:  # emulations: no silent real calls. bedrock, self-hosted: real tickets must never slip to a free API, which
+        default = [(settings.default_provider, None)]  # may keep them; a fallback there is named in the route on purpose
+    built: dict[tuple, LLMProvider] = {}
+
+    def route(configured: str) -> list[LLMProvider]:
+        steps = [s for s in parse_route(configured) if keys.get(s[0], "no key needed")] or default
+        for s in steps:
+            if s not in built:
+                built[s] = reliable(LoggingProvider(build_step(*s, settings), sink))
+        return [built[s] for s in steps]
+
+    return Routes(route(settings.triage_route), route(settings.draft_route))
 
 
 @asynccontextmanager
@@ -40,7 +60,9 @@ async def lifespan(app: FastAPI):
     await pool.open(wait=True, timeout=30)
     await apply_migrations(pool)
     app.state.pool = pool
-    app.state.providers = build_providers(settings, PostgresSink(pool))
+    app.state.routes = build_routes(settings, PostgresSink(pool))
+    app.state.gate = Gate(settings.max_active, settings.max_waiting, settings.max_wait_s)
+    app.state.deadline_s = settings.request_deadline_s
     yield
     await pool.close()
 
@@ -68,10 +90,20 @@ async def no_provider(request, e: NoProvider):
                          "emulation without keys: DEFAULT_PROVIDER=bedrock-fake"}, status_code=503)
 
 
-def providers() -> list[LLMProvider]:
-    if not app.state.providers:  # never switch to the emulation silently: its answers would look real
+def routes() -> Routes:
+    if not app.state.routes.triage or not app.state.routes.draft:  # never switch to the emulation silently
         raise NoProvider
-    return app.state.providers
+    return app.state.routes
+
+
+@app.exception_handler(Overloaded)
+async def overloaded(request, e: Overloaded):
+    return JSONResponse({"error": "overloaded", "reason": e.reason}, status_code=503, headers={"Retry-After": "5"})
+
+
+@app.exception_handler(TimeoutError)
+async def too_slow(request, e: TimeoutError):
+    return JSONResponse({"error": "deadline_exceeded"}, status_code=504)
 
 
 class MessageIn(BaseModel):
@@ -93,7 +125,10 @@ async def input_rejected(request, e: InputRejected):
 
 @app.post("/triage")
 async def post_triage(ticket: TicketIn):
-    result = await triage(ticket.subject, [m.model_dump() for m in ticket.messages], providers())
+    available = routes()
+    safe = make_safe(ticket.subject, [m.model_dump() for m in ticket.messages])
+    async with app.state.gate, asyncio.timeout(app.state.deadline_s):
+        result = await triage_safe(safe, available.triage, uuid.uuid4().hex[:12])
     body = asdict(result)
     attempts = body.pop("attempts")
     last = attempts[-1]
@@ -103,13 +138,25 @@ async def post_triage(ticket: TicketIn):
 
 @app.post("/draft")
 async def post_draft(ticket: TicketIn):
-    """Server-sent events, see app/draft.py. Bad input is rejected before the stream starts, with a normal HTTP error."""
-    available = providers()
+    """Server-sent events, see app/draft.py. Bad input and overload are refused before the stream starts, with a normal
+    HTTP error."""
+    available = routes()
     safe = make_safe(ticket.subject, [m.model_dump() for m in ticket.messages])
     policy = load_policy(get_settings().policy_facts_path)
+    await app.state.gate.enter()  # GatedStream gives the place back
 
     async def events():
-        async for event in draft(safe, available, policy):
+        ends = time.monotonic() + app.state.deadline_s
+        steps = draft(safe, available.draft, policy, triage_providers=available.triage)
+        while True:
+            try:
+                event = await asyncio.wait_for(anext(steps), max(0.0, ends - time.monotonic()))
+            except StopAsyncIteration:
+                return
+            except TimeoutError:
+                event = {"type": "no_draft", "reason": ["deadline exceeded"]}
             yield f"event: {event['type']}\ndata: {json.dumps(event, ensure_ascii=False)}\n\n"
+            if event["type"] == "no_draft":
+                return
 
-    return StreamingResponse(events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
+    return GatedStream(app.state.gate, events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})

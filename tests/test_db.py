@@ -28,10 +28,12 @@ async def test_migrations_idempotent_and_sink_writes(pool):
 
     rec = CallRecord(operation="test", provider="fake", model="fake-1", latency_ms=1.5, status="ok",
                      input_tokens=10, output_tokens=2, cached_tokens=None, run_id="pytest-db")
-    await PostgresSink(pool).write(rec)
+    sink = PostgresSink(pool)
+    await sink.write(rec)
+    await sink.set_validation(rec.call_id, "invalid")
     async with pool.connection() as conn:
         row = await (await conn.execute(
-            "SELECT provider, input_tokens, cached_tokens FROM llm_calls WHERE run_id='pytest-db' "
+            "SELECT provider, input_tokens, cached_tokens, validation_status FROM llm_calls WHERE run_id='pytest-db' "
             "ORDER BY id DESC LIMIT 1")).fetchone()
         await conn.execute("DELETE FROM llm_calls WHERE run_id='pytest-db'")
-    assert row == ("fake", 10, None)
+    assert row == ("fake", 10, None, "invalid")

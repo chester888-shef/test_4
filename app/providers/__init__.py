@@ -2,6 +2,10 @@ from app.config import Settings
 from app.providers.base import LLMProvider
 
 
+def reasoning_room(model: str) -> int:
+    return 1500 if "gpt-oss" in model else 0
+
+
 def build_provider(name: str, settings: Settings) -> LLMProvider:
     """Factory: the only place that knows concrete provider classes."""
     if name == "gemini":
@@ -12,8 +16,15 @@ def build_provider(name: str, settings: Settings) -> LLMProvider:
         from app.providers.openai_compat import OpenAICompatProvider
 
         return OpenAICompatProvider(
-            "groq", settings.groq_model, settings.groq_api_key, settings.groq_base_url, settings.llm_timeout_s
+            "groq", settings.groq_model, settings.groq_api_key, settings.groq_base_url, settings.llm_timeout_s,
+            reasoning_tokens=reasoning_room(settings.groq_model)
         )
+    if name == "self-hosted":
+        from app.providers.openai_compat import OpenAICompatProvider
+
+        return OpenAICompatProvider("self-hosted", settings.self_hosted_model, settings.self_hosted_api_key,
+                                    settings.self_hosted_base_url, settings.llm_timeout_s,
+                                    reasoning_tokens=reasoning_room(settings.self_hosted_model))
     if name in ("prompt_guard", "judge"):
         from app.providers.openai_compat import OpenAICompatProvider
 
@@ -37,3 +48,22 @@ def build_provider(name: str, settings: Settings) -> LLMProvider:
 
         return FakeProvider()
     raise ValueError(f"Unknown provider: {name}")
+
+
+MODEL_SETTING = {"gemini": "gemini_model", "groq": "groq_model", "bedrock": "bedrock_model_id",
+                 "bedrock-fake": "bedrock_model_id", "self-hosted": "self_hosted_model"}
+
+
+def parse_route(route: str) -> list[tuple[str, str | None]]:
+    """"groq:openai/gpt-oss-20b, gemini" → [("groq", "openai/gpt-oss-20b"), ("gemini", None)]; None = the configured model."""
+    steps = []
+    for part in filter(None, map(str.strip, route.split(","))):
+        name, _, model = part.partition(":")
+        if model and name not in MODEL_SETTING:
+            raise ValueError(f"{name}: a route cannot choose a model for this provider")
+        steps.append((name, model or None))
+    return steps
+
+
+def build_step(name: str, model: str | None, settings: Settings) -> LLMProvider:
+    return build_provider(name, settings.model_copy(update={MODEL_SETTING[name]: model}) if model else settings)

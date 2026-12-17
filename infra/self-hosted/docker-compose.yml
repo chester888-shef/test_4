@@ -1,0 +1,44 @@
+# vLLM with gpt-oss-20b on one NVIDIA L40S (g6e.2xlarge). DESIGNED, NEVER STARTED: there is no GPU here.
+# Why each parameter: docs/SELF_HOSTED.md, section 5. Flags were checked against the vLLM docs on 2026-12-17.
+#
+#   VLLM_API_KEY=... docker compose -f infra/self-hosted/docker-compose.yml up -d
+# Our service then needs only:
+#   TRIAGE_ROUTE=self-hosted:gpt-oss-20b,bedrock   DRAFT_ROUTE=self-hosted:gpt-oss-20b,bedrock
+#   SELF_HOSTED_BASE_URL=http://vllm:8000/v1       SELF_HOSTED_API_KEY=<the same key>
+services:
+  vllm:
+    image: vllm/vllm-openai:v0.35.0   # an exact version that passed the evaluation, never "latest"
+    command:
+      - --model=/models/gpt-oss-20b
+      - --served-model-name=gpt-oss-20b
+      - --max-model-len=16384
+      - --gpu-memory-utilization=0.90
+      - --max-num-seqs=64
+      - --enable-prefix-caching
+      - --disable-log-requests
+    environment:
+      VLLM_API_KEY: ${VLLM_API_KEY:?set it}   # from the secret store, not from git
+      HF_HUB_OFFLINE: "1"                     # never goes to the internet for a model
+    volumes:
+      - /srv/models:/models:ro                # weights of one fixed revision, copied from our own S3 bucket
+    networks: [private]                       # no "ports": nobody outside can reach it
+    shm_size: 8g
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health"]
+      interval: 10s
+      retries: 3
+      start_period: 10m                       # loading the weights takes minutes
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    networks: [private]
+
+networks:
+  private:
+    internal: true

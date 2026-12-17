@@ -1,0 +1,1 @@
+{"text": "{\"category\":\"other\",\"priority\":\"P3\",\"sentiment\":\"positive\",\"fields\":{\"order_id\":null,\"email\":null,\"product\":null,\"amount\":null}}", "usage": {"input_tokens": 975, "output_tokens": 212, "cached_tokens": null, "cache_write_tokens": null}, "provider": "groq", "model": "openai/gpt-oss-20b", "latency_ms": 715.5470800062176, "truncated": false}

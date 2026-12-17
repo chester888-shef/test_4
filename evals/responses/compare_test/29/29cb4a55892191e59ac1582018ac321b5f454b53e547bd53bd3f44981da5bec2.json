@@ -1,0 +1,1 @@
+{"text": "{\"category\":\"cancellation\",\"priority\":\"P3\",\"sentiment\":\"neutral\",\"fields\":{\"order_id\":null,\"email\":null,\"product\":null,\"amount\":null}}", "usage": {"input_tokens": 931, "output_tokens": 245, "cached_tokens": 768, "cache_write_tokens": null}, "provider": "groq", "model": "openai/gpt-oss-20b", "latency_ms": 1301.8087210075464, "truncated": false}

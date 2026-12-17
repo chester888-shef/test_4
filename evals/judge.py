@@ -71,6 +71,6 @@ def rules_for(key_points: list[str], sources: list[str], facts: dict[str, dict])
 async def judge(provider: LLMProvider, ticket: str, rules: str, key_points: list[str], draft: str) -> tuple[Verdict, list]:
     task = {"ticket": ticket, "company_rules": rules, "key_points": key_points, "draft": draft}
     result = await generate_structured([provider], LLMRequest(
-        messages=[Message("user", json.dumps(task, ensure_ascii=False))], system=SYSTEM, max_tokens=1500,
+        messages=[Message("user", json.dumps(task, ensure_ascii=False))], system=SYSTEM, max_tokens=2500,  # 1500 cut off long reasoning
         operation="judge", prompt_version=PROMPT_VERSION), Verdict)
     return result.value, result.attempts

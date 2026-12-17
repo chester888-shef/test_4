@@ -89,9 +89,12 @@ async def generate_structured(providers: list[LLMProvider], request: LLMRequest,
                              resp.raw.get("original_latency_ms", resp.latency_ms), bool(resp.raw.get("cache_hit")))
             attempts.append(record)
             try:
-                return StructuredResult(model.model_validate_json(resp.text, context=context), attempts)
+                value = model.model_validate_json(resp.text, context=context)
+                await resp.validated(True)
+                return StructuredResult(value, attempts)
             except ValidationError as e:
                 record.outcome, record.detail = "invalid", _explain(e)
+                await resp.validated(False)
             messages = messages + [
                 Message("assistant", resp.text or "(empty reply)"),
                 Message("user", "Your reply is invalid:\n" + record.detail + "\nReturn the corrected JSON object only."),

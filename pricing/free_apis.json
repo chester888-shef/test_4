@@ -1,0 +1,19 @@
+{
+  "note": "What the same calls would cost on the PAID tier. We use the free tier and pay nothing.",
+  "retrieved": "2026-12-17",
+  "unit": "USD per 1M tokens",
+  "models": {
+    "gemini-3.5-flash-lite": {
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "input": 0.3,
+      "output": 2.5,
+      "cache_read": 0.03
+    },
+    "gemini-3.1-flash-lite": {
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "input": 0.25,
+      "output": 1.5,
+      "cache_read": 0.025
+    }
+  }
+}

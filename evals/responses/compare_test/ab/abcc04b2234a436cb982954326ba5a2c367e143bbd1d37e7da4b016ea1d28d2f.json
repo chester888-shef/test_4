@@ -1,0 +1,1 @@
+{"text": "Hi,\n\nOffline mode is available only in the desktop app [§10.3]. The web app does not currently support offline use.\n\nTasklane Support", "usage": {"input_tokens": 3441, "output_tokens": 32, "cached_tokens": null, "cache_write_tokens": null}, "provider": "gemini", "model": "gemini-3.5-flash-lite", "latency_ms": 4572.169060993474, "truncated": false}

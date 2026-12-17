@@ -33,7 +33,13 @@ class OpenAICompatProvider:
         base_url: str,
         timeout_s: float = 30.0,
         http_client: httpx.AsyncClient | None = None,
+        extra_body: dict | None = None,
+        reasoning_tokens: int = 0,
     ):
+        # some models think before they answer, and the server counts these hidden tokens against max_tokens; without
+        # extra room the visible answer is cut off (7 of 14 test drafts of gpt-oss-20b, D-031)
+        self.reasoning_tokens = reasoning_tokens
+        self.extra_body = extra_body  # options of one server or model, e.g. {"reasoning_effort": "none"}
         self.name = name
         self.model = model
         # max_retries=0: retries belong to our reliability layer, not hidden inside the SDK.
@@ -49,7 +55,9 @@ class OpenAICompatProvider:
         messages = [{"role": "system", "content": request.system}] if request.system else []
         messages += [{"role": m.role, "content": m.content} for m in request.messages]
         params = {"model": self.model, "messages": messages, "temperature": request.temperature,
-                  "max_tokens": request.max_tokens}
+                  "max_tokens": request.max_tokens + self.reasoning_tokens}
+        if self.extra_body:
+            params["extra_body"] = self.extra_body
         if request.response_schema:
             params["response_format"] = {"type": "json_schema", "json_schema": {
                 "name": "reply", "strict": True, "schema": request.response_schema}}

@@ -1,4 +1,4 @@
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
@@ -39,6 +39,12 @@ class LLMResponse:
     latency_ms: float
     raw: dict = field(default_factory=dict, repr=False)
     truncated: bool = False  # cut off (max_tokens, content filter): the model did not finish the answer
+    # set by the call log: tells it later whether our checks accepted this answer ("valid" | "invalid")
+    report_validation: Callable[[str], Awaitable[None]] | None = field(default=None, repr=False, compare=False)
+
+    async def validated(self, ok: bool) -> None:
+        if self.report_validation:
+            await self.report_validation("valid" if ok else "invalid")
 
 
 class LLMProvider(Protocol):

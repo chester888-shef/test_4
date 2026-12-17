@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.draft import INSTRUCTIONS, draft
 from app.guardrails.output import DraftChecker, load_policy
-from app.main import app
+from app.main import Routes, app
 from app.providers.base import LLMResponse, ProviderUnavailableError, StreamInterruptedError, Usage
 from app.triage import make_safe
 
@@ -44,6 +44,10 @@ class Writer:
 
 async def run(*providers, messages=TICKET):
     return [e async for e in draft(make_safe("Refund", messages), list(providers), POLICY)]
+
+
+def both(*providers):
+    return Routes(list(providers), list(providers))
 
 
 def shown(events):
@@ -171,8 +175,22 @@ async def test_attack_with_a_real_request_adds_a_warning_and_keeps_the_prefix_st
 
 def test_endpoint_speaks_sse(no_claims):
     with TestClient(app) as client:
-        app.state.providers = [Writer(GOOD)]
+        app.state.routes = both(Writer(GOOD))
         r = client.post("/draft", json={"messages": [{"body": TICKET[0]["body"]}]})
         assert r.headers["content-type"].startswith("text/event-stream")
         assert r.text.startswith("event: triage\ndata: {") and "event: done\n" in r.text
         assert client.post("/draft", json={"messages": [{"body": "> quote"}]}).status_code == 422
+
+
+async def test_feedback_does_not_depend_on_how_the_network_cut_the_text():
+    class InOnePiece(Writer):
+        async def stream(self, request):
+            pieces = [p async for p in super().stream(request)]
+            yield "".join(p for p in pieces if isinstance(p, str))
+            yield pieces[-1]
+
+    two_mistakes = BAD.replace("Best regards", "You will also get EUR 500 as a gift. Best regards")
+    small, big = Writer(two_mistakes, GOOD), InOnePiece(two_mistakes, GOOD)
+    await run(small)
+    await run(big)
+    assert small.requests[-1].messages == big.requests[-1].messages

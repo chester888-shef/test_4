@@ -8,6 +8,8 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
+from app.config import Settings
+from app.providers import build_provider
 from app.providers.base import (
     BadRequestError,
     InvalidOutputError,
@@ -123,3 +125,11 @@ def test_gpt_oss_counter_adds_the_measured_template_overhead():
     req = LLMRequest(messages=[Message("user", "hello")], system="be brief")
     assert gpt_oss_tokens(req) == GPT_OSS_FIXED + 2 * HARMONY_PER_MESSAGE + 2 + 1  # "be brief" = 2, "hello" = 1
     assert chars_div_4(req) == (8 + 5) // 4
+
+
+def test_reasoning_models_get_room_to_think_before_the_answer():
+    settings = Settings(_env_file=None, groq_api_key="k", groq_model="openai/gpt-oss-20b")
+    request = LLMRequest([Message("user", "hi")], max_tokens=800)
+    assert build_provider("groq", settings)._params(request)["max_tokens"] == 2300
+    other = settings.model_copy(update={"groq_model": "qwen/qwen3.8-27b"})
+    assert build_provider("groq", other)._params(request)["max_tokens"] == 800

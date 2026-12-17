@@ -5,7 +5,8 @@ from contextlib import contextmanager
 
 import anyio
 
-from app.providers.base import CircuitOpenError, LLMProvider, LLMRequest, LLMResponse, ProviderError
+from app.providers.base import (CircuitOpenError, LLMProvider, LLMRequest, LLMResponse, ProviderError,
+                                ProviderTimeoutError)
 
 CLOSED, OPEN, HALF_OPEN = "closed", "open", "half_open"
 
@@ -42,7 +43,8 @@ class RetryingProvider:
         wait = self._rng.uniform(0, min(self.cap_s, self.base_s * 2 ** attempt))
         told = getattr(e, "retry_after_s", None) or 0.0
         # "come back in 14 minutes" is useless for a waiting customer: give up, let the fallback work
-        if not e.retryable or attempt == self.max_tries - 1 or told > self.cap_s:
+        # a timeout already took llm_timeout_s; two more would eat the whole deadline before the fallback gets a chance
+        if not e.retryable or isinstance(e, ProviderTimeoutError) or attempt == self.max_tries - 1 or told > self.cap_s:
             raise e
         await self._sleep(told + wait)
 

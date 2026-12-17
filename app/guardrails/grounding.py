@@ -23,10 +23,10 @@ class Claim(NamedTuple):
 
 
 _NUM = r"\d+(?:[.,  ]\d{3})*(?:[.,]\d+)?"
-_CURRENCY = {"€": "eur", "eur": "eur", "euro": "eur", "euros": "eur", "євро": "eur", "$": "usd", "usd": "usd",
-             "£": "gbp", "gbp": "gbp", "грн": "uah", "uah": "uah"}
-_CUR = r"€|\$|£|\b(?:eur|usd|gbp|uah)\b"
-_CUR_AFTER = r"€|\$|£|(?:eur|euros?|євро|usd|gbp|uah|грн)\b"
+_CURRENCY = {"eur": r"€|eur|euros?|євро", "usd": r"\$|usd|dollars?|bucks?|долар\w*|бакс\w*",
+             "gbp": r"£|gbp|pounds?|фунт\w*", "uah": r"₴|uah|грн|hryvn\w+|грив(?:ень|н\w+)"}
+_CUR = r"€|\$|£|₴|\b(?:eur|usd|gbp|uah)\b"
+_CUR_AFTER = rf"(?:{'|'.join(_CURRENCY.values())})(?!\w)"
 _MONEY = re.compile(rf"(?P<c1>{_CUR})\s?(?P<n1>{_NUM})|(?<![\w.,])(?P<n2>{_NUM})\s?(?P<c2>{_CUR_AFTER})", re.I)
 _PERCENT = re.compile(rf"(?<![\w.,])(?P<n>{_NUM})\s?(?:%|percent\b|procent\b|відсотк\w*|процент\w*)", re.I)
 
@@ -80,12 +80,16 @@ def parse_number(s: str) -> float:
     return float(re.sub(r"[.,]", "", whole) + "." + (dec or "0"))
 
 
+def _currency(written: str) -> str:
+    return next(code for code, rx in _CURRENCY.items() if re.fullmatch(rx, written, re.I))
+
+
 def extract_claims(text: str) -> list[Claim]:
     """All claims in order of appearance, without repeats."""
     found: list[tuple[int, Claim]] = []
     for m in _MONEY.finditer(text):
         number, currency = (m["n1"], m["c1"]) if m["n1"] else (m["n2"], m["c2"])
-        found.append((m.start(), Claim("money", parse_number(number), _CURRENCY[currency.lower()])))
+        found.append((m.start(), Claim("money", parse_number(number), _currency(currency))))
     found += [(m.start(), Claim("percent", parse_number(m["n"]), "%")) for m in _PERCENT.finditer(text)]
     for m in _PERIOD.finditer(text):
         unit = next(name for i, (name, _) in enumerate(_UNITS) if m[f"u{i}"])

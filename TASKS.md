@@ -55,25 +55,25 @@
 - [x] *(`tests/test_bedrock.py`)* Тести збоїв: ThrottlingException (backoff + jitter), ValidationException (переповнений контекст), таймаут, обрив стріму.
 - [x] *(`infra/iam/bedrock-invoke.json`, тест)* Мінімальна IAM-політика (JSON) + пояснення cross-region inference profiles і ARN.
 - [x] `docs/BEDROCK.md`: увімкнення, квоти, Guardrails, Knowledge Bases, що емуляція НЕ перевіряє.
-- [ ] `docs/SELF_HOSTED.md`: ≥2 моделі × ≥2 стеки; пам'ять (ваги × квантизації + KV-кеш, формули, наші токени); capacity planning (піковий профіль, публічні бенчмарки з позначкою «не виміряно»); конфіг розгортання з поясненнями; експлуатація; план перевірки з вартістю.
+- [x] *(2 моделі, 3 стеки; `scripts/self_hosted_sizing.py`; D-033)* `docs/SELF_HOSTED.md`: ≥2 моделі × ≥2 стеки; пам'ять (ваги × квантизації + KV-кеш, формули, наші токени); capacity planning (піковий профіль, публічні бенчмарки з позначкою «не виміряно»); конфіг розгортання з поясненнями; експлуатація; план перевірки з вартістю.
 - [x] Єдиний інтерфейс провайдера (включно з OpenAI-сумісним endpoint). *(`app/providers/base.py`; той самий `/triage` працює на Gemini і `bedrock-fake`)*
-- [~] *(fallback, retry, circuit breaker готові; `CircuitBreaker` написав користувач; роутинг — разом із чернетками)* Роутинг: мала модель → класифікація, сильніша → чернетки. Fallback. Circuit breaker.
-- [ ] Load test проти fake (налаштовувана latency, 429): черга, backpressure, таймаути, circuit breaker.
-- [~] Лог кожного виклику в Postgres (модель, токени in/out/cached, latency, вартість, валідація) + SQL-звіт. *(таблиця + LoggingProvider + тест; SQL-звіт — пізніше)*
+- [x] *(`TRIAGE_ROUTE`, `DRAFT_ROUTE`, `tests/test_gate.py`; D-032)* *(fallback, retry, circuit breaker готові; `CircuitBreaker` написав користувач; роутинг — разом із чернетками)* Роутинг: мала модель → класифікація, сильніша → чернетки. Fallback. Circuit breaker.
+- [x] *(`scripts/load_test.py`, 10 сценаріїв; D-032)* Load test проти fake (налаштовувана latency, 429): черга, backpressure, таймаути, circuit breaker.
+- [x] *(`cost_usd`, `validation_status`, `sql/report.sql`; D-033)* Лог кожного виклику в Postgres (модель, токени in/out/cached, latency, вартість, валідація) + SQL-звіт. *(таблиця + LoggingProvider + тест; SQL-звіт — пізніше)*
 
 ## Звіт (15 б.)
-- [ ] `docs/REPORT.md`: ≥4 конфігурації на test — macro-F1, field F1, judge, p50/p95, токени. Застереження щодо latency на free tier.
-- [ ] Вартість на 1000 звернень і TCO/місяць (3000/день) для ≥2 моделей Bedrock + self-hosted (on-demand і reserved, utilization, підтримка). Ціни з датою й посиланням.
-- [ ] Явно: якість/швидкість Bedrock і self-hosted не виміряні; який експеримент і його вартість.
-- [ ] Приватність даних: де виграє кожен варіант.
-- [ ] Бізнес-рекомендація на 1 сторінку + точка беззбитковості.
-- [ ] Таблиця вартості перераховується скриптом із логів токенів.
-- [ ] Сирі дані прогонів (CSV/JSON) у репо.
+- [x] *(5 конфігурацій, `runs/compare_test_1797498091.json`; D-031)* `docs/REPORT.md`: ≥4 конфігурації на test — macro-F1, field F1, judge, p50/p95, токени. Застереження щодо latency на free tier.
+- [x] *(3 моделі Bedrock + сервери; `scripts/cost_table.py`)* Вартість на 1000 звернень і TCO/місяць (3000/день) для ≥2 моделей Bedrock + self-hosted (on-demand і reserved, utilization, підтримка). Ціни з датою й посиланням.
+- [x] *(REPORT, розділ 7)* Явно: якість/швидкість Bedrock і self-hosted не виміряні; який експеримент і його вартість.
+- [x] *(REPORT, розділ 6)* Приватність даних: де виграє кожен варіант.
+- [x] *(REPORT, розділ 1)* Бізнес-рекомендація на 1 сторінку + точка беззбитковості.
+- [x] *(`scripts/cost_table.py`, з Postgres — `--from-db`)* Таблиця вартості перераховується скриптом із логів токенів.
+- [x] *(`runs/`, `evals/responses/`; потрібен коміт)* Сирі дані прогонів (CSV/JSON) у репо.
 
 ## Здача
 - [x] `POST /triage`, `POST /draft` (streaming). *(обидва перевірені наживо на Gemini 2026-12-15)*
 - [x] Головний `README.md`: запуск, API, перевірка.
-- [ ] Чистий запуск на іншій машині: `git clone` → `docker compose up` → `/health`.
-- [ ] Workflow CI запущено на GitHub.
-- [ ] `DECISIONS.md`, `AI_LOG.md`.
-- [ ] Аудит автоматичного провалу: відтворюваність цифр, виміряне ≠ розраховане, без платних ключів, без оцінювання «на око».
+- [~] *(перевірено в окремій копії на цьому ж комп'ютері, D-034; справжній `git clone` — після коміту)* Чистий запуск на іншій машині: `git clone` → `docker compose up` → `/health`.
+- [ ] *(потрібен репозиторій користувача на GitHub)* Workflow CI запущено на GitHub.
+- [x] `DECISIONS.md`, `AI_LOG.md`. *(D-001…D-034)*
+- [x] *(2026-12-17: таблиці REPORT звірено скриптом із `runs/`; `evals.compare --offline` відтворює test; запуск без ключів працює)* Аудит автоматичного провалу: відтворюваність цифр, виміряне ≠ розраховане, без платних ключів, без оцінювання «на око».

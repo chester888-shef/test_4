@@ -1,0 +1,45 @@
+{
+  "note": "Linux, shared tenancy, no pre-installed software. Reserved = standard, no upfront.",
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261217002633/eu-central-1/index.csv",
+  "published": "2026-12-17T00:26:33Z",
+  "retrieved": "2026-12-17",
+  "unit": "USD per hour",
+  "instances": {
+    "g6.2xlarge": {
+      "gpu": "1x L4",
+      "vram_gb": 24,
+      "on_demand": 1.22249,
+      "reserved_1y": 0.79584,
+      "reserved_3y": 0.56112
+    },
+    "g5.2xlarge": {
+      "gpu": "1x A10G",
+      "vram_gb": 24,
+      "on_demand": 1.5156,
+      "reserved_1y": 0.95483,
+      "reserved_3y": 0.65474
+    },
+    "g6e.2xlarge": {
+      "gpu": "1x L40S",
+      "vram_gb": 48,
+      "on_demand": 2.8035,
+      "reserved_1y": 1.76621,
+      "reserved_3y": 1.21111
+    },
+    "g7e.2xlarge": {
+      "gpu": "1x RTX PRO 6000",
+      "vram_gb": 96,
+      "on_demand": 5.71915,
+      "reserved_1y": null,
+      "reserved_3y": null
+    },
+    "p5.4xlarge": {
+      "gpu": "1x H100",
+      "vram_gb": 80,
+      "on_demand": 8.6,
+      "reserved_1y": null,
+      "reserved_3y": null
+    }
+  },
+  "missing": "null = the price list has no reserved price for this instance; AWS sells them through Savings Plans, not checked"
+}

@@ -23,3 +23,6 @@ jobs:
       # or if the prompt changed and evals/responses/ was not refreshed.
       - name: Quality gate
         run: python -m evals.run --split dev --offline
+      # The tables of docs/REPORT.md must be reproducible from stored answers.
+      - name: Reproduce the comparison on test
+        run: python -m evals.compare --offline

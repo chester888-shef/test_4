@@ -1,0 +1,1 @@
+{"text": "{\"category\":\"refund\",\"priority\":\"P2\",\"sentiment\":\"neutral\",\"fields\":{\"order_id\":\"TL-903028\",\"email\":null,\"product\":null,\"amount\":null}}", "usage": {"input_tokens": 972, "output_tokens": 403, "cached_tokens": 768, "cache_write_tokens": null}, "provider": "groq", "model": "openai/gpt-oss-20b", "latency_ms": 1021.4050379872788, "truncated": false}

@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.guardrails.input import InputRejected
-from app.main import app
+from app.main import Routes, app
 from app.providers.base import LLMRequest, LLMResponse, Message, ProviderTimeoutError, RateLimitError, Usage
 from app.providers.gemini import GeminiProvider
 from app.structured import json_schema_of
@@ -132,7 +132,7 @@ async def test_gemini_gets_schema_counts_thinking_tokens_and_maps_timeout():
 
 def test_endpoint():
     with TestClient(app) as client:
-        app.state.providers = [Scripted(reply(order_id="TL-123456"))]
+        app.state.routes = Routes([Scripted(reply(order_id="TL-123456"))], [Scripted()])
         r = client.post("/triage", json={"subject": "Refund", "messages": [{"body": "Refund TL-123456 please"}]})
         assert r.status_code == 200 and r.json()["category"] == "refund" and r.json()["llm"] == {
             "provider": "scripted", "model": "scripted-1", "attempts": 1}
@@ -142,7 +142,7 @@ def test_endpoint():
 
 def test_endpoints_without_any_provider_say_what_to_do():
     with TestClient(app) as client:
-        app.state.providers = []
+        app.state.routes = Routes([], [])
         for path in ("/triage", "/draft"):
             r = client.post(path, json={"messages": [{"body": "Refund please"}]})
             assert r.status_code == 503 and "bedrock-fake" in r.json()["hint"]

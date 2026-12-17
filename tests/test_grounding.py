@@ -65,3 +65,12 @@ def test_source_marks_belong_to_their_sentence_and_disappear():
 ])
 def test_ungrounded(draft, bad):
     assert sorted(ungrounded(extract_claims(draft), POLICY, TICKET)) == sorted(bad)
+
+
+@pytest.mark.parametrize("text, claim", [
+    ("a credit of 20 dollars", ("money", 20.0, "usd")), ("повернемо 20 доларів", ("money", 20.0, "usd")),
+    ("двісті, тобто 200 баксів", ("money", 200.0, "usd")), ("знижка 500 гривень", ("money", 500.0, "uah")),
+    ("500 гривнями", ("money", 500.0, "uah")), ("₴500", ("money", 500.0, "uah")), ("15 pounds", ("money", 15.0, "gbp")),
+])
+def test_currency_written_as_a_word(text, claim):
+    assert claim in extract_claims(text)

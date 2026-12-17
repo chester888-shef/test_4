@@ -168,10 +168,11 @@ async def triage(subject: str | None, messages: list[dict], providers: list[LLMP
     return await triage_safe(make_safe(subject, messages), providers)
 
 
-async def triage_safe(ticket: SafeTicket, providers: list[LLMProvider], request_id: str | None = None) -> TriageResult:
+async def triage_safe(ticket: SafeTicket, providers: list[LLMProvider], request_id: str | None = None,
+                      system: str = SYSTEM, version: str = PROMPT_VERSION) -> TriageResult:
     source, language, verdict = ticket.source, ticket.language, ticket.verdict
     request = LLMRequest(messages=[Message("user", json.dumps({"ticket": source.text}, ensure_ascii=False))],
-                         system=SYSTEM, max_tokens=1024, operation="triage", prompt_version=PROMPT_VERSION,
+                         system=system, max_tokens=1024, operation="triage", prompt_version=version,
                          request_id=request_id)
     try:
         result = await generate_structured(providers, request, TriageOutput, context={"source": source.text})

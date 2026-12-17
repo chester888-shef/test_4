@@ -108,11 +108,11 @@ async def test_context_overflow_is_not_retried():
     assert len(client.requests) == 1 and sleeps == []
 
 
-async def test_timeout_is_retried():
+async def test_timeout_is_not_repeated_here_but_goes_to_the_next_provider():
     client = FakeBedrockClient(faults=["timeout", None])
-    assert (await RetryingProvider(BedrockProvider(MODEL, client), sleep=Sleeps()).generate(REQ)).text
     with pytest.raises(ProviderTimeoutError):
-        await BedrockProvider(MODEL, FakeBedrockClient(faults=["timeout"])).generate(REQ)
+        await RetryingProvider(BedrockProvider(MODEL, client), sleep=Sleeps()).generate(REQ)
+    assert len(client.requests) == 1
 
 
 async def collect(provider):

@@ -1,0 +1,249 @@
+{
+ "calculated_at_unix": 1797498161,
+ "kind": "CALCULATED, nothing here was measured on Bedrock or on a GPU",
+ "tokens_source": "runs/compare_test_1797498091.json, configuration A",
+ "tokens_per_ticket": {
+  "triage": [
+   674.4722222222222,
+   66.70833333333333,
+   1.0
+  ],
+  "draft": [
+   3920.5,
+   105.0,
+   1.0714285714285714
+  ],
+  "fields": [
+   "input",
+   "output",
+   "calls"
+  ]
+ },
+ "assumptions": {
+  "tickets_per_day": 3000,
+  "days_per_month": 30,
+  "hours_per_month": 730,
+  "every_ticket_gets_a_draft": true,
+  "cache": {
+   "hours_of_work": 10,
+   "ttl_min": 5,
+   "prefix_tokens": 3437,
+   "why": "all 3000 tickets come within 10 hours, one cache write per 5-minute window, the other drafts read it; the prefix was counted by scripts/cache_savings.py"
+  },
+  "engineer_usd_per_month": 8000,
+  "share_of_engineer": {
+   "bedrock": 0.05,
+   "self_hosted": 0.25
+  },
+  "engineer_why": "our guess, not a quote: replace it with the real salary cost of the company",
+  "instances": 2,
+  "instances_why": "two, in different zones: one GPU server is one point of failure"
+ },
+ "api": {
+  "Nova 2 Lite": {
+   "bedrock": true,
+   "per_1000_usd": {
+    "triage": 0.5292984583333333,
+    "draft": 2.0595795,
+    "total": 2.5888779583333332
+   },
+   "models_per_month_usd": 232.99901624999998,
+   "tco_per_month_usd": 632.99901625
+  },
+  "Nova 2 Lite, cache": {
+   "bedrock": true,
+   "per_1000_usd": {
+    "triage": 0.5292984583333333,
+    "draft": 0.8599903950000001,
+    "total": 1.3892888533333334
+   },
+   "models_per_month_usd": 125.03599680000002,
+   "tco_per_month_usd": 525.0359968
+  },
+  "Claude Haiku 5.5": {
+   "bedrock": true,
+   "per_1000_usd": {
+    "triage": 0.11088152777777778,
+    "draft": 0.489005,
+    "total": 0.5998865277777778
+   },
+   "models_per_month_usd": 53.989787500000006,
+   "tco_per_month_usd": 453.98978750000003
+  },
+  "Claude Haiku 5.5, cache": {
+   "bedrock": true,
+   "per_1000_usd": {
+    "triage": 0.11088152777777778,
+    "draft": 0.14182872000000002,
+    "total": 0.2527102477777778
+   },
+   "models_per_month_usd": 22.7439223,
+   "tco_per_month_usd": 422.7439223
+  },
+  "Claude Sonnet 5.5": {
+   "bedrock": true,
+   "per_1000_usd": {
+    "triage": 2.2176305555555555,
+    "draft": 9.7801,
+    "total": 11.997730555555554
+   },
+   "models_per_month_usd": 1079.79575,
+   "tco_per_month_usd": 1479.79575
+  },
+  "Claude Sonnet 5.5, cache": {
+   "bedrock": true,
+   "per_1000_usd": {
+    "triage": 2.2176305555555555,
+    "draft": 2.4466222,
+    "total": 4.664252755555556
+   },
+   "models_per_month_usd": 419.7827480000001,
+   "tco_per_month_usd": 819.7827480000001
+  },
+  "gemini-3.5-flash-lite": {
+   "bedrock": false,
+   "per_1000_usd": {
+    "triage": 0.36911249999999995,
+    "draft": 1.4386499999999998,
+    "total": 1.8077624999999997
+   },
+   "models_per_month_usd": 162.698625,
+   "tco_per_month_usd": 562.698625
+  },
+  "gemini-3.1-flash-lite": {
+   "bedrock": false,
+   "per_1000_usd": {
+    "triage": 0.26868055555555553,
+    "draft": 1.1376249999999999,
+    "total": 1.4063055555555557
+   },
+   "models_per_month_usd": 126.56750000000001,
+   "tco_per_month_usd": 526.5675
+  }
+ },
+ "self_hosted": {
+  "2x g6.2xlarge (L4), on_demand": {
+   "gpu_per_month_usd": 1784.8354000000002,
+   "tco_per_month_usd": 3784.8354,
+   "per_1000_usd": 42.05372666666666
+  },
+  "2x g6.2xlarge (L4), reserved_1y": {
+   "gpu_per_month_usd": 1161.9264,
+   "tco_per_month_usd": 3161.9264000000003,
+   "per_1000_usd": 35.13251555555556
+  },
+  "2x g6.2xlarge (L4), reserved_3y": {
+   "gpu_per_month_usd": 819.2352,
+   "tco_per_month_usd": 2819.2352,
+   "per_1000_usd": 31.324835555555556
+  },
+  "2x g5.2xlarge (A10G), on_demand": {
+   "gpu_per_month_usd": 2212.7760000000003,
+   "tco_per_month_usd": 4212.776,
+   "per_1000_usd": 46.80862222222222
+  },
+  "2x g5.2xlarge (A10G), reserved_1y": {
+   "gpu_per_month_usd": 1394.0518,
+   "tco_per_month_usd": 3394.0518,
+   "per_1000_usd": 37.711686666666665
+  },
+  "2x g5.2xlarge (A10G), reserved_3y": {
+   "gpu_per_month_usd": 955.9204,
+   "tco_per_month_usd": 2955.9204,
+   "per_1000_usd": 32.843560000000004
+  },
+  "2x g6e.2xlarge (L40S), on_demand": {
+   "gpu_per_month_usd": 4093.11,
+   "tco_per_month_usd": 6093.110000000001,
+   "per_1000_usd": 67.70122222222223
+  },
+  "2x g6e.2xlarge (L40S), reserved_1y": {
+   "gpu_per_month_usd": 2578.6666,
+   "tco_per_month_usd": 4578.6666000000005,
+   "per_1000_usd": 50.87407333333334
+  },
+  "2x g6e.2xlarge (L40S), reserved_3y": {
+   "gpu_per_month_usd": 1768.2205999999999,
+   "tco_per_month_usd": 3768.2205999999996,
+   "per_1000_usd": 41.869117777777774
+  },
+  "2x g7e.2xlarge (RTX PRO 6000), on_demand": {
+   "gpu_per_month_usd": 8349.959,
+   "tco_per_month_usd": 10349.959,
+   "per_1000_usd": 114.99954444444445
+  },
+  "2x p5.4xlarge (H100), on_demand": {
+   "gpu_per_month_usd": 12556.0,
+   "tco_per_month_usd": 14556.0,
+   "per_1000_usd": 161.73333333333335
+  }
+ },
+ "break_even": {
+  "gpt-oss-20b on L40S, reserved_1y": {
+   "server_per_month_usd": 1289.3333,
+   "tickets_per_day_per_server": 3765.8603203661323,
+   "basis": "ESTIMATE: H100 benchmark * 0.31, the L40S / H100 ratio Spheron measured on Qwen at 8 requests at once",
+   "marginal_per_1000_usd": 11.41247231986772,
+   "floor_per_1000_usd": 0.4690057117753858,
+   "break_even_tickets_per_day": {
+    "Nova 2 Lite": null,
+    "Nova 2 Lite, cache": null,
+    "Claude Haiku 5.5": null,
+    "Claude Haiku 5.5, cache": null,
+    "Claude Sonnet 5.5": 94000,
+    "Claude Sonnet 5.5, cache": null
+   }
+  },
+  "gpt-oss-20b on H100, on_demand": {
+   "server_per_month_usd": 6278.0,
+   "tickets_per_day_per_server": 11963.36842105263,
+   "basis": "public benchmark",
+   "marginal_per_1000_usd": 17.492286394725422,
+   "floor_per_1000_usd": 0.7188610847147433,
+   "break_even_tickets_per_day": {
+    "Nova 2 Lite": null,
+    "Nova 2 Lite, cache": null,
+    "Claude Haiku 5.5": null,
+    "Claude Haiku 5.5, cache": null,
+    "Claude Sonnet 5.5": null,
+    "Claude Sonnet 5.5, cache": null
+   }
+  },
+  "Qwen3.8-27B on L40S, reserved_1y": {
+   "server_per_month_usd": 1289.3333,
+   "tickets_per_day_per_server": 2548.670588417899,
+   "basis": "public benchmark",
+   "marginal_per_1000_usd": 16.862821292784385,
+   "floor_per_1000_usd": 0.6929926558678517,
+   "break_even_tickets_per_day": {
+    "Nova 2 Lite": null,
+    "Nova 2 Lite, cache": null,
+    "Claude Haiku 5.5": null,
+    "Claude Haiku 5.5, cache": null,
+    "Claude Sonnet 5.5": null,
+    "Claude Sonnet 5.5, cache": null
+   }
+  },
+  "Qwen3.8-27B on RTX PRO 6000, on_demand": {
+   "server_per_month_usd": 4174.9795,
+   "tickets_per_day_per_server": 14785.105623418753,
+   "basis": "public benchmark",
+   "marginal_per_1000_usd": 9.412579583665773,
+   "floor_per_1000_usd": 0.3868183390547577,
+   "break_even_tickets_per_day": {
+    "Nova 2 Lite": null,
+    "Nova 2 Lite, cache": null,
+    "Claude Haiku 5.5": null,
+    "Claude Haiku 5.5, cache": null,
+    "Claude Sonnet 5.5": 28000,
+    "Claude Sonnet 5.5, cache": null
+   }
+  }
+ },
+ "sizing_source": "runs/self_hosted_sizing_1797498160.json",
+ "prices": [
+  "pricing/bedrock_eu-central-1.json",
+  "pricing/free_apis.json",
+  "pricing/ec2_gpu_eu-central-1.json"
+ ]
+}

@@ -42,7 +42,8 @@ curl -N -X POST localhost:8000/draft -H 'content-type: application/json' \
 | `datasets/` | звернення, розмітка, політики, [опис](datasets/README.md) |
 | `scripts/` | генерація даних, досліди |
 | `runs/` | сирі результати кожного досліду |
-| `docs/` | [Bedrock](docs/BEDROCK.md) |
+| `docs/` | **[звіт і рекомендація](docs/REPORT.md)**, [власний сервер](docs/SELF_HOSTED.md), [Bedrock](docs/BEDROCK.md) |
+| `pricing/`, `sql/`, `infra/` | ціни з джерелами, звіт по викликах, IAM-політика і конфіг vLLM |
 
 Чому зроблено саме так, зокрема невдачі й обмеження: [DECISIONS.md](DECISIONS.md). Хто що робив, людина чи ШІ: [AI_LOG.md](AI_LOG.md).
 
@@ -52,8 +53,21 @@ curl -N -X POST localhost:8000/draft -H 'content-type: application/json' \
 docker compose exec app python -m pytest -q            # тести, без мережі до AI
 docker compose exec app python -m evals.run --offline  # метрики й regression gate на збережених відповідях, без ключів
 docker compose exec app python -m evals.run            # те саме, але з викликом моделі, де відповіді ще немає
+docker compose exec app python -m evals.compare --offline   # таблиці звіту: 5 конфігурацій на test, без ключів
+docker compose exec app python -m scripts.cost_table        # вартість і TCO з виміряних токенів
+docker compose exec app python -m scripts.load_test         # навантаження на фальшивій моделі, ~6 хв
+docker compose exec -T db psql -U triage -d triage < sql/report.sql   # виклики, помилки, вартість
+```
+
+## Яка модель що робить
+
+Без налаштувань працює `DEFAULT_PROVIDER`, друга безкоштовна модель — резерв. Окремо для класифікації й чернеток, перша в списку працює, решта — резерв:
+
+```bash
+TRIAGE_ROUTE=gemini:gemini-3.1-flash-lite,groq:openai/gpt-oss-20b
+DRAFT_ROUTE=gemini:gemini-3.5-flash-lite,groq:qwen/qwen3.8-27b
 ```
 
 ## Стан
 
-У роботі: робота з довгими тредами, фінальні вимірювання на test, розрахунок вартості та звіт. Чекліст: [TASKS.md](TASKS.md).
+Готово. Чого не виміряно: [звіт, розділ 7](docs/REPORT.md). Чекліст: [TASKS.md](TASKS.md).

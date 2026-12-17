@@ -1,0 +1,308 @@
+{
+ "kind": "CALCULATED, no model was started",
+ "calculated_at_unix": 1797498160,
+ "tokens_source": "runs/compare_test_1797498091.json",
+ "peak": {
+  "tickets_per_day": 3000,
+  "share_in_peak_hour": 0.2,
+  "burst_in_peak_hour": 3.0,
+  "why": "3000 letters in 10 working hours = 300 an hour; in the busiest hour twice that (20% of the day); inside that hour a burst of 3x the mean (after an outage everybody writes at once)"
+ },
+ "load": {
+  "gpt-oss-20b": {
+   "tokens_typical_draft": 4163.75,
+   "tokens_longest_draft": 5019,
+   "calls_per_ticket": 2.7142857142857144,
+   "output_tokens_per_ticket": 1388.3035714285713,
+   "peak_tickets_per_s": 0.5,
+   "peak_calls_per_s": 1.3571428571428572,
+   "peak_output_tokens_per_s": 694.1517857142857,
+   "sequence_mb": {
+    "typical": 105.474048,
+    "longest": 126.492672,
+    "32k": 808.452096
+   }
+  },
+  "Qwen3.8-27B": {
+   "tokens_typical_draft": 3870.764705882353,
+   "tokens_longest_draft": 4545,
+   "calls_per_ticket": 2.2142857142857144,
+   "output_tokens_per_ticket": 255.66269841269843,
+   "peak_tickets_per_s": 0.5,
+   "peak_calls_per_s": 1.1071428571428572,
+   "peak_output_tokens_per_s": 127.83134920634922,
+   "sequence_mb": {
+    "typical": 404.6693797647059,
+    "longest": 448.856064,
+    "32k": 2298.478592
+   }
+  }
+ },
+ "formula_inputs": {
+  "gpt-oss-20b": {
+   "source": "https://huggingface.co/openai/gpt-oss-20b (6cee5e81)",
+   "weights_gb": {
+    "MXFP4 (as published)": 13.761264768,
+    "BF16 (if unpacked)": 41.829514368
+   },
+   "kv_heads": 8,
+   "head_dim": 64,
+   "full_layers": 12,
+   "window_layers": 12,
+   "window": 128,
+   "state_bytes": 0
+  },
+  "Qwen3.8-27B": {
+   "source": "https://huggingface.co/Qwen/Qwen3.8-27B (37561816) and Qwen3.8-27B-FP8 (c3a462cc)",
+   "weights_gb": {
+    "BF16 (as published)": 55.562855904,
+    "FP8 (as published)": 30.863648224,
+    "4-bit (estimate)": 20.057744864
+   },
+   "kv_heads": 4,
+   "head_dim": 256,
+   "full_layers": 16,
+   "window_layers": 0,
+   "window": 0,
+   "state_bytes": 150994944
+  }
+ },
+ "utilisation": 0.9,
+ "runtime_gb": 2.0,
+ "memory": [
+  {
+   "model": "gpt-oss-20b",
+   "weights": "MXFP4 (as published)",
+   "weights_gb": 13.761264768,
+   "parallel": {
+    "L4": {
+     "typical": 55,
+     "longest": 46,
+     "32k": 7
+    },
+    "A10G": {
+     "typical": 55,
+     "longest": 46,
+     "32k": 7
+    },
+    "L40S": {
+     "typical": 260,
+     "longest": 216,
+     "32k": 33
+    },
+    "H100": {
+     "typical": 533,
+     "longest": 444,
+     "32k": 69
+    },
+    "RTX PRO 6000": {
+     "typical": 669,
+     "longest": 558,
+     "32k": 87
+    }
+   }
+  },
+  {
+   "model": "gpt-oss-20b",
+   "weights": "BF16 (if unpacked)",
+   "weights_gb": 41.829514368,
+   "parallel": {
+    "L4": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "A10G": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "L40S": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "H100": {
+     "typical": 267,
+     "longest": 222,
+     "32k": 34
+    },
+    "RTX PRO 6000": {
+     "typical": 403,
+     "longest": 336,
+     "32k": 52
+    }
+   }
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "weights": "BF16 (as published)",
+   "weights_gb": 55.562855904,
+   "parallel": {
+    "L4": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "A10G": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "L40S": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "H100": {
+     "typical": 35,
+     "longest": 32,
+     "32k": 6
+    },
+    "RTX PRO 6000": {
+     "typical": 71,
+     "longest": 64,
+     "32k": 12
+    }
+   }
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "weights": "FP8 (as published)",
+   "weights_gb": 30.863648224,
+   "parallel": {
+    "L4": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "A10G": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "L40S": {
+     "typical": 25,
+     "longest": 23,
+     "32k": 4
+    },
+    "H100": {
+     "typical": 96,
+     "longest": 87,
+     "32k": 17
+    },
+    "RTX PRO 6000": {
+     "typical": 132,
+     "longest": 119,
+     "32k": 23
+    }
+   }
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "weights": "4-bit (estimate)",
+   "weights_gb": 20.057744864,
+   "parallel": {
+    "L4": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "A10G": {
+     "typical": 0,
+     "longest": 0,
+     "32k": 0
+    },
+    "L40S": {
+     "typical": 52,
+     "longest": 47,
+     "32k": 9
+    },
+    "H100": {
+     "typical": 123,
+     "longest": 111,
+     "32k": 21
+    },
+    "RTX PRO 6000": {
+     "typical": 158,
+     "longest": 143,
+     "32k": 27
+    }
+   }
+  }
+ ],
+ "benchmarks_not_ours": {
+  "gpt-oss-20b, H100": {
+   "rps": 9.02,
+   "at_concurrency": 32,
+   "latency_s": 3.03,
+   "in": 2000,
+   "out": 200,
+   "source": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/benchmark-openai-gpt-oss-20b.htm, RAG scenario 1, read 2026-12-17"
+  },
+  "Qwen3.8-27B FP8, H100, vLLM": {
+   "tok_s": 1831,
+   "at_concurrency": 32
+  },
+  "Qwen3.8-27B FP8, RTX PRO 6000, vLLM": {
+   "tok_s": 1050,
+   "at_concurrency": 32
+  },
+  "Qwen3.8-27B FP8, L40S, vLLM": {
+   "tok_s": 181,
+   "at_concurrency": 8
+  },
+  "Qwen3.8-27B FP8, H100, vLLM, 8 at once": {
+   "tok_s": 575,
+   "at_concurrency": 8
+  },
+  "spheron_source": "https://www.spheron.network/tools/llm-benchmarks/models/qwen3-8-27b/, measured by Spheron on 20-21 Nov 2026, read 2026-12-17; the same prompt for every request, so the numbers are optimistic"
+ },
+ "capacity": {
+  "gpt-oss-20b on H100": {
+   "can": 9.02,
+   "unit": "calls/s",
+   "need": 1.3571428571428572,
+   "basis": "public benchmark",
+   "used_at_peak": 0.15045929680076023,
+   "tickets_per_day_at_60pct_peak": 11963.36842105263,
+   "mean_use_over_month": 0.010448562277830573
+  },
+  "gpt-oss-20b on L40S": {
+   "can": 2.8393391304347824,
+   "unit": "calls/s",
+   "need": 1.3571428571428572,
+   "basis": "ESTIMATE: H100 benchmark * 0.31, the L40S / H100 ratio Spheron measured on Qwen at 8 requests at once",
+   "used_at_peak": 0.4779784290631886,
+   "tickets_per_day_at_60pct_peak": 3765.8603203661323,
+   "mean_use_over_month": 0.03319294646272143
+  },
+  "Qwen3.8-27B on L40S": {
+   "can": 181,
+   "unit": "output tokens/s",
+   "need": 127.83134920634922,
+   "basis": "public benchmark",
+   "used_at_peak": 0.7062505481013769,
+   "tickets_per_day_at_60pct_peak": 2548.670588417899,
+   "mean_use_over_month": 0.049045176951484505
+  },
+  "Qwen3.8-27B on RTX PRO 6000": {
+   "can": 1050,
+   "unit": "output tokens/s",
+   "need": 127.83134920634922,
+   "basis": "public benchmark",
+   "used_at_peak": 0.12174414210128497,
+   "tickets_per_day_at_60pct_peak": 14785.105623418753,
+   "mean_use_over_month": 0.008454454312589234
+  },
+  "Qwen3.8-27B on H100": {
+   "can": 1831,
+   "unit": "output tokens/s",
+   "need": 127.83134920634922,
+   "basis": "public benchmark",
+   "used_at_peak": 0.06981504598926773,
+   "tickets_per_day_at_60pct_peak": 25782.407996647366,
+   "mean_use_over_month": 0.004848267082588037
+  }
+ }
+}
