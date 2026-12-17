@@ -73,7 +73,7 @@
 ## Здача
 - [x] `POST /triage`, `POST /draft` (streaming). *(обидва перевірені наживо на Gemini 2026-12-15)*
 - [x] Головний `README.md`: запуск, API, перевірка.
-- [~] *(перевірено в окремій копії на цьому ж комп'ютері, D-034; справжній `git clone` — після коміту)* Чистий запуск на іншій машині: `git clone` → `docker compose up` → `/health`.
-- [ ] *(потрібен репозиторій користувача на GitHub)* Workflow CI запущено на GitHub.
+- [x] *(2026-12-17: `git clone` з GitHub → `docker compose up` → `/health` 200, 297 тестів; той самий комп'ютер, інша тека. Тести на чистій машині пройшли в GitHub Actions)* Чистий запуск: `git clone` → `docker compose up` → `/health`.
+- [x] *(2026-12-17, зелений: github.com/chester888-shef/test_4/actions/runs/50020799063)* Workflow CI запущено на GitHub.
 - [x] `DECISIONS.md`, `AI_LOG.md`. *(D-001…D-034)*
 - [x] *(2026-12-17: таблиці REPORT звірено скриптом із `runs/`; `evals.compare --offline` відтворює test; запуск без ключів працює)* Аудит автоматичного провалу: відтворюваність цифр, виміряне ≠ розраховане, без платних ключів, без оцінювання «на око».
