@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 
 MAX_BYTES = 200_000       # a 40-message thread is ~45 KB; anything far above is abuse or an attachment dump
 MIN_CHARS = 2             # after cleaning; empty bodies are rejected
-MAX_CLEAN_CHARS = 60_000  # hard cap before the LLM stage; context strategies (part D) work below this
+MAX_CLEAN_CHARS = 60_000  # hard cap before the LLM stage; app/context.py then fits the thread to the model
 
 
 class InputRejected(Exception):

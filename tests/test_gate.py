@@ -81,3 +81,18 @@ def test_production_never_falls_back_to_a_free_api_by_itself():
     assert [p.name for p in build_routes(s, MemorySink()).draft] == ["self-hosted"]
     route = "bedrock:eu.anthropic.claude-haiku-5-5,bedrock:eu.amazon.nova-2-lite-v1:0"
     assert parse_route(route)[1] == ("bedrock", "eu.amazon.nova-2-lite-v1:0")
+
+
+def test_long_thread_is_cut_before_the_call(monkeypatch):
+    from app.main import get_settings
+    body = "The export of our board fails again and we lose time every day. " * 25
+    thread = [{"role": "customer", "body": "My order is TL-424960. " + body}] + [
+        {"role": "customer" if i % 2 else "agent", "body": f"Message {i}. {body}"} for i in range(60)]
+    with TestClient(app) as client:
+        monkeypatch.setattr(get_settings(), "context_window", 8_192)
+        model = FakeProvider()
+        app.state.routes = Routes([model], [model])
+        assert client.post("/triage", json={"messages": thread}).status_code == 200
+        sent = json.loads(model.calls[0].messages[0].content)["ticket"]
+        assert "TL-424960" in sent and "Message 59" in sent and "Message 3." not in sent
+        assert client.post("/triage", json={"messages": [{"body": "Слово за словом. " * 3000}]}).status_code == 413

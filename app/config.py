@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     max_wait_s: float = 5.0
     request_deadline_s: float = 60.0
 
+    context_window: int = 0  # tokens; 0 = what the model can take (app/context.py), smaller = cut threads earlier
+
     policy_facts_path: str = "datasets/policies/facts.json"
 
 

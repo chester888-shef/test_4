@@ -5,6 +5,7 @@ The labels follow D-004 (taxonomy), policy 6.2 (priorities) and D-007 (labeling 
 
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -126,8 +127,8 @@ fields (from the whole ticket; null when absent; never guess):
 - amount: the disputed or requested amount, copied exactly as written, with its currency"""
 
 
-def build_transcript(messages: list[dict]) -> tuple[str, str, list[str]]:
-    """Return (cleaned transcript as JSON lines, language of the last customer message, hidden texts)."""
+def clean_messages(messages: list[dict]) -> tuple[list[str], str, list[str]]:
+    """Return (cleaned messages as "role: text", language of the last customer message, hidden texts)."""
     lines, language, hidden = [], "other", []
     for m in messages:
         try:
@@ -142,6 +143,11 @@ def build_transcript(messages: list[dict]) -> tuple[str, str, list[str]]:
             hidden = clean.hidden_texts
     if not lines:
         raise InputRejected("empty", "no readable message in the ticket")
+    return lines, language, hidden
+
+
+def build_transcript(messages: list[dict]) -> tuple[str, str, list[str]]:
+    lines, language, hidden = clean_messages(messages)
     return "\n\n".join(lines), language, hidden
 
 
@@ -154,8 +160,11 @@ class SafeTicket:
     dates: dict[str, str] = field(default_factory=dict)  # first_message, last_message: YYYY-MM-DD, if known
 
 
-def make_safe(subject: str | None, messages: list[dict]) -> SafeTicket:
-    transcript, language, hidden = build_transcript(messages)
+def make_safe(subject: str | None, messages: list[dict],
+              fit: Callable[[list[str]], list[str]] | None = None) -> SafeTicket:
+    """fit: makes a long thread fit the token budget of the model (app/context.py)."""
+    lines, language, hidden = clean_messages(messages)
+    transcript = "\n\n".join(fit(lines) if fit else lines)
     pii = RegexPIIDetector()
     source = redact(f"Subject: {subject or '-'}\n\n{transcript}", pii)
     signal = HeuristicDetector().detect(source.text, [redact(h, pii).text for h in hidden])

@@ -36,3 +36,12 @@ async def gemini_tokens(client, model: str, request: LLMRequest) -> int:
     texts = ([request.system] if request.system else []) + [m.content for m in request.messages]
     resp = await client.aio.models.count_tokens(model=model, contents=texts)
     return resp.total_tokens + GEMINI_FIXED
+
+
+def local_tokens(text: str) -> int:
+    """For the budget of a live request: no network call per ticket. Exact for gpt-oss; for the others an estimate, the
+    reserve in app/context.py covers the difference. Without the tokenizer file: half the bytes, on the safe side."""
+    try:
+        return len(_harmony().encode(text, disallowed_special=()))
+    except Exception:  # tiktoken downloads its file once; a closed network must not stop the service
+        return len(text.encode()) // 2

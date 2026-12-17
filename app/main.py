@@ -14,15 +14,17 @@ from pydantic import BaseModel, Field
 
 from app.config import Settings, get_settings
 from app.db import PostgresSink, apply_migrations
-from app.draft import draft
+from app.context import fit_thread, limits_for
+from app.draft import INSTRUCTIONS, draft
 from app.gate import Gate, GatedStream, Overloaded
 from app.guardrails.input import InputRejected
 from app.guardrails.output import load_policy
-from app.providers import build_step, parse_route
-from app.providers.base import LLMProvider
+from app.providers import build_step, parse_route, reasoning_room
+from app.providers.base import ContextOverflowError, LLMProvider
 from app.providers.logging import CallSink, LoggingProvider
 from app.reliability import reliable
-from app.triage import make_safe, triage_safe
+from app.tokens import local_tokens
+from app.triage import SYSTEM, SafeTicket, make_safe, triage_safe
 
 
 @dataclass
@@ -123,10 +125,23 @@ async def input_rejected(request, e: InputRejected):
     return JSONResponse({"error": e.code}, status_code=413 if e.code == "too_large" else 422)
 
 
+@app.exception_handler(ContextOverflowError)
+async def too_long(request, e: ContextOverflowError):
+    return JSONResponse({"error": "too_large", "hint": "the current message alone does not fit the model"}, status_code=413)
+
+
+def safe_ticket(ticket: TicketIn, provider: LLMProvider, system: str, policy: str, output: int) -> SafeTicket:
+    """All input guardrails + the token budget of the model that works first on this route."""
+    limits = limits_for(provider.model, get_settings().context_window)
+    room = output + reasoning_room(provider.model)
+    return make_safe(ticket.subject, [m.model_dump() for m in ticket.messages],
+                     lambda lines: fit_thread(lines, limits, local_tokens, system, policy, room))
+
+
 @app.post("/triage")
 async def post_triage(ticket: TicketIn):
     available = routes()
-    safe = make_safe(ticket.subject, [m.model_dump() for m in ticket.messages])
+    safe = safe_ticket(ticket, available.triage[0], SYSTEM, "", 1024)
     async with app.state.gate, asyncio.timeout(app.state.deadline_s):
         result = await triage_safe(safe, available.triage, uuid.uuid4().hex[:12])
     body = asdict(result)
@@ -141,8 +156,8 @@ async def post_draft(ticket: TicketIn):
     """Server-sent events, see app/draft.py. Bad input and overload are refused before the stream starts, with a normal
     HTTP error."""
     available = routes()
-    safe = make_safe(ticket.subject, [m.model_dump() for m in ticket.messages])
     policy = load_policy(get_settings().policy_facts_path)
+    safe = safe_ticket(ticket, available.draft[0], INSTRUCTIONS, policy.text, 800)
     await app.state.gate.enter()  # GatedStream gives the place back
 
     async def events():
