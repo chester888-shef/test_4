@@ -17,6 +17,6 @@
 - Будь-що на справжньому Bedrock або GPU.
 
 ## Остання перевірка (2026-12-17)
-- pytest: 304 passed. Regression gate: PASSED, dev macro-F1 0.975.
+- pytest: 305 passed (коміт e78c77e). Regression gate: PASSED, dev macro-F1 0.975.
 - `python -m evals.compare --offline` дає ті самі цифри, що й прогін із мережею.
 - Образ перезібрано, `.env` у ньому немає.
