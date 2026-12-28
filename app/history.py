@@ -1,6 +1,3 @@
-"""Strategies that make a long thread fit into the history allowance of the token budget (app/context.py).
-Each takes the messages oldest → newest (the current message is NOT among them: it is never cut) and returns the
-text that goes into the prompt."""
 
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -48,10 +45,6 @@ def dedup(messages: list[Msg], clean: Callable[[str], str]) -> list[Msg]:
 
 async def rolling_summary(messages: list[Msg], allowance: int, count: Callable[[str], int], summarize,
                           clean: Callable[[str], str], batch: int = 6) -> tuple[str, dict]:
-    """1. remove quotes; if the thread fits now, done (no model call);
-    2. otherwise keep the newest messages in half of the allowance and fold the older ones into a summary,
-       `batch` messages at a time: each step updates the previous summary (that is what makes it rolling).
-    `summarize(summary, messages_text, words)` is the model call; it returns the new summary."""
     messages = dedup(messages, clean)
     if count(render(messages)) <= allowance:
         return render(messages), {"summary_calls": 0, "kept": len(messages), "summarized": 0}
@@ -81,7 +74,7 @@ class Chunk:
 
 
 def handbook_chunks(markdown: str) -> list[Chunk]:
-    """One chunk per ### subsection, prefixed with its section title so that it still makes sense alone."""
+
     chunks, section, sub, lines = [], "", "", []
 
     def flush():

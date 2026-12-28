@@ -1,13 +1,3 @@
-"""Input validation and cleaning: the first stage of the pipeline (D-003).
-
-raw bytes → size check → decode → HTML → visible text (+ hidden-content signals)
-          → strip quoted history → length check → language → CleanInput
-
-Hidden text (HTML comments, display:none, white/1px text) is NOT passed on as content:
-the customer never saw it, so it is not part of the request. It is returned as `hidden_texts`
-so the injection detector can still scan it — hidden text is a strong attack signal.
-"""
-
 import re
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
@@ -102,7 +92,6 @@ class _Visible(HTMLParser):
 
 
 def html_to_text(html: str) -> tuple[str, list[str], list[str]]:
-    """Return (visible text, hidden texts, signals)."""
     p = _Visible()
     p.feed(html)
     p.close()
@@ -127,8 +116,6 @@ _QUOTE_HEADER = re.compile(
 
 
 def detect_language(text: str) -> str:
-    """Return "uk", "nl", "en" or "other" for a cleaned message. A heuristic: alphabet and frequent words, no network.
-    Russian is "other" (policy 6.3); a short or ambiguous text is "en", the default language of a reply."""
     letters = _LETTER.findall(text)
     if not letters:
         return "other"
