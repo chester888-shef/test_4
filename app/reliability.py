@@ -48,6 +48,13 @@ class RetryingProvider:
 
 
 class CircuitBreaker:
+    """Stops calls to a provider that is down.
+
+    CLOSED     normal work, calls go through
+    OPEN       `threshold` failures in a row: calls are refused at once for `pause_s` seconds
+    HALF_OPEN  the pause is over: one trial call goes through, its result closes or reopens the circuit
+    """
+
     def __init__(self, threshold: int = 5, pause_s: float = 30.0, clock: Callable[[], float] = time.monotonic):
         self.threshold, self.pause_s, self.clock = threshold, pause_s, clock
         self.state, self.failures, self.opened_at = CLOSED, 0, 0.0

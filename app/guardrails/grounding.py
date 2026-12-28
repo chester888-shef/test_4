@@ -1,3 +1,17 @@
+"""Does the draft promise something the policy does not say? Deterministic: no LLM, same result every time.
+
+1. extract_claims() finds every sum of money, percentage and time period in a text (EN / UK / NL) and brings them to one
+   form: "€ 9,00", "EUR 9" and "9 євро" are the same Claim("money", 9.0, "eur").
+2. ungrounded() compares the claims of one draft sentence with the policy sections this sentence refers to.
+
+Why sections and not the whole policy: "refund within 14 days" is wrong for a subscription (7 days), but "14 days" does
+stand in the policy, for SMS credits. So the model must name its source, "... within 7 days [§3.1].", and the number is
+looked up only there. The marks are removed before the agent sees the text.
+
+What it cannot see: a real section with a right number used for the wrong case, and promises without numbers ("we will
+fix it tomorrow"). Those are left to the LLM judge and the human.
+"""
+
 import re
 from typing import NamedTuple
 
@@ -41,6 +55,7 @@ _SENTENCE_END = re.compile(r"(?<=[.!?…])\s+|\n+")
 
 
 def sentences(text: str) -> list[str]:
+    """A source mark written after the full stop ("7 days. [§3.1] Next") still belongs to the sentence before it."""
     text = re.sub(r"([.!?…])((?:\s*\[§[^\]]*\])+)", r"\2\1", text)
     return [s for s in _SENTENCE_END.split(text) if s.strip()]
 

@@ -36,6 +36,8 @@ class StructuredResult(Generic[T]):
 
 
 class StructuredOutputError(Exception):
+    """No provider returned a valid object. The caller must have a safe default."""
+
     def __init__(self, attempts: list[Attempt]):
         super().__init__("; ".join(f"{a.provider}:{a.outcome}" for a in attempts))
         self.attempts = attempts

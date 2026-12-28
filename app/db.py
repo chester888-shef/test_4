@@ -11,6 +11,7 @@ MIGRATIONS_DIR = Path(__file__).resolve().parent.parent / "migrations"
 
 
 async def apply_migrations(pool: AsyncConnectionPool) -> list[str]:
+    """Apply migrations/*.sql in name order, each exactly once."""
     applied: list[str] = []
     async with pool.connection() as conn:
         await conn.execute(

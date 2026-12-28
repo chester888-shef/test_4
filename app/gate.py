@@ -1,3 +1,7 @@
+"""Backpressure: how many tickets are worked on at once, how many may wait, and for how long.
+
+Without it every request is accepted, all of them become slow together and time out together. With it the service does
+what it can in time and tells the others at once "come back in a few seconds" (503 + Retry-After)."""
 
 import asyncio
 
@@ -47,6 +51,8 @@ class Gate:
 
 
 class GatedStream(StreamingResponse):
+    """Keeps the place until the stream is over, also when the reader leaves before the first byte (a generator that
+    was never started would not run its own `finally`)."""
 
     def __init__(self, gate: Gate, content, **kwargs):
         super().__init__(content, **kwargs)

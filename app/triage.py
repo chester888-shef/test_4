@@ -1,3 +1,8 @@
+"""Triage of one ticket: clean → redact PII → detect injection → classify + extract → restore fields → route.
+
+The labels follow D-004 (taxonomy), policy 6.2 (priorities) and D-007 (labeling rules).
+"""
+
 import json
 import re
 from collections.abc import Callable
