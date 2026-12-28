@@ -51,20 +51,50 @@ def call_cost(p: dict, inp: float, out: float, read: float = 0.0, write: float =
             + out * p["output"]) / 1e6
 
 
-def ticket_cost(p: dict, triage: tuple, draft: tuple, cached: bool) -> dict:
+def ticket_cost(p: dict, triage: tuple, draft: tuple, cached: bool, *, tickets_per_day: int | None = None,
+                token_scale: float = 1.0) -> dict:
     a = ASSUMPTIONS
+    volume = a["tickets_per_day"] if tickets_per_day is None else tickets_per_day
+    scaled_triage = (triage[0] * token_scale, triage[1] * token_scale)
+    scaled_draft = (draft[0] * token_scale, draft[1] * token_scale)
     read = write = 0.0
     if cached:
-        drafts = a["tickets_per_day"] * draft[2]
+        drafts = volume * draft[2]
         written = min(1.0, a["cache"]["hours_of_work"] * 60 / a["cache"]["ttl_min"] / drafts)
-        prefix = a["cache"]["prefix_tokens"] * draft[2]
+        prefix = a["cache"]["prefix_tokens"] * draft[2] * token_scale
         read, write = prefix * (1 - written), prefix * written
-    t, d = call_cost(p, *triage[:2]), call_cost(p, *draft[:2], read, write)
+    t, d = call_cost(p, *scaled_triage), call_cost(p, *scaled_draft, read, write)
     return {"triage": t, "draft": d, "total": t + d}
+
+
+def api_tco(p: dict, triage: tuple, draft: tuple, cached: bool, *, volume: int, share: float,
+            token_scale: float = 1.0, cache_coverage: float | None = None) -> float:
+    """TCO/month for one Bedrock model; cache_coverage mixes no-cache and full-cache drafts."""
+    if cached and cache_coverage is not None:
+        plain = ticket_cost(p, triage, draft, False, tickets_per_day=volume, token_scale=token_scale)["total"]
+        full = ticket_cost(p, triage, draft, True, tickets_per_day=volume, token_scale=token_scale)["total"]
+        per_ticket = plain * (1 - cache_coverage) + full * cache_coverage
+    else:
+        per_ticket = ticket_cost(p, triage, draft, cached, tickets_per_day=volume, token_scale=token_scale)["total"]
+    a = ASSUMPTIONS
+    return per_ticket * volume * a["days_per_month"] + share * a["engineer_usd_per_month"]
+
+
+def server_tco(ec2: dict, instance: str, plan: str, cap_tickets_day: float, volume: int, share: float) -> dict:
+    """TCO/month for enough identical servers to serve volume, with at least two for availability."""
+    a = ASSUMPTIONS
+    n = max(a["instances"], math.ceil(volume / cap_tickets_day))
+    one = ec2["instances"][instance][plan] * a["hours_per_month"]
+    gpu = n * one
+    return {"instances": n, "gpu_per_month_usd": gpu, "tco_per_month_usd": gpu + share * a["engineer_usd_per_month"]}
 
 
 VARIANTS = {"gpt-oss-20b on L40S": ("g6e.2xlarge", "reserved_1y"), "gpt-oss-20b on H100": ("p5.4xlarge", "on_demand"),
             "Qwen3.8-27B on L40S": ("g6e.2xlarge", "reserved_1y"), "Qwen3.8-27B on RTX PRO 6000": ("g7e.2xlarge", "on_demand")}
+SENS_TOKEN_SCALES = (0.8, 1.0, 1.2)
+SENS_CACHE_COVERAGES = (0.0, 0.5, 1.0)
+SENS_VOLUMES = (1000, 3000, 10000)
+SENS_SHARES = {"bedrock": (0.0, 0.05, 0.10), "self_hosted": (0.10, 0.25, 0.50)}
 
 
 def latest(pattern: str) -> str:
@@ -85,13 +115,15 @@ def build(triage: tuple, draft: tuple, source: str) -> dict:
     a, per_month = ASSUMPTIONS, ASSUMPTIONS["tickets_per_day"] * ASSUMPTIONS["days_per_month"]
     ec2 = json.loads(Path("pricing/ec2_gpu_eu-central-1.json").read_text())
     people = {k: v * a["engineer_usd_per_month"] for k, v in a["share_of_engineer"].items()}
-    api = {}
+    api, api_specs = {}, {}
     for model, p in prices().items():
         for cached in (False, True) if model in BEDROCK else (False,):
+            label = f"{BEDROCK.get(model, model)}{', cache' if cached else ''}"
             c = ticket_cost(p, triage, draft, cached)
-            api[f"{BEDROCK.get(model, model)}{', cache' if cached else ''}"] = {
+            api[label] = {
                 "bedrock": model in BEDROCK, "per_1000_usd": {k: v * 1000 for k, v in c.items()}, "models_per_month_usd": c["total"] * per_month,
                 "tco_per_month_usd": c["total"] * per_month + people["bedrock"]}
+            api_specs[label] = (model, p, cached)
     servers = {}
     for name, i in ec2["instances"].items():
         for plan in ("on_demand", "reserved_1y", "reserved_3y"):
@@ -116,9 +148,49 @@ def build(triage: tuple, draft: tuple, source: str) -> dict:
                 row["break_even_tickets_per_day"][m] = first_cheaper(one, row["tickets_per_day_per_server"], v["per_1000_usd"]["total"] / 1000,
                                                                      people["self_hosted"] - people["bedrock"])
         breakeven[f"{variant}, {plan}"] = row
+
+    api_sensitivity = {}
+    for label, (model, p, cached) in api_specs.items():
+        if model not in BEDROCK:
+            continue
+        row = {
+            "tokenizer_tco": {
+                str(scale): round(api_tco(p, triage, draft, cached, volume=a["tickets_per_day"],
+                                          share=a["share_of_engineer"]["bedrock"], token_scale=scale), 2)
+                for scale in SENS_TOKEN_SCALES},
+            "volume_tco": {
+                str(volume): round(api_tco(p, triage, draft, cached, volume=volume,
+                                           share=a["share_of_engineer"]["bedrock"]), 2)
+                for volume in SENS_VOLUMES},
+            "engineer_share_tco": {
+                str(share): round(api_tco(p, triage, draft, cached, volume=a["tickets_per_day"], share=share), 2)
+                for share in SENS_SHARES["bedrock"]},
+        }
+        if cached:
+            row["cache_coverage_tco"] = {
+                str(coverage): round(api_tco(p, triage, draft, True, volume=a["tickets_per_day"],
+                                             share=a["share_of_engineer"]["bedrock"], cache_coverage=coverage), 2)
+                for coverage in SENS_CACHE_COVERAGES}
+        api_sensitivity[label] = row
+
+    server_sensitivity = {}
+    for variant, (instance, plan) in VARIANTS.items():
+        cap = sizing["capacity"][variant]["tickets_per_day_at_60pct_peak"]
+        server_sensitivity[f"{variant}, {plan}"] = {
+            "volume_tco": {
+                str(volume): server_tco(ec2, instance, plan, cap, volume, a["share_of_engineer"]["self_hosted"])
+                for volume in SENS_VOLUMES},
+            "engineer_share_tco": {
+                str(share): server_tco(ec2, instance, plan, cap, a["tickets_per_day"], share)
+                for share in SENS_SHARES["self_hosted"]},
+        }
+
     return {"calculated_at_unix": int(time.time()), "kind": "CALCULATED, nothing here was measured on Bedrock or on a GPU",
             "tokens_source": source, "tokens_per_ticket": {"triage": triage, "draft": draft, "fields": ["input", "output", "calls"]},
             "assumptions": a, "api": api, "self_hosted": servers, "break_even": breakeven, "sizing_source": sizing_path,
+            "sensitivity": {"token_scales": SENS_TOKEN_SCALES, "cache_coverages": SENS_CACHE_COVERAGES,
+                            "volumes": SENS_VOLUMES, "engineer_shares": SENS_SHARES,
+                            "api_tco": api_sensitivity, "server_tco": server_sensitivity},
             "prices": ["pricing/bedrock_eu-central-1.json", "pricing/free_apis.json", "pricing/ec2_gpu_eu-central-1.json"]}
 
 
@@ -139,6 +211,42 @@ def to_markdown(r: dict) -> str:
         be = v["break_even_tickets_per_day"]
         out.append(f"| {s} | {v['tickets_per_day_per_server']:,.0f} | {v['marginal_per_1000_usd']:.2f} | {v['floor_per_1000_usd']:.2f} | "
                    + " | ".join("—" if be[m] is None else f"{be[m]:,}" for m in models) + " |")
+    sens = r.get("sensitivity")
+    if sens:
+        out += ["", "## Sensitivity (CALCULATED)", "",
+                "TCO per month; Bedrock includes its engineer share, self-hosted includes its own. Cache coverage mixes "
+                "no-cache and full-cache draft costs. Volume keeps the same peak profile per server.", ""]
+        out += ["### Tokenizer multiplier (measured tokens × factor) — Bedrock", "",
+                "| Model | -20% | base | +20% |", "|---|---:|---:|---:|"]
+        for name, v in sens["api_tco"].items():
+            t = v["tokenizer_tco"]
+            out.append(f"| {name} | ${t['0.8']:,.0f} | ${t['1.0']:,.0f} | ${t['1.2']:,.0f} |")
+        out += ["", "### Cache coverage — Bedrock models with cache", "",
+                "| Model | 0% | 50% | 100% |", "|---|---:|---:|---:|"]
+        for name, v in sens["api_tco"].items():
+            if "cache_coverage_tco" not in v:
+                continue
+            c = v["cache_coverage_tco"]
+            out.append(f"| {name} | ${c['0.0']:,.0f} | ${c['0.5']:,.0f} | ${c['1.0']:,.0f} |")
+        out += ["", "### Volume — TCO/month at 1k / 3k / 10k tickets a day", "",
+                "| Plan | 1,000 | 3,000 | 10,000 |", "|---|---:|---:|---:|"]
+        for name, v in sens["api_tco"].items():
+            c = v["volume_tco"]
+            out.append(f"| {name} | ${c['1000']:,.0f} | ${c['3000']:,.0f} | ${c['10000']:,.0f} |")
+        for name, v in sens["server_tco"].items():
+            c = v["volume_tco"]
+            out.append(f"| {name} (servers {c['1000']['instances']}/{c['3000']['instances']}/{c['10000']['instances']}) | "
+                       f"${c['1000']['tco_per_month_usd']:,.0f} | ${c['3000']['tco_per_month_usd']:,.0f} | "
+                       f"${c['10000']['tco_per_month_usd']:,.0f} |")
+        out += ["", "### Engineer share — TCO/month at base volume", "",
+                "Bedrock:", "", "| Model | 0% | 5% | 10% |", "|---|---:|---:|---:|"]
+        for name, v in sens["api_tco"].items():
+            vals = list(v["engineer_share_tco"].values())
+            out.append(f"| {name} | ${vals[0]:,.0f} | ${vals[1]:,.0f} | ${vals[2]:,.0f} |")
+        out += ["", "Self-hosted:", "", "| Plan | 10% | 25% | 50% |", "|---|---:|---:|---:|"]
+        for name, v in sens["server_tco"].items():
+            vals = [x["tco_per_month_usd"] for x in v["engineer_share_tco"].values()]
+            out.append(f"| {name} | ${vals[0]:,.0f} | ${vals[1]:,.0f} | ${vals[2]:,.0f} |")
     return "\n".join(out + [""])
 
 
