@@ -1,0 +1,12 @@
+category: 20/20
+priority: 18/20
+sentiment: 19/20
+order_id: 20/20
+email: 20/20
+product: 20/20
+amount: 20/20
+fields (all four): 20/20
+Disagreements:
+  TKT-0051, priority: reviewer=P3, golden=P2
+  TKT-0120, priority: reviewer=P3, golden=P2
+  TKT-0132, sentiment: reviewer=negative, golden=neutral
