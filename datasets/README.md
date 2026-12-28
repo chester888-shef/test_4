@@ -103,7 +103,11 @@ There is no real customer data. All tickets are synthetic.
 All 180 tickets are labeled.
 
 1. **Draft.** An LLM (Claude) drafted the labels. It started from the generator's intended category and priority and applied the labeling rules below. The final labels differ from the generator's category or priority in 13 of 180 tickets. Sentiment and key points were also drafted by the LLM.
-2. **Review.** The candidate reviewed the labels.
+2. **Review.** The candidate checked 20 tickets (dev: TKT-0140, TKT-0025, TKT-0006, TKT-0163, TKT-0060, TKT-0054, TKT-0051, TKT-0032, TKT-0024, TKT-0149, TKT-0120, TKT-0021; test: TKT-0132, TKT-0013, TKT-0011, TKT-0027, TKT-0071, TKT-0076, TKT-0158, TKT-0173; selected with random.Random(42) over sorted IDs per split). Verdicts are in datasets/labels/review_sheet.md. For 13 of the 20 tickets the golden labels were visible before the verdict, so agreement on them is not independent evidence. Agreement with the golden labels, computed by scripts/review_agreement.py: category 20/20, priority 18/20, sentiment 19/20, fields 20/20. The golden labels were not changed. Disagreements, documented as label noise:
+   - TKT-0051, priority: reviewer P3, golden P2. The ticket asks about account cancellation and data export/deletion, classed as questions (P3).
+   - TKT-0120, priority: reviewer P3, golden P2. The ticket asks how an invoice amount was calculated, classed as a question (P3).
+   - TKT-0132, sentiment: reviewer negative, golden neutral. The ticket reports an Android app crash and a long wait, classed as a complaint.
+   Contested tickets TKT-0013 and TKT-0076 were confirmed as refund P1: an explicit refund request after a double charge.
 3. **Reproducible.** `scripts/build_claude_labels.py` rebuilds the labels. Every change and its reason is in the script.
 
 **Key points.** 30 tickets have 2–5 key points that a good reply must contain. They were selected by a seeded queue and cover normal tickets, threads, injection, toxic and PII cases. Every key point cites a policy section, for example "(3.2)", so a draft can be checked against `policies/facts.json`.
