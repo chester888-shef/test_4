@@ -12,6 +12,7 @@ Events (dicts with "type"):
     no_draft  reason: there will be no draft (pure attack, checks failed twice, providers are down)
 """
 
+import time
 import json
 import re
 import uuid
@@ -68,6 +69,12 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
                 instructions: str = INSTRUCTIONS, version: str = PROMPT_VERSION) -> AsyncIterator[dict]:
     """providers write the draft; triage_providers (usually smaller models) classify, default: the same ones.
     triaged, instructions, version: for experiments that compare prompts and models (evals/compare.py)."""
+    t0 = time.perf_counter()
+    marks: dict[str, float] = {}
+
+    def elapsed() -> float:
+        return round((time.perf_counter() - t0) * 1000, 1)
+
     request_id = uuid.uuid4().hex[:12]
     tri = triaged or await triage_safe(ticket, triage_providers or providers, request_id)
     info = asdict(tri)
@@ -98,6 +105,7 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
             text, sent, problems, final = "", 0, [], None
             try:
                 async for item in provider.stream(request):
+                    marks.setdefault("first_token_ms", elapsed())
                     if isinstance(item, LLMResponse):
                         final = item
                         continue
@@ -109,10 +117,12 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
                         if problems:
                             break
                         yield {"type": "delta", "text": show(text[sent:end])}
+                        marks.setdefault("first_delta_ms", elapsed())
                         sent, shown = end, True
             except ProviderError as e:
                 problems = [f"{provider.name}: {type(e).__name__}"]
                 if shown:
+                    marks.pop("first_delta_ms", None)
                     yield {"type": "restart", "reason": problems}
                     shown = False
                 if isinstance(e, StreamInterruptedError) and not interrupted:
@@ -127,13 +137,18 @@ async def draft(ticket: SafeTicket, providers: list[LLMProvider], policy: Policy
             if not problems:
                 if sent < len(text):
                     yield {"type": "delta", "text": show(text[sent:])}
+                    marks.setdefault("first_delta_ms", elapsed())
                 yield {"type": "done", "text": show(text).strip(), "sources": sources_of(text),
                        "human_review": tri.action["human_review"], "versions": versions,
                        "llm": {"provider": final.provider, "model": final.model},
                        "usage": {"input": final.usage.input_tokens, "output": final.usage.output_tokens,
-                                 "cached": final.usage.cached_tokens}}
+                                 "cached": final.usage.cached_tokens},
+                       "timing": {"first_token_ms": marks.get("first_token_ms"),
+                                  "first_delta_ms": marks.get("first_delta_ms"),
+                                  "total_ms": elapsed()}}
                 return
             if shown:
+                marks.pop("first_delta_ms", None)
                 yield {"type": "restart", "reason": problems}
                 shown = False
             messages = first + [Message("assistant", text or "(empty)"), Message("user", (

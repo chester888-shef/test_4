@@ -106,6 +106,15 @@ async def test_draft_good_text_is_streamed_in_pieces_with_restored_data():
     assert "§" not in shown(events) and events[-1]["sources"] == ["3.1"]
 
 
+async def test_draft_done_event_reports_timing():
+    w = Writer(GOOD)
+    events = await run(w)
+    done = events[-1]
+    t = done["timing"]
+    assert t["first_token_ms"] is not None
+    assert t["first_token_ms"] <= t["first_delta_ms"] <= t["total_ms"]
+
+
 async def test_draft_invented_promise_is_never_shown_and_is_rewritten():
     w = Writer(BAD, GOOD)
     events = await run(w)
