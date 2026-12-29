@@ -140,6 +140,17 @@ def test_endpoint():
         assert client.post("/triage", json={"messages": []}).status_code == 422
 
 
+def test_triage_response_reports_timing():
+    with TestClient(app) as client:
+        app.state.routes = Routes([Scripted(reply(order_id="TL-123456"))], [Scripted()])
+        r = client.post("/triage", json={"subject": "Refund", "messages": [{"body": "Refund TL-123456 please"}]})
+        assert r.status_code == 200
+        body = r.json()
+        t = body["timing"]
+        assert t["total_ms"] >= 0
+        assert len(t["attempts_ms"]) == body["llm"]["attempts"]
+
+
 def test_endpoints_without_any_provider_say_what_to_do():
     with TestClient(app) as client:
         app.state.routes = Routes([], [])

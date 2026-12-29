@@ -29,15 +29,11 @@ from app.triage import SYSTEM, SafeTicket, make_safe, triage_safe
 
 @dataclass
 class Routes:
-    """Who answers what: the first provider of a list is used, the next ones are the fallback."""
     triage: list[LLMProvider]
     draft: list[LLMProvider]
 
 
 def build_routes(settings: Settings, sink: CallSink) -> Routes:
-    """Small model → triage, stronger model → drafts, if the routes are configured; otherwise default_provider first and
-    the other free APIs as fallback. A provider without a key is left out. One model has ONE circuit breaker for both
-    routes: when it is down, it is down for everybody."""
     keys = {"gemini": settings.gemini_api_key, "groq": settings.groq_api_key}
     if settings.default_provider in keys:
         default = [(n, None) for n in sorted((n for n, k in keys.items() if k), key=lambda n: n != settings.default_provider)]
@@ -143,18 +139,20 @@ async def post_triage(ticket: TicketIn):
     available = routes()
     safe = safe_ticket(ticket, available.triage[0], SYSTEM, "", 1024)
     async with app.state.gate, asyncio.timeout(app.state.deadline_s):
+        t0 = time.perf_counter()
         result = await triage_safe(safe, available.triage, uuid.uuid4().hex[:12])
     body = asdict(result)
     attempts = body.pop("attempts")
     last = attempts[-1]
     body["llm"] = {"provider": last["provider"], "model": last["model"], "attempts": len(attempts)}
+    total_ms = round((time.perf_counter() - t0) * 1000, 1)
+    attempts_ms = [None if a["latency_ms"] is None else round(a["latency_ms"], 1) for a in attempts]
+    body["timing"] = {"total_ms": total_ms, "attempts_ms": attempts_ms}
     return body
 
 
 @app.post("/draft")
 async def post_draft(ticket: TicketIn):
-    """Server-sent events, see app/draft.py. Bad input and overload are refused before the stream starts, with a normal
-    HTTP error."""
     available = routes()
     policy = load_policy(get_settings().policy_facts_path)
     safe = safe_ticket(ticket, available.draft[0], INSTRUCTIONS, policy.text, 800)
