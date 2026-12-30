@@ -62,8 +62,6 @@ class Budget:
 
 def plan_budget(limits: ModelLimits, count: Callable[[str], int], system: str, current: str, policy_full: str,
                 history_full: str, output: int = 800, policy_share: float = 0.5) -> Budget:
-    """Fixed parts first. What is left goes to policy and history; whatever one of them does not need, the other gets.
-    Raises ContextOverflowError BEFORE any call when even the fixed parts do not fit: such a request can only fail."""
     output = min(output, limits.max_output)
     reserve = int(limits.window * SAFETY)
     fixed = count(system) + count(current) + output + reserve
@@ -77,9 +75,6 @@ def plan_budget(limits: ModelLimits, count: Callable[[str], int], system: str, c
 
 
 class TokenRateLimiter:
-    """Client-side tokens-per-minute limit (token bucket). A request that fits the window can still be refused by the
-    provider if the minute's tokens are gone, so we wait here instead of collecting a 429."""
-
     def __init__(self, tpm: int, clock: Callable[[], float] = time.monotonic, sleep=asyncio.sleep):
         self.tpm, self.clock, self.sleep = tpm, clock, sleep
         self.available, self.updated = float(tpm), clock()
@@ -90,7 +85,6 @@ class TokenRateLimiter:
         self.updated = now
 
     async def acquire(self, tokens: int) -> float:
-        """Wait until `tokens` may be spent; returns the seconds waited."""
         if tokens > self.tpm:
             raise ContextOverflowError(f"one request of {tokens} tokens is above the per-minute limit of {self.tpm}")
         self._refill()

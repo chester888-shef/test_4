@@ -1,5 +1,3 @@
-"""Checks of a draft BEFORE anybody sees it. Input is the raw model text, still with placeholders."""
-
 import json
 import re
 from dataclasses import dataclass
@@ -37,8 +35,6 @@ def load_policy(path: str) -> Policy:
 
 
 class DraftChecker:
-    """Holds what stays the same for one ticket; check() can be called on a growing text."""
-
     def __init__(self, source: str, placeholders: set[str], policy: Policy, instructions: str, language: str):
         self.source, self.placeholders, self.language = source, placeholders, language
         self.policy, self.ticket_claims = policy, extract_claims(source)
@@ -47,7 +43,6 @@ class DraftChecker:
         self._known = {(s.type, value_key(s.type, s.value)) for s in self._pii.detect(source)}
 
     def check(self, text: str) -> list[str]:
-        """Violations in plain words: they go back to the model as feedback and to the agent as the reason."""
         out = []
         for sentence in sentences(text):
             cited = sources_of(sentence)

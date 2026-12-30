@@ -43,10 +43,13 @@ class CallSink(Protocol):
 
     async def set_validation(self, call_id: str, status: str) -> None: ...
 
+    async def record_request(self, row: dict) -> None: ...
+
 
 class MemorySink:
     def __init__(self):
         self.records: list[CallRecord] = []
+        self.requests: list[dict] = []
 
     async def write(self, record: CallRecord) -> None:
         self.records.append(record)
@@ -54,9 +57,11 @@ class MemorySink:
     async def set_validation(self, call_id: str, status: str) -> None:
         next(r for r in self.records if r.call_id == call_id).validation_status = status
 
+    async def record_request(self, row: dict) -> None:
+        self.requests.append(row)
+
 
 class JsonlSink:
-    """For scripts run outside Docker; one JSON line per call."""
 
     def __init__(self, path: Path):
         self.path = path
@@ -70,6 +75,10 @@ class JsonlSink:
     async def set_validation(self, call_id: str, status: str) -> None:
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"call_id": call_id, "validation_status": status}) + "\n")
+
+    async def record_request(self, row: dict) -> None:
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 class LoggingProvider:
@@ -105,7 +114,6 @@ class LoggingProvider:
                 "run_id": self.run_id, "request_id": request.request_id}
 
     async def _safely(self, work) -> None:
-        """A broken log must not take the answer away from the customer: complain loudly and go on."""
         try:
             await work
         except Exception:

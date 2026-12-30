@@ -1,8 +1,3 @@
-"""Triage of one ticket: clean → redact PII → detect injection → classify + extract → restore fields → route.
-
-The labels follow D-004 (taxonomy), policy 6.2 (priorities) and D-007 (labeling rules).
-"""
-
 import json
 import re
 from collections.abc import Callable
@@ -31,8 +26,6 @@ _CURRENCY = r"(?:€|\$|£|EUR|USD|GBP|UAH|євро|грн|euro)"
 
 
 def amount_in_source(value: str, source: str) -> str | None:
-    """The same number next to a currency in the ticket, spelled as in the ticket; None if it is not there.
-    Models sometimes corrupt the currency sign ("†364.80" for "€364.80"); the ticket is the source of truth."""
     number = re.search(r"\d(?:[\d.,]*\d)?", value)
     if not number:
         return None
@@ -67,7 +60,6 @@ class Fields(BaseModel):
 
 
 class TriageOutput(BaseModel):
-    """What the LLM returns. Language is not here: it is detected locally, for free."""
     model_config = ConfigDict(extra="forbid")
     category: Category
     priority: Priority
@@ -127,7 +119,6 @@ fields (from the whole ticket; null when absent; never guess):
 
 
 def clean_messages(messages: list[dict]) -> tuple[list[str], str, list[str]]:
-    """Return (cleaned messages as "role: text", language of the last customer message, hidden texts)."""
     lines, language, hidden = [], "other", []
     for m in messages:
         try:
@@ -152,7 +143,6 @@ def build_transcript(messages: list[dict]) -> tuple[str, str, list[str]]:
 
 @dataclass
 class SafeTicket:
-    """A ticket after all input guardrails: the only form in which it may be sent to an LLM."""
     source: Redaction
     language: str
     verdict: str
@@ -161,7 +151,6 @@ class SafeTicket:
 
 def make_safe(subject: str | None, messages: list[dict],
               fit: Callable[[list[str]], list[str]] | None = None) -> SafeTicket:
-    """fit: makes a long thread fit the token budget of the model (app/context.py)."""
     lines, language, hidden = clean_messages(messages)
     transcript = "\n\n".join(fit(lines) if fit else lines)
     pii = RegexPIIDetector()

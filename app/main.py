@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -25,6 +26,8 @@ from app.providers.logging import CallSink, LoggingProvider
 from app.reliability import reliable
 from app.tokens import local_tokens
 from app.triage import SYSTEM, SafeTicket, make_safe, triage_safe
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -58,7 +61,9 @@ async def lifespan(app: FastAPI):
     await pool.open(wait=True, timeout=30)
     await apply_migrations(pool)
     app.state.pool = pool
-    app.state.routes = build_routes(settings, PostgresSink(pool))
+    sink = PostgresSink(pool)
+    app.state.routes = build_routes(settings, sink)
+    app.state.sink = sink
     app.state.gate = Gate(settings.max_active, settings.max_waiting, settings.max_wait_s)
     app.state.deadline_s = settings.request_deadline_s
     yield
@@ -127,7 +132,6 @@ async def too_long(request, e: ContextOverflowError):
 
 
 def safe_ticket(ticket: TicketIn, provider: LLMProvider, system: str, policy: str, output: int) -> SafeTicket:
-    """All input guardrails + the token budget of the model that works first on this route."""
     limits = limits_for(provider.model, get_settings().context_window)
     room = output + reasoning_room(provider.model)
     return make_safe(ticket.subject, [m.model_dump() for m in ticket.messages],
@@ -140,7 +144,8 @@ async def post_triage(ticket: TicketIn):
     safe = safe_ticket(ticket, available.triage[0], SYSTEM, "", 1024)
     async with app.state.gate, asyncio.timeout(app.state.deadline_s):
         t0 = time.perf_counter()
-        result = await triage_safe(safe, available.triage, uuid.uuid4().hex[:12])
+        request_id = uuid.uuid4().hex[:12]
+        result = await triage_safe(safe, available.triage, request_id)
     body = asdict(result)
     attempts = body.pop("attempts")
     last = attempts[-1]
@@ -148,6 +153,13 @@ async def post_triage(ticket: TicketIn):
     total_ms = round((time.perf_counter() - t0) * 1000, 1)
     attempts_ms = [None if a["latency_ms"] is None else round(a["latency_ms"], 1) for a in attempts]
     body["timing"] = {"total_ms": total_ms, "attempts_ms": attempts_ms}
+    try:
+        await app.state.sink.record_request({
+            "request_id": request_id, "operation": "triage", "status": "done",
+            "total_ms": total_ms, "first_token_ms": None, "first_delta_ms": None,
+        })
+    except Exception:
+        log.exception("request log failed")
     return body
 
 
@@ -160,7 +172,9 @@ async def post_draft(ticket: TicketIn):
 
     async def events():
         ends = time.monotonic() + app.state.deadline_s
+        started = time.perf_counter()
         steps = draft(safe, available.draft, policy, triage_providers=available.triage)
+        request_id = None
         while True:
             try:
                 event = await asyncio.wait_for(anext(steps), max(0.0, ends - time.monotonic()))
@@ -169,7 +183,26 @@ async def post_draft(ticket: TicketIn):
             except TimeoutError:
                 event = {"type": "no_draft", "reason": ["deadline exceeded"]}
             yield f"event: {event['type']}\ndata: {json.dumps(event, ensure_ascii=False)}\n\n"
-            if event["type"] == "no_draft":
+            if event["type"] == "triage":
+                request_id = event["request_id"]
+            elif event["type"] == "done":
+                try:
+                    await app.state.sink.record_request({
+                        "request_id": request_id, "operation": "draft", "status": "done",
+                        "total_ms": event["timing"]["total_ms"],
+                        "first_token_ms": event["timing"]["first_token_ms"],
+                        "first_delta_ms": event["timing"]["first_delta_ms"],
+                    })
+                except Exception:
+                    log.exception("request log failed")
+            elif event["type"] == "no_draft":
+                try:
+                    await app.state.sink.record_request({
+                        "request_id": request_id, "operation": "draft", "status": "no_draft",
+                        "total_ms": round((time.perf_counter() - started) * 1000, 1),
+                    })
+                except Exception:
+                    log.exception("request log failed")
                 return
 
     return GatedStream(app.state.gate, events(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})

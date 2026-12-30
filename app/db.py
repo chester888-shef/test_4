@@ -43,3 +43,10 @@ class PostgresSink:
     async def set_validation(self, call_id: str, status: str) -> None:
         async with self.pool.connection() as conn:
             await conn.execute("UPDATE llm_calls SET validation_status = %s WHERE call_id = %s", (status, call_id))
+
+    async def record_request(self, row: dict) -> None:
+        cols = ", ".join(row)
+        params = ", ".join(f"%({k})s" for k in row)
+        async with self.pool.connection() as conn:
+            await conn.execute(
+                f"INSERT INTO requests ({cols}) VALUES ({params}) ON CONFLICT (request_id) DO NOTHING", row)
